@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 003a6d49daa641e39ab29c4171281ef0, type: 3}
+  m_Name: WorldLook
+  m_EditorClassIdentifier: OVION.Runtime::Ovion.WorldLook
+  grassland: {r: 0.36, g: 0.5, b: 0.2, a: 1}
+  forest: {r: 0.22, g: 0.36, b: 0.16, a: 1}
+  magicGrove: {r: 0.3, g: 0.48, b: 0.7, a: 1}
+  swamp: {r: 0.3, g: 0.36, b: 0.22, a: 1}
+  beach: {r: 0.84, g: 0.77, b: 0.6, a: 1}
+  desert: {r: 0.82, g: 0.68, b: 0.46, a: 1}
+  snow: {r: 0.93, g: 0.96, b: 1, a: 1}
+  mountain: {r: 0.5, g: 0.49, b: 0.48, a: 1}
+  volcanic: {r: 0.28, g: 0.24, b: 0.24, a: 1}
+  oceanFloor: {r: 0.72, g: 0.66, b: 0.5, a: 1}
+  riverBed: {r: 0.5, g: 0.48, b: 0.38, a: 1}
+  dryGrass: {r: 0.66, g: 0.62, b: 0.38, a: 1}
+  coldGrass: {r: 0.52, g: 0.58, b: 0.48, a: 1}
+  rock: {r: 0.5, g: 0.47, b: 0.46, a: 1}
+  snowRock: {r: 0.62, g: 0.64, b: 0.72, a: 1}
+  volcanicRock: {r: 0.2, g: 0.17, b: 0.17, a: 1}
+  wetSand: {r: 0.55, g: 0.5, b: 0.38, a: 1}
+  groundNoise: 0.06
+  grassDensity: 1
+  grassTip: {r: 0.72, g: 0.74, b: 0.42, a: 1}
+  grassTipBlend: 0.4
+  flowerAmount: 1
+  flowerPetals:
+  - {r: 1, g: 0.62, b: 0.78, a: 1}
+  - {r: 1, g: 0.86, b: 0.35, a: 1}
+  - {r: 0.98, g: 0.97, b: 1, a: 1}
+  - {r: 0.62, g: 0.55, b: 1, a: 1}
+  magicFlower: {r: 0.6, g: 0.85, b: 1, a: 1}
+  flowerCentre: {r: 1, g: 0.85, b: 0.3, a: 1}
+  oakBark: {r: 0.42, g: 0.36, b: 0.29, a: 1}
+  oakLeavesA: {r: 0.38, g: 0.56, b: 0.22, a: 1}
+  oakLeavesB: {r: 0.54, g: 0.66, b: 0.27, a: 1}
+  oakLeavesShadow: {r: 0.17, g: 0.28, b: 0.11, a: 1}
+  sakuraBark: {r: 0.27, g: 0.21, b: 0.19, a: 1}
+  sakuraBlossomA: {r: 0.95, g: 0.8, b: 0.85, a: 1}
+  sakuraBlossomB: {r: 0.99, g: 0.89, b: 0.91, a: 1}
+  sakuraBlossomShadow: {r: 0.66, g: 0.46, b: 0.52, a: 1}
+  pineBark: {r: 0.4, g: 0.25, b: 0.17, a: 1}
+  pineNeedlesA: {r: 0.22, g: 0.4, b: 0.24, a: 1}
+  pineNeedlesB: {r: 0.29, g: 0.46, b: 0.25, a: 1}
+  pineNeedlesShadow: {r: 0.1, g: 0.2, b: 0.12, a: 1}
+  stone: {r: 0.58, g: 0.58, b: 0.62, a: 1}
+  ironStone: {r: 0.48, g: 0.45, b: 0.47, a: 1}
+  ironOre: {r: 0.8, g: 0.52, b: 0.38, a: 1}

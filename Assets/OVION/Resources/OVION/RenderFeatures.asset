@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f410874ca85d855eb8effb2fa34fabbc, type: 3}
+  m_Name: RenderFeatures
+  m_EditorClassIdentifier: OVION.Runtime::Ovion.RenderFeatureRefs
+  ambientOcclusion: {fileID: -2379761932231992102, guid: d8d4387bf8b69f44da56dce30e1895ec, type: 2}
+  sharpen: {fileID: 405657944550433632, guid: d8d4387bf8b69f44da56dce30e1895ec, type: 2}

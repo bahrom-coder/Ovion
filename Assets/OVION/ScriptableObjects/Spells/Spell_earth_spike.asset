@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44c4284fa35fe6ad2be297f3cc5a7cc3, type: 3}
+  m_Name: Spell_earth_spike
+  m_EditorClassIdentifier: OVION.Runtime::Ovion.SpellDefinition
+  id: earth_spike
+  displayName: Earth Spike
+  description: Raises stone spikes beneath the target area, launching enemies.
+  category: 5
+  iconGlyph: Ea
+  delivery: 3
+  manaCost: 18
+  cooldown: 3
+  baseDamage: 26
+  damageType: 6
+  range: 24
+  projectileSpeed: 25
+  projectileRadius: 0.35
+  areaRadius: 2.6
+  homing: 0
+  maxLevel: 10
+  playerSpell: 1
+  effects:
+  - type: 0
+    magnitude: 1
+    duration: 0
+  - type: 3
+    magnitude: 7
+    duration: 0
+  primaryColor: {r: 0.65, g: 0.5, b: 0.32, a: 1}
+  secondaryColor: {r: 0.85, g: 0.75, b: 0.5, a: 1}
+  castSound: cast
+  impactSound: hit_stone

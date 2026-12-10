@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44c4284fa35fe6ad2be297f3cc5a7cc3, type: 3}
+  m_Name: Spell_ice_shard
+  m_EditorClassIdentifier: OVION.Runtime::Ovion.SpellDefinition
+  id: ice_shard
+  displayName: Ice Shard
+  description: A fast shard of ice that slows its target.
+  category: 1
+  iconGlyph: Ic
+  delivery: 0
+  manaCost: 8
+  cooldown: 0.55
+  baseDamage: 14
+  damageType: 2
+  range: 30
+  projectileSpeed: 38
+  projectileRadius: 0.25
+  areaRadius: 0
+  homing: 0
+  maxLevel: 10
+  playerSpell: 1
+  effects:
+  - type: 0
+    magnitude: 1
+    duration: 0
+  - type: 4
+    magnitude: 0.5
+    duration: 3
+  primaryColor: {r: 0.6, g: 0.9, b: 1, a: 1}
+  secondaryColor: {r: 1, g: 1, b: 1, a: 1}
+  castSound: cast
+  impactSound: hit_stone

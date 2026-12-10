@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44c4284fa35fe6ad2be297f3cc5a7cc3, type: 3}
+  m_Name: Spell_bone_bolt
+  m_EditorClassIdentifier: OVION.Runtime::Ovion.SpellDefinition
+  id: bone_bolt
+  displayName: Bone Bolt
+  description: Thrown by skeletons.
+  category: 9
+  iconGlyph: Bb
+  delivery: 0
+  manaCost: 0
+  cooldown: 2.2
+  baseDamage: 9
+  damageType: 0
+  range: 28
+  projectileSpeed: 18
+  projectileRadius: 0.35
+  areaRadius: 0
+  homing: 0
+  maxLevel: 10
+  playerSpell: 0
+  effects:
+  - type: 0
+    magnitude: 1
+    duration: 0
+  primaryColor: {r: 0.95, g: 0.92, b: 0.8, a: 1}
+  secondaryColor: {r: 0.6, g: 0.5, b: 0.9, a: 1}
+  castSound: cast
+  impactSound: explode

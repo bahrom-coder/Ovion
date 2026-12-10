@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78c33a9c98abb3b9aac3d9bbf8909b29, type: 3}
+  m_Name: Enemy_forest_wolf
+  m_EditorClassIdentifier: OVION.Runtime::Ovion.EnemyDefinition
+  id: forest_wolf
+  displayName: Forest Wolf
+  body: 1
+  primaryColor: {r: 0.45, g: 0.48, b: 0.55, a: 1}
+  secondaryColor: {r: 0.85, g: 0.86, b: 0.9, a: 1}
+  scale: 1
+  maxHealth: 48
+  moveSpeed: 3
+  runSpeed: 7.2
+  armor: 0
+  loot:
+  - itemId: raw_meat
+    min: 1
+    max: 2
+    chance: 1
+  - itemId: hide
+    min: 1
+    max: 2
+    chance: 1
+  biomes: 030000000500000002000000i
+  spawnWeight: 0.8
+  nightMultiplier: 1.6
+  dayMultiplier: 1
+  maxGroupSize: 2
+  damage: 10
+  damageType: 0
+  attackRange: 1.9
+  attackCooldown: 1.1
+  detectionRadius: 18
+  loseInterestRadius: 26
+  rangedSpellId: 

@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d12b75d0a812d705f8275de58dd44eef, type: 3}
+  m_Name: Node_berry_bush
+  m_EditorClassIdentifier: OVION.Runtime::Ovion.ResourceNodeDefinition
+  id: berry_bush
+  displayName: Berry Bush
+  visual: 3
+  preferredTool: 0
+  minToolTier: 0
+  maxHealth: 6
+  respawnSeconds: 240
+  hitSound: eat
+  actionVerb: Pick
+  drops:
+  - itemId: berries
+    min: 2
+    max: 4
+    chance: 1
+  - itemId: fiber
+    min: 1
+    max: 2
+    chance: 0.6
+  perHitDrops: []
+  biomes: 02000000030000000700000009000000i
+  density: 0.05
+  scaleRange: {x: 0.85, y: 1.25}
+  minGroundNormalY: 0.75
+  customMeshes:
+  - {fileID: -7834297069049343546, guid: ebcac58c261fd27ad8c775cb6be08b29, type: 3}
+  - {fileID: -2311013579233865487, guid: ebcac58c261fd27ad8c775cb6be08b29, type: 3}
+  - {fileID: -8416251075107555769, guid: ebcac58c261fd27ad8c775cb6be08b29, type: 3}
+  - {fileID: 5124981394441090310, guid: ebcac58c261fd27ad8c775cb6be08b29, type: 3}
+  customMaterial: {fileID: 0}
+  generatedFarStandIn: 0
+  colliderRadius: 0.7
+  colliderHeight: 1.2
+  solid: 0

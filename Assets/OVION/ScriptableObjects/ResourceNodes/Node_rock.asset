@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d12b75d0a812d705f8275de58dd44eef, type: 3}
+  m_Name: Node_rock
+  m_EditorClassIdentifier: OVION.Runtime::Ovion.ResourceNodeDefinition
+  id: rock
+  displayName: Boulder
+  visual: 5
+  preferredTool: 2
+  minToolTier: 1
+  maxHealth: 40
+  respawnSeconds: 300
+  hitSound: hit_stone
+  actionVerb: Mine
+  drops:
+  - itemId: stone
+    min: 4
+    max: 6
+    chance: 1
+  perHitDrops:
+  - itemId: stone
+    min: 1
+    max: 1
+    chance: 0.5
+  biomes: 0200000003000000040000000600000005000000010000000a000000i
+  density: 0.04
+  scaleRange: {x: 0.85, y: 1.25}
+  minGroundNormalY: 0.6
+  customMeshes:
+  - {fileID: 3396817712811218691, guid: f5fc5a06fa27c2f20902d671a45b4500, type: 3}
+  - {fileID: -2605931710798131250, guid: f5fc5a06fa27c2f20902d671a45b4500, type: 3}
+  - {fileID: -317926821362609642, guid: f5fc5a06fa27c2f20902d671a45b4500, type: 3}
+  - {fileID: 8330653076614499142, guid: f5fc5a06fa27c2f20902d671a45b4500, type: 3}
+  customMaterial: {fileID: 0}
+  generatedFarStandIn: 0
+  colliderRadius: 1
+  colliderHeight: 1.6
+  solid: 1

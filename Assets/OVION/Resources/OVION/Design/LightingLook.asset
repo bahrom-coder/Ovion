@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2eb7418cf1f973f7c8144b651069856a, type: 3}
+  m_Name: LightingLook
+  m_EditorClassIdentifier: OVION.Runtime::Ovion.LightingLook
+  dayLengthMinutes: 24
+  nightZenith: {r: 0.03, g: 0.05, b: 0.16, a: 1}
+  nightHorizon: {r: 0.12, g: 0.14, b: 0.32, a: 1}
+  dawnZenith: {r: 0.32, g: 0.42, b: 0.78, a: 1}
+  dawnHorizon: {r: 1, g: 0.62, b: 0.5, a: 1}
+  dayZenith: {r: 0.25, g: 0.52, b: 0.98, a: 1}
+  dayHorizon: {r: 0.72, g: 0.88, b: 1, a: 1}
+  duskZenith: {r: 0.3, g: 0.28, b: 0.65, a: 1}
+  duskHorizon: {r: 1, g: 0.5, b: 0.42, a: 1}
+  overcast: {r: 0.55, g: 0.58, b: 0.64, a: 1}
+  starBrightness: 1
+  sunHeading: -35
+  sunNoon: {r: 1, g: 0.96, b: 0.88, a: 1}
+  sunLow: {r: 1, g: 0.55, b: 0.35, a: 1}
+  sunIntensity: 1.25
+  moon: {r: 0.55, g: 0.65, b: 1, a: 1}
+  moonIntensity: 0.32
+  shadowStrengthAnime: 0.85
+  shadowStrengthRealistic: 1
+  shadowStrengthMoon: 0.5
+  ambientNightSky: {r: 0.14, g: 0.17, b: 0.32, a: 1}
+  ambientNightGround: {r: 0.06, g: 0.06, b: 0.12, a: 1}
+  ambientDayGround: {r: 0.38, g: 0.34, b: 0.3, a: 1}
+  ambientDaySky: 0.9
+  fogAmount: 1
+  fogZenithBlend: 0.32
+  hazeSunLow: {r: 1, g: 0.62, b: 0.4, a: 1}
+  hazeSunHigh: {r: 1, g: 0.93, b: 0.8, a: 1}
