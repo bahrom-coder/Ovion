@@ -24,8 +24,12 @@ namespace Ovion
         private float _walkPhase;
         private float _swing;      // 1 → 0 during a melee/gather swing
         private float _cast;       // 1 → 0 during a cast
+        private float _roll;       // 1 → 0 during a roll
+        private float _dodge;      // 1 → 0 during a quick dodge
+        private float _land;       // 1 → 0 during landing squash
         private float _crouchBlend;
         private float _swimBlend;
+        private float _climbBlend;
 
         // Palette from the concept hero: black hair with a blue sheen, dark-navy long coat with silver trim
         // and glowing blue runes, a deep-navy cloak lined in violet.
@@ -231,7 +235,22 @@ namespace Ovion
             _heldItemId = id;
             if (_heldVisual != null) Destroy(_heldVisual.gameObject);
             _heldVisual = null;
+            if (_bones.TryGetValue("Bahrom_Sword", out var backSword) && backSword != null)
+                backSword.gameObject.SetActive(def == null || def.toolType != ToolType.Sword);
             if (def == null || HandR == null) return;
+
+            var modelMesh = LoadWeaponMesh(def);
+            if (modelMesh != null)
+            {
+                var wgo = new GameObject("Held_" + def.id);
+                wgo.transform.SetParent(HandR, false);
+                wgo.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+                wgo.AddComponent<MeshFilter>().sharedMesh = modelMesh;
+                wgo.AddComponent<MeshRenderer>().sharedMaterial = MaterialLibrary.PropsStatic;
+                _heldVisual = wgo.transform;
+                return;
+            }
+
             var b = new MeshBuilder();
             Color handle = new Color(0.5f, 0.34f, 0.2f);
             Color head = def.iconColor;
@@ -251,8 +270,6 @@ namespace Ovion
                     b.AddBox(new Vector3(0, 0.52f, 0), new Vector3(0.08f, 0.8f, 0.02f), head);
                     break;
                 default:
-                    if (def.category == ItemCategory.Consumable || def.category == ItemCategory.Placeable || def.category == ItemCategory.Resource || def.category == ItemCategory.Magic)
-                        b.AddSphere(Vector3.zero, Vector3.one * 0.1f, head, 1);
                     break;
             }
             if (b.VertexCount == 0) return;
@@ -264,38 +281,82 @@ namespace Ovion
             _heldVisual = go.transform;
         }
 
+        private static Mesh LoadWeaponMesh(ItemDefinition def)
+        {
+            string res = null;
+            switch (def.toolType)
+            {
+                case ToolType.Axe: res = "Weapon_Axe"; break;
+                case ToolType.Pickaxe: res = "Weapon_Pickaxe"; break;
+                case ToolType.Bow: res = "Weapon_Bow"; break;
+                case ToolType.Shield: res = "Weapon_Shield"; break;
+                case ToolType.Sword:
+                    bool magic = !string.IsNullOrEmpty(def.id) &&
+                        (def.id.Contains("magic") || def.id.Contains("crystal") || def.id.Contains("ruby") || def.id.Contains("arcane"));
+                    res = magic ? "Weapon_MagicSword" : "Weapon_Sword";
+                    break;
+                default:
+                    if (def.category == ItemCategory.Magic) res = "Weapon_Staff";
+                    break;
+            }
+            if (string.IsNullOrEmpty(res)) return null;
+            var prefab = Resources.Load<GameObject>("OVION/Weapons/" + res);
+            if (prefab == null) return null;
+            var mf = prefab.GetComponentInChildren<MeshFilter>();
+            return mf != null ? mf.sharedMesh : null;
+        }
+
         public void TriggerSwing() => _swing = 1f;
         public void TriggerCast() => _cast = 1f;
+        public void TriggerRoll() => _roll = 1f;
+        public void TriggerDodge() => _dodge = 1f;
+        public void TriggerLand() => _land = 1f;
 
         /// <summary>Procedural animation. speed is horizontal m/s.</summary>
         public void Animate(float speed, bool grounded, bool swimming, bool crouching, float dt)
+            => Animate(speed, grounded, swimming, crouching, dt, PlayerMoveState.Idle);
+
+        /// <summary>Procedural animation driven by the modular locomotion state.</summary>
+        public void Animate(float speed, bool grounded, bool swimming, bool crouching, float dt, PlayerMoveState state)
         {
-            if (_model != null) { AnimateModel(speed, grounded, swimming, crouching, dt); return; }
+            if (_model != null) { AnimateModel(speed, grounded, swimming, crouching, dt, state); return; }
             _crouchBlend = Mathf.MoveTowards(_crouchBlend, crouching ? 1f : 0f, dt * 6f);
             _swimBlend = Mathf.MoveTowards(_swimBlend, swimming ? 1f : 0f, dt * 3f);
+            _climbBlend = Mathf.MoveTowards(_climbBlend, state == PlayerMoveState.Climb ? 1f : 0f, dt * 6f);
+            if (_roll > 0f) _roll = Mathf.Max(0f, _roll - dt / 0.36f);
+            if (_dodge > 0f) _dodge = Mathf.Max(0f, _dodge - dt / 0.24f);
+            if (_land > 0f) _land = Mathf.Max(0f, _land - dt * 5f);
+
             float stride = Mathf.Clamp01(speed / 7f);
-            _walkPhase += dt * (4f + speed * 1.6f);
+            _walkPhase += dt * (4f + speed * 1.6f + _climbBlend * 3f);
             float s = Mathf.Sin(_walkPhase);
-            float legSwing = grounded ? s * 40f * stride : 15f;
+            float legSwing = grounded ? s * 40f * stride : (_climbBlend > 0.1f ? s * 35f : 15f);
             float armSwing = s * 35f * stride;
 
             float bob = grounded ? Mathf.Abs(Mathf.Cos(_walkPhase)) * 0.06f * stride : 0f;
-            Body.localPosition = new Vector3(0, 0.95f - _crouchBlend * 0.35f + bob, 0);
-            Body.localRotation = Quaternion.Euler(_crouchBlend * 18f + stride * 6f + _swimBlend * 60f, 0, 0);
-            LegL.localRotation = Quaternion.Euler(legSwing - _crouchBlend * 50f + _swimBlend * (s * 25f), 0, 0);
-            LegR.localRotation = Quaternion.Euler(-legSwing - _crouchBlend * 50f - _swimBlend * (s * 25f), 0, 0);
-            LegL.localPosition = new Vector3(-0.1f, LegPivotY - _crouchBlend * 0.3f, 0);
-            LegR.localPosition = new Vector3(0.1f, LegPivotY - _crouchBlend * 0.3f, 0);
+            float rollTuck = _roll > 0f ? Mathf.Sin(_roll * Mathf.PI) : 0f;
+            float rollPitch = _roll > 0f ? (1f - _roll) * 360f : 0f;
+            float dodgeLean = _dodge > 0f ? Mathf.Sin(_dodge * Mathf.PI) * -18f : 0f;
+            float landDip = _land > 0f ? Mathf.Sin(_land * Mathf.PI) * 0.12f : 0f;
+            float airLift = (!grounded && !swimming && _climbBlend < 0.1f) ? 1f : 0f;
+
+            Body.localPosition = new Vector3(0, 0.95f - _crouchBlend * 0.35f - rollTuck * 0.3f - landDip + bob, 0);
+            Body.localRotation = Quaternion.Euler(_crouchBlend * 18f + stride * 6f + _swimBlend * 60f + rollPitch + dodgeLean + _climbBlend * 8f, 0, 0);
+            LegL.localRotation = Quaternion.Euler(legSwing - _crouchBlend * 50f - rollTuck * 45f + _swimBlend * (s * 25f), 0, 0);
+            LegR.localRotation = Quaternion.Euler(-legSwing - _crouchBlend * 50f - rollTuck * 45f - _swimBlend * (s * 25f), 0, 0);
+            LegL.localPosition = new Vector3(-0.1f, LegPivotY - _crouchBlend * 0.3f - landDip * 0.5f, 0);
+            LegR.localPosition = new Vector3(0.1f, LegPivotY - _crouchBlend * 0.3f - landDip * 0.5f, 0);
 
             float swing = _swing > 0f ? Mathf.Sin((1f - _swing) * Mathf.PI) : 0f;
             float cast = _cast > 0f ? Mathf.Sin((1f - _cast) * Mathf.PI) : 0f;
             if (_swing > 0f) _swing = Mathf.Max(0f, _swing - dt * 3.2f);
             if (_cast > 0f) _cast = Mathf.Max(0f, _cast - dt * 3f);
             float swimArm = _swimBlend * Mathf.Sin(_walkPhase * 0.8f) * 70f;
-            ArmL.localRotation = Quaternion.Euler(-armSwing - cast * 80f + swimArm, 0, -8f - cast * 10f);
-            ArmR.localRotation = Quaternion.Euler(armSwing - swing * 140f + swing * swing * 60f - cast * 85f - swimArm, 0, 8f + swing * 10f);
-            Head.localRotation = Quaternion.Euler(-_swimBlend * 50f, 0, 0);
-            Cape.localRotation = Quaternion.Euler(-(10f + stride * 45f + (grounded ? 0f : 25f)) - Mathf.Sin(_walkPhase * 0.5f) * 4f * stride, 0, 0);
+            float climbArm = _climbBlend * (-95f + s * 35f);
+            ArmL.localRotation = Quaternion.Euler(-armSwing - cast * 80f + swimArm + climbArm - airLift * 35f, 0, -8f - cast * 10f - airLift * 20f);
+            ArmR.localRotation = Quaternion.Euler(armSwing - swing * 140f + swing * swing * 60f - cast * 85f - swimArm + climbArm - airLift * 35f, 0, 8f + swing * 10f + airLift * 20f);
+            Head.localRotation = Quaternion.Euler(-_swimBlend * 50f - _climbBlend * 15f, 0, 0);
+            Cape.localRotation = Quaternion.Euler(-(10f + stride * 45f + (grounded ? 0f : 25f) + rollTuck * 30f) - Mathf.Sin(_walkPhase * 0.5f) * 4f * stride, 0, 0);
         }
     }
 }

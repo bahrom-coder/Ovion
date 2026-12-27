@@ -227,16 +227,16 @@ def shell_grid(P, thick, outward, uv=None, rim_inner=True):
     recalc(bm); return bm
 
 
-# ============================================================================ proportions (1.78 m)
-PELVIS, WAIST, CHEST, UPCHEST = V((0, 0, 0.97)), V((0, 0, 1.10)), V((0, 0, 1.25)), V((0, 0, 1.37))
-NECK0, NECK1 = V((0, 0.005, 1.46)), V((0, 0.012, 1.555))
-SH, ELB, WRI = V((0.175, 0.0, 1.415)), V((0.365, 0.016, 1.225)), V((0.535, 0.0, 1.055))
+# ============================================================================ proportions (1.78 m athletic anime hero silhouette)
+PELVIS, WAIST, CHEST, UPCHEST = V((0, 0, 0.97)), V((0, 0, 1.11)), V((0, 0, 1.26)), V((0, 0, 1.38))
+NECK0, NECK1 = V((0, 0.005, 1.460)), V((0, 0.011, 1.542))
+SH, ELB, WRI = V((0.188, 0.0, 1.416)), V((0.372, 0.016, 1.225)), V((0.538, 0.0, 1.055))
 HAND_DIR = V((0.69, 0, -0.72)).normalized()
 PALM_IN = V((-0.72, 0, -0.69)).normalized()          # palm faces the thigh
-HIP, THIGH, KNEE = V((0.092, 0, 0.925)), V((0.102, -0.006, 0.72)), V((0.112, -0.014, 0.51))
-CALF, ANKLE = V((0.122, 0.014, 0.31)), V((0.13, 0.012, 0.09))
-BALL, TOE = V((0.134, -0.075, 0.025)), V((0.137, -0.15, 0.025))
-HEAD_C, HEAD_R = V((0, -0.004, 1.648)), V((0.077, 0.088, 0.106))
+HIP, THIGH, KNEE = V((0.088, 0, 0.925)), V((0.098, -0.004, 0.72)), V((0.108, -0.014, 0.51))
+CALF, ANKLE = V((0.118, 0.015, 0.31)), V((0.126, 0.012, 0.092))
+BALL, TOE = V((0.130, -0.074, 0.020)), V((0.132, -0.162, 0.018))
+HEAD_C, HEAD_R = V((0, -0.005, 1.635)), V((0.091, 0.098, 0.112))
 
 
 # ============================================================================ materials manifest
@@ -248,26 +248,28 @@ def mat(name, base=(1, 1, 1), metallic=0.0, smooth=0.4, baseMap="", normalMap=""
                       emissionColor=list(emission), emissionIntensity=emissionIntensity, tile=tile)
     return name
 
-GLOW = (0.32, 0.68, 1.0)
-M_SKIN = mat("M_Skin", (0.98, 0.84, 0.76), smooth=0.42)
-M_EYE = mat("M_Eye", baseMap="Eye_Base", emissionMap="Eye_Emission", emission=(1, 1, 1), emissionIntensity=1.2, smooth=0.85)
-M_LINE = mat("M_FaceLine", (0.05, 0.045, 0.07), smooth=0.2)
-M_LIPS = mat("M_Lips", (0.62, 0.36, 0.38), smooth=0.35)
-M_HAIR = mat("M_Hair", (0.04, 0.042, 0.06), smooth=0.45)
-M_HAIRHI = mat("M_HairHighlight", (0.06, 0.1, 0.24), smooth=0.5)
-M_NAVY = mat("M_JacketNavy", (0.10, 0.13, 0.27), smooth=0.3, baseMap="Weave_Base", normalMap="Weave_Normal", msMap="Weave_MS", tile=0.16)
-M_BLACK = mat("M_TrousersBlack", (0.07, 0.07, 0.085), smooth=0.28, baseMap="Weave_Base", normalMap="Weave_Normal", msMap="Weave_MS", tile=0.16)
-M_WHITE = mat("M_WhiteCloth", (0.9, 0.92, 0.96), smooth=0.25, baseMap="Weave_Base", normalMap="Weave_Normal", msMap="Weave_MS", tile=0.16)
-M_LEATHER = mat("M_Leather", (0.09, 0.085, 0.1), smooth=0.55, baseMap="Leather_Base", normalMap="Leather_Normal", msMap="Leather_MS", tile=0.13, normalScale=0.6)
-M_BROWN = mat("M_LeatherBrown", (0.24, 0.15, 0.1), smooth=0.5, baseMap="Leather_Base", normalMap="Leather_Normal", msMap="Leather_MS", tile=0.13, normalScale=0.6)
-M_SILVER = mat("M_Silver", (0.86, 0.88, 0.93), metallic=1.0, smooth=0.82, baseMap="Metal_Base", normalMap="Metal_Normal", normalScale=0.5, msMap="Metal_MS", tile=0.18)
-M_DARKMETAL = mat("M_DarkMetal", (0.16, 0.17, 0.22), metallic=1.0, smooth=0.86, baseMap="Metal_Base", normalMap="Metal_Normal", normalScale=0.4, msMap="Metal_MS", tile=0.18)
-M_GLOW = mat("M_Glow", (0.35, 0.68, 1.0), smooth=0.6, emission=GLOW, emissionIntensity=6.0)
-M_CRYSTAL = mat("M_Crystal", (0.25, 0.55, 1.0), smooth=0.95, emission=(0.35, 0.72, 1.0), emissionIntensity=3.5)
-M_CLOAK = mat("M_Cloak", (1, 1, 1), smooth=0.25, baseMap="Cloak_Base", normalMap="Weave_Normal", normalScale=0.6,
-              emissionMap="Cloak_Emission", emission=(1, 1, 1), emissionIntensity=4.0)
-M_LINING = mat("M_CloakLining", (0.06, 0.08, 0.2), smooth=0.3, baseMap="Weave_Base", normalMap="Weave_Normal", msMap="Weave_MS", tile=0.16)
-M_BOOT = mat("M_Boots", (0.075, 0.07, 0.08), smooth=0.6, baseMap="Leather_Base", normalMap="Leather_Normal", msMap="Leather_MS", tile=0.13, normalScale=0.6)
+GLOW = (0.30, 0.72, 0.96)
+M_SKIN = mat("M_Skin", (0.98, 0.86, 0.79), baseMap="Face_Base", smooth=0.26)
+M_EYE = mat("M_Eye", baseMap="Eye_Base", emissionMap="Eye_Emission", emission=(0.40, 0.72, 0.96), emissionIntensity=0.34, smooth=0.88)
+M_LINE = mat("M_FaceLine", (0.11, 0.08, 0.10), smooth=0.22)
+M_LIPS = mat("M_Lips", (0.72, 0.43, 0.42), smooth=0.32)
+M_HAIR = mat("M_Hair", (0.09, 0.095, 0.13), smooth=0.52)
+M_HAIRHI = mat("M_HairHighlight", (0.14, 0.23, 0.42), smooth=0.58)
+M_NAVY = mat("M_JacketNavy", (0.17, 0.26, 0.46), smooth=0.30, baseMap="Weave_Base", normalMap="Weave_Normal", msMap="Weave_MS", tile=0.15)
+M_SCARF = mat("M_Scarf", (0.52, 0.18, 0.21), smooth=0.28, baseMap="Weave_Base", normalMap="Weave_Normal", msMap="Weave_MS", tile=0.13)
+M_BLACK = mat("M_TrousersBlack", (0.14, 0.15, 0.19), smooth=0.28, baseMap="Weave_Base", normalMap="Weave_Normal", msMap="Weave_MS", tile=0.15)
+M_WHITE = mat("M_WhiteCloth", (0.90, 0.87, 0.81), smooth=0.26, baseMap="Weave_Base", normalMap="Weave_Normal", msMap="Weave_MS", tile=0.15)
+M_LEATHER = mat("M_Leather", (0.24, 0.17, 0.13), smooth=0.48, baseMap="Leather_Base", normalMap="Leather_Normal", msMap="Leather_MS", tile=0.13, normalScale=0.55)
+M_BROWN = mat("M_LeatherBrown", (0.40, 0.24, 0.15), smooth=0.48, baseMap="Leather_Base", normalMap="Leather_Normal", msMap="Leather_MS", tile=0.13, normalScale=0.55)
+M_SILVER = mat("M_Silver", (0.84, 0.87, 0.92), metallic=0.96, smooth=0.82, baseMap="Metal_Base", normalMap="Metal_Normal", normalScale=0.45, msMap="Metal_MS", tile=0.18)
+M_GOLD = mat("M_Gold", (0.84, 0.68, 0.38), metallic=0.92, smooth=0.80, baseMap="Metal_Base", normalMap="Metal_Normal", normalScale=0.40, msMap="Metal_MS", tile=0.18)
+M_DARKMETAL = mat("M_DarkMetal", (0.31, 0.35, 0.43), metallic=0.88, smooth=0.78, baseMap="Metal_Base", normalMap="Metal_Normal", normalScale=0.40, msMap="Metal_MS", tile=0.18)
+M_GLOW = mat("M_Glow", (0.34, 0.78, 1.0), smooth=0.65, emission=GLOW, emissionIntensity=3.0)
+M_CRYSTAL = mat("M_Crystal", (0.28, 0.68, 1.0), smooth=0.95, emission=(0.35, 0.78, 1.0), emissionIntensity=2.1)
+M_CLOAK = mat("M_Cloak", (1, 1, 1), smooth=0.26, baseMap="Cloak_Base", normalMap="Weave_Normal", normalScale=0.55,
+              emissionMap="Cloak_Emission", emission=(0.42, 0.74, 0.96), emissionIntensity=1.05)
+M_LINING = mat("M_CloakLining", (0.38, 0.13, 0.17), smooth=0.28, baseMap="Weave_Base", normalMap="Weave_Normal", msMap="Weave_MS", tile=0.15)
+M_BOOT = mat("M_Boots", (0.32, 0.19, 0.12), smooth=0.50, baseMap="Leather_Base", normalMap="Leather_Normal", msMap="Leather_MS", tile=0.13, normalScale=0.55)
 
 
 # ============================================================================ textures
@@ -353,75 +355,74 @@ def build_textures():
     save_png("Metal_Base", 0.9 + 0.1 * (brush - 0.5) + 0.06 * (mac - 0.5) - 0.06 * scr)
     save_png("Metal_Normal", normal_map(brush * 0.6 + scr * 0.4, 3.0))
     save_png("Metal_MS", np.ones((n, n)), alpha=np.clip(0.95 - 0.25 * scr - 0.12 * mac, 0, 1))
-    # ---- cloak: black twill, silver-white trim along edges/hem, glowing rune bands and a back emblem
-    U, Vv = xx, 1 - yy  # Vv: 0 at collar, 1 at hem (matches the cloak's UVs)
-    base = np.zeros((n, n, 3)); twill = 0.92 + 0.05 * (np.sin((xx + yy) * np.pi * 220) * 0.5 + 0.5) + 0.15 * (macro - 0.5)
-    for k, c in enumerate(srgb2lin((0.03, 0.03, 0.04))): base[..., k] = c * twill
-    base = np.clip(base ** (1 / 2.2), 0, 1)  # back to sRGB-ish storage
+    # ---- natural face shading map (soft cheek warmth, subtle eye-socket/nose-side & jaw shadows)
+    fy, fx = np.mgrid[0:512, 0:512] / 512.0
+    fb = np.ones((512, 512, 3)) * np.array([0.992, 0.980, 0.970])
+    blush_l = np.exp(-(((fx - 0.31) / 0.12) ** 2 + ((fy - 0.42) / 0.08) ** 2))
+    blush_r = np.exp(-(((fx - 0.69) / 0.12) ** 2 + ((fy - 0.42) / 0.08) ** 2))
+    nose_warm = np.exp(-(((fx - 0.50) / 0.042) ** 2 + ((fy - 0.43) / 0.085) ** 2)) * 0.40
+    eye_ao = (np.exp(-(((fx - 0.34) / 0.09) ** 2 + ((fy - 0.54) / 0.05) ** 2)) +
+              np.exp(-(((fx - 0.66) / 0.09) ** 2 + ((fy - 0.54) / 0.05) ** 2))) * 0.11
+    lip_ao = np.exp(-(((fx - 0.50) / 0.08) ** 2 + ((fy - 0.24) / 0.03) ** 2)) * 0.10
+    blush_mask = np.clip(blush_l + blush_r + nose_warm, 0, 1) * 0.42
+    fb = fb * (1 - blush_mask[..., None]) + np.array([0.98, 0.77, 0.72]) * blush_mask[..., None]
+    jaw_ao = np.exp(-(((fx - 0.50) / 0.28) ** 2 + ((fy - 0.16) / 0.08) ** 2)) * 0.14
+    fb *= (1 - np.clip(jaw_ao + eye_ao + lip_ao, 0, 0.4)[..., None] * np.array([0.16, 0.42, 0.48]))
+    save_png("Face_Base", np.clip(fb, 0, 1))
+    # ---- cloak: washed indigo wool twill, warm antique gold border trim & celestial compass star
+    U, Vv = xx, 1 - yy
+    base = np.zeros((n, n, 3)); twill = 0.94 + 0.04 * (np.sin((xx + yy) * np.pi * 220) * 0.5 + 0.5) + 0.12 * (macro - 0.5)
+    for k, c in enumerate(srgb2lin((0.11, 0.16, 0.32))): base[..., k] = c * twill
+    base = np.clip(base ** (1 / 2.2), 0, 1)
     em = np.zeros((n, n))
-    def edge_dist():
-        return np.minimum(np.minimum(U, 1 - U), 1 - Vv)
-    ed = edge_dist()
-    trim = ((ed > 0.006) & (ed < 0.016)).astype(float)
-    trim2 = ((ed > 0.022) & (ed < 0.026)).astype(float)
-    rnd = random.Random(21); segs = []
-    # rune band along both side edges and the hem, between the trims
-    for i in range(46):
-        t = (i + 0.5) / 46
-        s = n * 0.03
-        segs += glyph_segs(0.06 * n, t * n, s, rnd) + glyph_segs(0.94 * n, t * n, s, rnd)
-    for i in range(36):
-        t = (i + 0.5) / 36
-        segs += glyph_segs(t * n, n * 0.06, n * 0.03, rnd)   # hem is at image row 0 (V=1)
-    runes = seg_mask(n, segs, 2.2)
-    # emblem on the back: ring + four-point star, like the OVION mark
+    ed = np.minimum(np.minimum(U, 1 - U), 1 - Vv)
+    trim = ((ed > 0.005) & (ed < 0.015)).astype(float)
+    trim2 = ((ed > 0.022) & (ed < 0.028)).astype(float)
     cx, cy = 0.5 * n, (1 - 0.30) * n
     rr = np.hypot(xx * n - cx, yy * n - cy)
-    ring = np.clip(1 - np.abs(rr - 0.11 * n) / 3.0, 0, 1) + np.clip(1 - np.abs(rr - 0.125 * n) / 1.6, 0, 1)
+    ring = np.clip(1 - np.abs(rr - 0.088 * n) / 2.2, 0, 1) + np.clip(1 - np.abs(rr - 0.104 * n) / 1.5, 0, 1)
     ang = np.arctan2(yy * n - cy, xx * n - cx)
-    star_r = 0.16 * n * (np.abs(np.cos(2 * ang)) ** 6) + 0.03 * n
-    star = np.clip(1 - np.abs(rr - star_r) / 2.4, 0, 1) * (rr < 0.2 * n)
-    glyph_ring = []
-    for i in range(24):
-        a = 2 * math.pi * i / 24
-        glyph_ring += glyph_segs(cx + math.cos(a) * 0.145 * n, cy + math.sin(a) * 0.145 * n, n * 0.018, rnd)
-    emblem = np.clip(ring + star, 0, 1); emblem = np.maximum(emblem, seg_mask(n, glyph_ring, 1.6))
-    # faint flowing lines rising from the hem
-    flow = np.clip(1 - np.abs(np.sin(U * np.pi * 9 + np.sin(Vv * 7) * 0.6)) * 30, 0, 1) * smooth_np(0.55, 1.0, Vv) * 0.6
-    em = np.clip(runes + emblem + flow, 0, 1) * (1 - trim)
-    white = np.array([0.88, 0.9, 0.95]); blue = np.array([0.35, 0.65, 1.0])
-    base = base * (1 - trim[..., None]) + white * trim[..., None]
-    base = base * (1 - trim2[..., None] * 0.7) + blue * 0.5 * trim2[..., None] * 0.7
+    star_r = 0.135 * n * (np.abs(np.cos(2 * ang)) ** 7) + 0.024 * n
+    star = np.clip(1 - np.abs(rr - star_r) / 2.0, 0, 1) * (rr < 0.155 * n)
+    hem_dots = np.zeros((n, n))
+    for i in range(1, 12):
+        hx = i / 12.0 * n; hy = 0.044 * n
+        dr = np.abs(xx * n - hx) + np.abs(yy * n - hy)
+        hem_dots = np.maximum(hem_dots, np.clip(1 - np.abs(dr - 0.009 * n) / 1.6, 0, 1))
+    em = np.clip(ring + star + hem_dots * 0.85, 0, 1) * (1 - trim)
+    gold = np.array([0.84, 0.70, 0.42]); blue = np.array([0.38, 0.72, 1.0])
+    base = base * (1 - trim[..., None]) + gold * trim[..., None]
+    base = base * (1 - trim2[..., None] * 0.75) + blue * 0.7 * trim2[..., None] * 0.75
     base = base * (1 - em[..., None]) + blue * em[..., None]
     save_png("Cloak_Base", base)
-    save_png("Cloak_Emission", np.stack([em * 0.35, em * 0.68, em * 1.0], -1) + np.stack([trim2 * 0.1, trim2 * 0.2, trim2 * 0.35], -1))
-    # ---- anime eye (UV space = eye shape, see build_face)
+    save_png("Cloak_Emission", np.stack([em * 0.35, em * 0.72, em * 1.0], -1) + np.stack([trim2 * 0.14, trim2 * 0.30, trim2 * 0.55], -1))
+    # ---- anime eye (rich multi-toned sapphire + lower golden-aqua reflection + crisp lid shadow)
     eb = np.zeros((512, 512, 3)); ee = np.zeros((512, 512, 3))
     ey, ex = np.mgrid[0:512, 0:512] / 512.0
-    wx, wy = ex * EYE_W, ey * EYE_VSPAN - EYE_V0       # metres in the eye plane
-    sclera = np.array([0.96, 0.97, 1.0]) * (0.86 + 0.14 * np.clip((EYE_TOPMEAN - wy) / 0.012, 0, 1))[..., None]
+    wx, wy = ex * EYE_W, ey * EYE_VSPAN - EYE_V0
+    sclera = np.array([0.97, 0.975, 1.0]) * (0.82 + 0.18 * np.clip((EYE_TOPMEAN - wy) / 0.011, 0, 1))[..., None]
     eb[:] = sclera
-    icx, icy, ir = EYE_W * 0.52, 0.0042, 0.0098
-    d = np.hypot(wx - icx, (wy - icy) * 0.92); a = np.arctan2(wy - icy, wx - icx)
+    icx, icy, ir = EYE_W * 0.52, 0.0045, 0.0116
+    d = np.hypot(wx - icx, (wy - icy) * 0.90); a = np.arctan2(wy - icy, wx - icx)
     t = np.clip(d / ir, 0, 1)
-    vert = np.clip((wy - (icy - ir)) / (2 * ir), 0, 1)                 # 0 bottom .. 1 top
-    deep = np.array([0.04, 0.07, 0.22]); mid = np.array([0.12, 0.36, 0.85]); light = np.array([0.45, 0.85, 1.0])
-    iris = deep[None, None] * vert[..., None] + (mid * (1 - vert[..., None]) + light * (1 - vert[..., None]) ** 2 * 0.6)
-    streak = 0.85 + 0.15 * np.sin(a * 38)
-    iris = iris * streak[..., None] * (0.75 + 0.35 * t[..., None])
+    vert = np.clip((wy - (icy - ir)) / (2 * ir), 0, 1)
+    deep = np.array([0.04, 0.08, 0.28]); mid = np.array([0.16, 0.46, 0.96]); light = np.array([0.56, 0.92, 1.0])
+    iris = deep[None, None] * (vert[..., None] ** 0.82) + (mid * (1 - vert[..., None]) + light * (1 - vert[..., None]) ** 2 * 0.78)
+    streak = 0.86 + 0.14 * np.sin(a * 42)
+    iris = iris * streak[..., None] * (0.76 + 0.34 * t[..., None])
     limbal = np.clip((t - 0.86) / 0.14, 0, 1)
-    iris = iris * (1 - 0.8 * limbal[..., None])
-    pupil = np.clip(1 - (np.hypot(wx - icx, (wy - icy) * 0.85) - 0.0036) / 0.0006, 0, 1)
+    iris = iris * (1 - 0.82 * limbal[..., None])
+    pupil = np.clip(1 - (np.hypot(wx - icx, (wy - icy) * 0.85) - 0.0040) / 0.0006, 0, 1)
     iris = iris * (1 - pupil[..., None]) + np.array([0.01, 0.015, 0.05]) * pupil[..., None]
     inside = (d < ir).astype(float)
     eb = eb * (1 - inside[..., None]) + iris * inside[..., None]
-    for hx, hy, hr in ((icx + 0.0042, icy + 0.0045, 0.0026), (icx - 0.0045, icy - 0.004, 0.0012)):
+    for hx, hy, hr in ((icx + 0.0049, icy + 0.0050, 0.0032), (icx - 0.0050, icy - 0.0046, 0.0016), (icx + 0.0038, icy - 0.0050, 0.0011)):
         hl = np.clip(1 - (np.hypot(wx - hx, wy - hy) - hr) / 0.0004, 0, 1)
         eb = eb * (1 - hl[..., None]) + hl[..., None]
-    lid = np.clip((wy - (EYE_TOPMEAN - 0.006)) / 0.006, 0, 1)            # lash shadow on the upper iris
-    eb = eb * (1 - 0.55 * lid[..., None])
-    glow = inside * (1 - pupil) * (1 - limbal) * (0.35 + 0.65 * (1 - vert))
-    ee[:] = (np.array([0.15, 0.45, 1.0]) * glow[..., None])
+    lid = np.clip((wy - (EYE_TOPMEAN - 0.006)) / 0.006, 0, 1)
+    eb = eb * (1 - 0.50 * lid[..., None])
+    glow = inside * (1 - pupil) * (1 - limbal) * (0.38 + 0.62 * (1 - vert))
+    ee[:] = (np.array([0.18, 0.52, 1.0]) * glow[..., None])
     save_png("Eye_Base", np.clip(eb, 0, 1)); save_png("Eye_Emission", np.clip(ee, 0, 1))
 
 
@@ -430,34 +431,33 @@ def smooth_np(e0, e1, x):
 
 
 # eye shape constants (shared by texture + mesh)
-EYE_W = 0.034; EYE_V0 = 0.011; EYE_VSPAN = 0.038; EYE_TOPMEAN = 0.0125
+EYE_W = 0.039; EYE_V0 = 0.013; EYE_VSPAN = 0.044; EYE_TOPMEAN = 0.0145
 
 
-def eye_top(a): a = clamp01(a); return 0.0065 * a + 0.0128 * math.sin(math.pi * a ** 0.75) ** 0.7
-def eye_bot(a): a = clamp01(a); return 0.0045 * a - 0.0055 * math.sin(math.pi * a) ** 1.3
+def eye_top(a): a = clamp01(a); return 0.0070 * a + 0.0145 * math.sin(math.pi * a ** 0.75) ** 0.7
+def eye_bot(a): a = clamp01(a); return 0.0045 * a - 0.0060 * math.sin(math.pi * a) ** 1.3
 
 
 # ============================================================================ body
 def build_body():
     p = Part("Body", [M_SKIN])
     nodes = [PELVIS, WAIST, CHEST, UPCHEST, NECK0, NECK1]
-    radii = [(0.12, 0.088), (0.1, 0.074), (0.118, 0.082), (0.132, 0.082), 0.05, 0.046]
+    radii = [(0.112, 0.082), (0.095, 0.070), (0.118, 0.080), (0.130, 0.080), 0.048, 0.045]
     edges = [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5)]
     for s in (1, -1):
         f = (lambda q: V(q)) if s > 0 else mirror
         b = len(nodes)
         nodes += [f(SH), f(ELB), f(WRI), f(WRI + HAND_DIR * 0.09)]
-        radii += [0.044, 0.033, (0.027, 0.02), (0.024, 0.011)]
+        radii += [0.042, 0.032, (0.026, 0.019), (0.022, 0.011)]
         edges += [(3, b), (b, b + 1), (b + 1, b + 2), (b + 2, b + 3)]
         b = len(nodes)
         nodes += [f(HIP), f(THIGH), f(KNEE), f(CALF), f(ANKLE), f(TOE)]
-        radii += [0.076, 0.062, 0.043, 0.045, 0.032, (0.028, 0.02)]
+        radii += [0.070, 0.056, 0.040, 0.042, 0.030, (0.026, 0.018)]
         edges += [(0, b), (b, b + 1), (b + 1, b + 2), (b + 2, b + 3), (b + 3, b + 4), (b + 4, b + 5)]
     me = skin(nodes, edges, radii, sub=1)
-    # Everything below the collar is covered by clothing: cull it (standard game-ready practice,
-    # avoids skin poking through cloth when animated).
+    # Everything below collarbone is clothed: cull unseen body vertices cleanly.
     bm = bmesh.new(); bm.from_mesh(me)
-    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < 1.43], context="VERTS")
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < 1.38], context="VERTS")
     bm.to_mesh(me); bm.free()
     p.add_mesh(me, M_SKIN)
     return p
@@ -465,22 +465,45 @@ def build_body():
 
 def build_head():
     p = Part("Head", [M_SKIN])
-    bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=32, v_segments=22, radius=1.0)
+    bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=36, v_segments=26, radius=1.0)
+    uvl = bm.loops.layers.uv.new("UVMap")
     for v in bm.verts:
         x, y, z = v.co
+        # Sculpted 5-point anime jawline + expressive cheekbones + graceful pointed chin
         if z < 0:
-            k = (-z) ** 1.6
-            x *= 1 - 0.42 * k
-            y *= (1 - 0.12 * k) if y < 0 else (1 - 0.4 * k)
-            if y < 0: y -= 0.06 * k * (1 - abs(x))          # chin forward
-        if y < -0.55: y = -0.55 + (y + 0.55) * 0.55           # flatter anime face
-        if y > 0: y *= 1.07
-        # cheekbones and a small nose
-        y -= 0.06 * math.exp(-((x) ** 2 / 0.006 + (z + 0.33) ** 2 / 0.01)) * (y < 0)
+            k = (-z) ** 1.45
+            jaw = smooth(-0.20, -0.95, z)
+            x *= 1 - 0.34 * k - 0.08 * jaw * (1 - abs(x))
+            y *= (1 - 0.14 * k) if y < 0 else (1 - 0.36 * k)
+            if y < 0:
+                y -= 0.056 * k * (1 - abs(x) * 0.72)
+        if y < -0.50:
+            y = -0.50 + (y + 0.50) * 0.52
+        if y > 0:
+            y *= 1.08
+        if y < -0.35:
+            eye_l = math.exp(-((abs(x) - 0.36) ** 2 / 0.065 + (z + 0.12) ** 2 / 0.045))
+            y += 0.022 * eye_l
+            nose_bridge = math.exp(-(x ** 2 / 0.012 + (z + 0.28) ** 2 / 0.07))
+            nose_tip = math.exp(-(x ** 2 / 0.008 + (z + 0.41) ** 2 / 0.016))
+            y -= 0.052 * nose_bridge + 0.088 * nose_tip
         v.co = V((x * HEAD_R.x, y * HEAD_R.y, z * HEAD_R.z)) + HEAD_C
+    for f in bm.faces:
+        for l in f.loops:
+            co = l.vert.co
+            if co.y < HEAD_C.y:
+                u = clamp01((co.x / HEAD_R.x) * 0.5 + 0.5)
+                vv = clamp01(((co.z - HEAD_C.z) / HEAD_R.z) * 0.5 + 0.5)
+                l[uvl].uv = (u, vv)
+            else:
+                l[uvl].uv = (0.04, 0.96)
     p.add_bm(bm, M_SKIN)
-    for s in (1, -1):  # ears
-        e = ellipsoid(HEAD_C + V((s * HEAD_R.x * 0.97, 0.012, -0.012)), (0.011, 0.019, 0.026), 10, 8)
+    for s in (1, -1):
+        ear_rot = Quaternion(V((0, 0, 1)), -s * math.radians(18)) @ Quaternion(V((1, 0, 0)), math.radians(6))
+        e = ellipsoid(HEAD_C + V((s * HEAD_R.x * 0.96, 0.014, -0.014)), (0.011, 0.018, 0.028), 10, 8, rot=ear_rot)
+        uv_e = e.loops.layers.uv.new("UVMap")
+        for f in e.faces:
+            for l in f.loops: l[uv_e].uv = (0.04, 0.96)
         p.add_bm(e, M_SKIN)
     return p
 
@@ -493,16 +516,16 @@ def build_face(head):
         hit = cast(hb, (x, -0.5, z), (0, 1, 0))
         return hit[0] + hit[1] * lift, hit[1]
 
-    EZ = 1.627
+    EZ = 1.616
     for s in (1, -1):
-        x0 = 0.0135
+        x0 = 0.0145
         bm = bmesh.new(); uvl = bm.loops.layers.uv.new("UVMap")
         A, T = 14, 8; grid = []
         for i in range(A + 1):
             a = i / A; col = []
             for j in range(T + 1):
                 b = lerp(eye_bot(a), eye_top(a), j / T)
-                pos, _ = onface(s * (x0 + a * EYE_W), EZ + b, 0.0009)
+                pos, _ = onface(s * (x0 + a * (EYE_W + 0.002)), EZ + b, 0.0009)
                 col.append((bm.verts.new(pos), (a, (b + EYE_V0) / EYE_VSPAN)))
             grid.append(col)
         for i in range(A):
@@ -514,37 +537,50 @@ def build_face(head):
         for f in bm.faces:
             if f.normal.y > 0: f.normal_flip()
         p.add_bm(bm, M_EYE)
-        # upper lash line with a flick at the outer corner
+        # expressive upper lash with sharp outer wing
         pts, nrm = [], []
         for i in range(19):
-            a = -0.04 + i / 18 * 1.16
-            b = eye_top(min(a, 1.0)) + 0.0006 + (max(a - 1.0, 0) * 0.05)
-            q, n = onface(s * (x0 + a * EYE_W), EZ + b, 0.0011); pts.append(q); nrm.append(n)
-        p.add_bm(sweep(pts, nrm, 0.0032, 0.0012, taper=lambda t: 0.35 + 0.9 * math.sin(math.pi * min(t * 1.1, 1)) ** 0.5), M_LINE)
-        # lower lash, outer half only
+            a = -0.04 + i / 18 * 1.18
+            b = eye_top(min(a, 1.0)) + 0.0007 + (max(a - 1.0, 0) * 0.055)
+            q, n = onface(s * (x0 + a * (EYE_W + 0.002)), EZ + b, 0.0012); pts.append(q); nrm.append(n)
+        p.add_bm(sweep(pts, nrm, 0.0034, 0.0012, taper=lambda t: 0.35 + 0.9 * math.sin(math.pi * min(t * 1.1, 1)) ** 0.5), M_LINE)
+        # delicate outer lower lash accent
         pts, nrm = [], []
         for i in range(8):
-            a = 0.5 + i / 7 * 0.5
-            q, n = onface(s * (x0 + a * EYE_W), EZ + eye_bot(a) - 0.0004, 0.0011); pts.append(q); nrm.append(n)
-        p.add_bm(sweep(pts, nrm, 0.0014, 0.0008, taper=lambda t: 0.2 + 0.8 * t), M_LINE)
-        # brows: straight, slightly lowered inner end -> calm, confident
+            a = 0.52 + i / 7 * 0.48
+            q, n = onface(s * (x0 + a * (EYE_W + 0.002)), EZ + eye_bot(a) - 0.0004, 0.0011); pts.append(q); nrm.append(n)
+        p.add_bm(sweep(pts, nrm, 0.0015, 0.0008, taper=lambda t: 0.25 + 0.75 * t), M_LINE)
+        # confident expressive eyebrows positioned cleanly above eyes + delicate upper eyelid fold
+        pts, nrm = [], []
+        for i in range(13):
+            a = 0.08 + i / 12 * 0.84
+            b = eye_top(a) + 0.0036
+            q, n = onface(s * (x0 + a * (EYE_W + 0.002)), EZ + b, 0.0010); pts.append(q); nrm.append(n)
+        p.add_bm(sweep(pts, nrm, 0.0008, 0.0005, taper=lambda t: math.sin(math.pi * t)), M_LINE)
         pts, nrm = [], []
         for i in range(12):
-            a = -0.08 + i / 11 * 1.15
-            z = EZ + 0.024 + 0.003 * math.sin(math.pi * clamp01(a)) + 0.0045 * a
-            q, n = onface(s * (x0 + a * EYE_W), z, 0.0012); pts.append(q); nrm.append(n)
-        p.add_bm(sweep(pts, nrm, 0.0042, 0.0012, taper=lambda t: 1.0 - 0.7 * t ** 1.5), M_LINE)
-    # mouth: a short line with the faintest smirk
+            a = -0.08 + i / 11 * 1.16
+            z = EZ + 0.023 + 0.0032 * math.sin(math.pi * clamp01(a)) + 0.004 * a
+            q, n = onface(s * (x0 + a * (EYE_W + 0.002)), z, 0.0013); pts.append(q); nrm.append(n)
+        p.add_bm(sweep(pts, nrm, 0.0035, 0.0011, taper=lambda t: 1.0 - 0.72 * t ** 1.4), M_LINE)
+    # subtle warm micro-shadow under nose tip (no harsh black speck)
+    pts, nrm = [], []
+    for i in range(4):
+        t = i / 3
+        q, n = onface(0.0018 + t * 0.0012, 1.591 - t * 0.0018, 0.0005); pts.append(q); nrm.append(n)
+    p.add_bm(sweep(pts, nrm, 0.0005, 0.0002, taper=lambda t: math.sin(math.pi * (0.2 + 0.6 * t))), M_LIPS)
+    # crisp confident mouth + faint lower-lip tint arc
     pts, nrm = [], []
     for i in range(9):
-        t = i / 8; x = lerp(-0.0095, 0.0095, t)
-        q, n = onface(x, 1.585 + 0.0012 * (t - 0.5) * 2 + 0.0009 * math.sin(math.pi * t), 0.0008); pts.append(q); nrm.append(n)
-    p.add_bm(sweep(pts, nrm, 0.0013, 0.0006, taper=lambda t: 0.4 + 0.6 * math.sin(math.pi * t)), M_LIPS)
-    # nose tip shading line
+        t = i / 8; x = lerp(-0.0110, 0.0110, t)
+        z = 1.574 + 0.0015 * ((t - 0.5) * 2) ** 2 + 0.0008 * (t - 0.5)
+        q, n = onface(x, z, 0.0008); pts.append(q); nrm.append(n)
+    p.add_bm(sweep(pts, nrm, 0.0015, 0.0006, taper=lambda t: 0.35 + 0.65 * math.sin(math.pi * t)), M_LIPS)
     pts, nrm = [], []
     for i in range(5):
-        t = i / 4; q, n = onface(lerp(-0.003, 0.003, t), 1.6055, 0.0008); pts.append(q); nrm.append(n)
-    p.add_bm(sweep(pts, nrm, 0.0012, 0.0005), M_LINE)
+        t = i / 4; x = lerp(-0.0045, 0.0045, t)
+        q, n = onface(x, 1.5695, 0.0007); pts.append(q); nrm.append(n)
+    p.add_bm(sweep(pts, nrm, 0.0010, 0.0004, taper=lambda t: math.sin(math.pi * t)), M_LIPS)
     return p
 
 
@@ -553,125 +589,264 @@ def head_point(d, scale=1.0):
 
 
 def hairline(d):
-    # front hairline high on the forehead, low at the nape
     front = clamp01(-d.y); back = clamp01(d.y)
-    return lerp(-0.25, 0.35, front ** 1.5) - 0.45 * back ** 1.2
+    return lerp(0.28, 0.62, front ** 1.3) - 0.45 * back ** 1.2
+
+
+def hair_ribbon(pts, nrms, w0, w_mid, thick=0.009):
+    """Sculpted anime hair blade: curved diamond/crescent cross-section with crisp central spine."""
+    bm = bmesh.new(); n = len(pts); rings = []
+    for i in range(n):
+        u = i / max(n - 1, 1)
+        tan = pts[min(i + 1, n - 1)] - pts[max(i - 1, 0)]
+        if tan.length < 1e-6: tan = V((0, 0, -1))
+        _, nn, side = frame(tan, nrms[i])
+        env = math.sin(math.pi * (0.14 + 0.86 * u)) ** 0.5 * (1.0 - 0.92 * (u ** 2.2))
+        hw = lerp(w0, w_mid, smooth(0.0, 0.42, u)) * max(env, 0.04) * 0.5
+        th = thick * max(env, 0.12)
+        if i == n - 1:
+            tip = bm.verts.new(pts[i])
+            rings.append([tip])
+        else:
+            p = pts[i]
+            rings.append([
+                bm.verts.new(p - side * hw),
+                bm.verts.new(p + nn * th * 0.85),
+                bm.verts.new(p + side * hw),
+                bm.verts.new(p - nn * th * 0.40),
+            ])
+    for i in range(n - 1):
+        a, b = rings[i], rings[i + 1]
+        if len(b) == 1:
+            for k in range(4):
+                bm.faces.new((a[k], b[0], a[(k + 1) % 4]))
+        else:
+            for k in range(4):
+                bm.faces.new((a[k], b[k], b[(k + 1) % 4], a[(k + 1) % 4]))
+    bm.faces.new(rings[0][::-1])
+    recalc(bm); return bm
 
 
 def build_hair():
     p = Part("Hair", [M_HAIR, M_HAIRHI])
-    # scalp cap
-    bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=28, v_segments=18, radius=1.0)
+    # Sculpted full scalp hair volume tucked strictly UNDER outer hair ribbons (zero forehead stair-step visible)
+    bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=32, v_segments=22, radius=1.0)
     kill = [v for v in bm.verts if v.co.z < hairline(v.co)]
     bmesh.ops.delete(bm, geom=kill, context="VERTS")
     for v in bm.verts:
-        v.co = head_point(v.co, 1.0) + (head_point(v.co, 1.0) - HEAD_C).normalized() * 0.006
+        d = v.co.normalized()
+        loft = 0.011 + 0.008 * clamp01(d.y) + 0.011 * clamp01(d.z)
+        v.co = head_point(v.co, 1.0) + V((d.x, d.y * 1.1, d.z)).normalized() * loft
     p.add_bm(bm, M_HAIR)
 
-    crown = V((0, 0.3, 1)).normalized()
-    golden = math.pi * (3 - math.sqrt(5)); roots = []
-    for i in range(900):
-        z = 1 - (i + 0.5) / 900 * 2; r = math.sqrt(1 - z * z); a = i * golden
-        d = V((math.cos(a) * r, math.sin(a) * r, z))
-        if d.z > hairline(d) + 0.05: roots.append(d)
-    rnd = random.Random(3); rnd.shuffle(roots)
-    curves = {M_HAIR: [], M_HAIRHI: []}
-    for d in roots[:150]:
-        t = d * d.dot(crown) - crown
-        if t.length < 1e-3: t = V((rnd.uniform(-1, 1), -1, 0))
-        t.normalize()
-        front = d.y < -0.25 and abs(d.x) < 0.75
-        back = d.y > 0.2
-        side = not front and not back
-        L = (rnd.uniform(0.85, 1.1) if front else rnd.uniform(0.75, 1.0) if side else rnd.uniform(0.85, 1.15))
-        L *= 1.0 if d.z < 0.7 else rnd.uniform(0.7, 1.0)
-        n = 7; seg = L / n; pnt = d * 1.06; v = t; pts = [head_point(d * 1.0, 1.0)]
-        for k in range(n):
-            grav = 0.18 if not front else 0.32
-            v = (v + V((0, 0, -grav)) + V((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-1, 1))) * 0.08).normalized()
-            if k >= n - 2: v = (v + pnt.normalized() * 0.35 * (0.5 if front else 1.0)).normalized()   # flicked tips
-            nxt = pnt + v * seg
-            rmin = 1.1 + 0.014 * k
-            if nxt.length < rmin: nxt = nxt.normalized() * rmin
-            if front and nxt.z < -0.12: break           # bangs stop at the brows
-            pnt = nxt; pts.append(head_point(pnt))
-        if len(pts) < 3: continue
-        width = rnd.uniform(0.017, 0.025) * (1.1 if back else 1.0)
-        hi = rnd.random() < 0.2 and d.z > 0.25
-        curves[M_HAIRHI if hi else M_HAIR].append((pts, width))
-    for m, strands in curves.items():
-        cu = bpy.data.curves.new("hair", "CURVE"); cu.dimensions = "3D"
-        cu.bevel_depth = 1.0; cu.bevel_resolution = 0; cu.resolution_u = 3; cu.use_fill_caps = True
-        cu.twist_mode = "MINIMUM"
-        for pts, w in strands:
-            sp = cu.splines.new("POLY" if False else "BEZIER"); sp.bezier_points.add(len(pts) - 1)
-            for i, (bp, q) in enumerate(zip(sp.bezier_points, pts)):
-                bp.co = q; bp.handle_left_type = bp.handle_right_type = "AUTO"
-                tt = i / (len(pts) - 1)
-                bp.radius = w * (1 - tt) ** 0.85 + 0.0008
-        ob = link(bpy.data.objects.new("hair", cu))
-        p.add_mesh(evaluated_mesh(ob), m)
+    def make_lock(roots_d, dirs, lengths, w0, w_mid, thick=0.010, mat=M_HAIR, min_scale=1.07, out_lift=0.18, root_scale=1.02):
+        for rd, dv, L in zip(roots_d, dirs, lengths):
+            start = head_point(rd.normalized(), root_scale)
+            pts, nrms = [start], []
+            cur = rd.normalized()
+            v = dv.normalized()
+            steps = 7
+            seg = L / steps
+            for k in range(steps + 1):
+                nrm = V((cur.x, cur.y, max(0.15, cur.z))).normalized()
+                nrms.append(nrm)
+                if k == steps: break
+                if k >= steps - 2:
+                    v = (v + nrm * out_lift).normalized()
+                nxt_w = pts[-1] + v * seg
+                rel = nxt_w - HEAD_C
+                scaled = V((rel.x / HEAD_R.x, rel.y / HEAD_R.y, rel.z / HEAD_R.z))
+                min_r = min_scale + 0.03 * (k / steps)
+                if scaled.length < min_r:
+                    scaled = scaled.normalized() * min_r
+                    nxt_w = head_point(scaled, 1.0)
+                cur = scaled
+                pts.append(nxt_w)
+            p.add_bm(hair_ribbon(pts, nrms, w0, w_mid, thick), mat)
+
+    # 1. Crown-radiating swept anime bangs covering forehead cleanly above eyebrows (hides scalp edge completely!)
+    part_x = -0.22
+    for k in range(13):
+        t = k / 12.0
+        bx = lerp(-0.78, 0.78, t)
+        rx = lerp(part_x, bx, 0.36)
+        rd = V((rx, -0.32, 0.88))
+        aside = -0.32 if bx < part_x else 0.36
+        L = 0.155 if abs(bx - part_x) < 0.16 else (0.182 if abs(bx) < 0.48 else 0.200)
+        dv = V((aside * 0.48 + (bx - part_x) * 0.38, -0.52, -0.82))
+        mat = M_HAIRHI if k in (9,) else M_HAIR
+        ms = 1.125 if k in (9,) else 1.085
+        w0 = 0.024 if k == 9 else 0.033
+        w_m = 0.030 if k == 9 else 0.040
+        rs = 1.005 if k == 9 else 0.96
+        make_lock([rd], [dv], [L], w0, w_m, 0.012, mat, min_scale=ms, out_lift=0.14, root_scale=rs)
+
+    # 2. Natural gravity-draped side-locks softly framing cheekbones and jawline (no stiff side horns)
+    for s in (1, -1):
+        for j in range(3):
+            z0 = 0.78 - j * 0.14
+            y0 = -0.36 + j * 0.18
+            rd = V((s * 0.72, y0, z0))
+            dv = V((s * 0.10, -0.14, -0.98))
+            L = 0.195 - j * 0.010
+            make_lock([rd], [dv], [L], 0.030, 0.035, 0.011, M_HAIR, min_scale=1.075, out_lift=0.08)
+        make_lock([V((s * 0.84, 0.10, 0.46))], [V((s * 0.14, -0.05, -0.98))], [0.150], 0.025, 0.026, 0.009, M_HAIR, min_scale=1.07, out_lift=0.07)
+
+    # 3. Layered flowing crown & back anime hair locks falling naturally around nape & collar
+    for row_idx, (n_locks, z_start, len_base, thick_r) in enumerate((
+        (16, 0.90, 0.24, 0.012),
+        (16, 0.56, 0.20, 0.011),
+        (12, 0.22, 0.14, 0.010),
+    )):
+        for i in range(n_locks):
+            u = i / max(n_locks - 1, 1)
+            phi = lerp(math.radians(-122), math.radians(122), u) + (0.07 if row_idx % 2 else -0.05)
+            rd = V((math.sin(phi) * 0.85, math.cos(phi) * 0.78, z_start))
+            flare = 0.10 if row_idx < 2 else 0.05
+            dv = V((math.sin(phi) * 0.15, math.cos(phi) * flare + 0.10, -0.97))
+            L = len_base + 0.018 * math.sin(i * 2.1 + row_idx)
+            mat = M_HAIRHI if (row_idx == 0 and i == 11) else M_HAIR
+            make_lock([rd], [dv], [L], 0.030, 0.038, thick_r, mat, min_scale=1.07, out_lift=0.09)
+
+    # 4. Expressive single asymmetric anime crown sweep
+    make_lock([V((-0.03, -0.06, 0.98))],
+              [V((0.42, 0.38, 0.22))],
+              [0.082], 0.017, 0.018, 0.007, M_HAIR, min_scale=1.07, out_lift=0.05)
     return p
 
 
-# ============================================================================ clothes
+# ============================================================================ clothes (heroic V-taper adventurer coat + breastplate)
 def build_jacket():
-    p = Part("Jacket", [M_NAVY, M_WHITE, M_SILVER])
-    nodes = [V((0, 0, 0.98)), WAIST, CHEST, UPCHEST, NECK0 + V((0, 0, -0.005))]
-    radii = [(0.148, 0.112), (0.124, 0.096), (0.144, 0.106), (0.161, 0.106), 0.063]
-    edges = [(0, 1), (1, 2), (2, 3), (3, 4)]
+    p = Part("Jacket", [M_NAVY, M_WHITE, M_SILVER, M_GOLD, M_SCARF])
+    torso_nodes = [V((0, 0, 0.92)), WAIST, CHEST, UPCHEST, NECK0 + V((0, 0, -0.008))]
+    torso_radii = [(0.130, 0.098), (0.114, 0.084), (0.140, 0.100), (0.162, 0.102), 0.056]
+    torso_edges = [(0, 1), (1, 2), (2, 3), (3, 4)]
+    torso_only = Part("TorsoOnly", [M_NAVY])
+    torso_only.add_mesh(skin(torso_nodes, torso_edges, torso_radii, sub=2), M_NAVY)
+    torso_bvh = [torso_only.bvh()]
+
+    nodes = list(torso_nodes)
+    radii = list(torso_radii)
+    edges = list(torso_edges)
     for s in (1, -1):
         f = (lambda q: V(q)) if s > 0 else mirror
         b = len(nodes); nodes += [f(SH), f(ELB), f(WRI + HAND_DIR * -0.01)]
-        radii += [0.058, 0.046, 0.04]; edges += [(3, b), (b, b + 1), (b + 1, b + 2)]
+        radii += [0.054, 0.043, 0.036]; edges += [(3, b), (b, b + 1), (b + 1, b + 2)]
     p.add_mesh(skin(nodes, edges, radii, sub=2), M_NAVY)
-    # white high-collared shirt edge peeking above the armour + white cuffs
-    p.add_bm(tube([NECK0 + V((0, 0, -0.01)), NECK0 + V((0, 0.002, 0.045))], 0.062, seg=20, taper=lambda t: 1 - 0.12 * t), M_WHITE)
+
+    # Ivory adventurer waistcoat front V-placket peeking cleanly beneath chestplate (high-contrast torso layering!)
+    for s in (1, -1):
+        pts, nrm = [], []
+        for i in range(9):
+            t = i / 8; z = lerp(1.03, 1.24, t); x = s * lerp(0.016, 0.055, t)
+            h = front_cast(torso_bvh, x, z, -1)
+            if h: pts.append(h[0]); nrm.append(h[1])
+        if len(pts) > 2:
+            p.add_bm(sweep(pts, nrm, 0.032, 0.004, lift=0.003), M_WHITE)
+            p.add_bm(sweep(pts, nrm, 0.007, 0.002, lift=0.0055), M_GOLD)
+
+    # Tailored rolled open-V adventurer collar framing neck proportionally with gold edge trim
+    Pcol = []
+    for r in range(5):
+        v = r / 4; row = []
+        for c in range(25):
+            u = c / 24
+            phi = lerp(math.radians(28), math.radians(332), u)
+            rad = lerp(0.056, 0.080, v) + 0.006 * smooth(0.4, 1.0, math.cos(phi))
+            z_top = lerp(1.452, 1.532, v) - 0.042 * v * smooth(0.15, 0.95, max(0.0, -math.cos(phi)))
+            row.append(V((math.sin(phi) * rad, -math.cos(phi) * rad * 0.92 + 0.008, z_top)))
+        Pcol.append(row)
+    bm = shell_grid(Pcol, 0.006, lambda q: V((q.x, q.y - 0.008, 0.1)))
+    me = bpy.data.meshes.new("tmp"); bm.to_mesh(me); bm.free()
+    n0 = len(p.bm.faces); p.bm.from_mesh(me); bpy.data.meshes.remove(me); p.bm.faces.ensure_lookup_table()
+    for fc in p.bm.faces[n0:]: fc.material_index = p.mi(M_NAVY)
+    p.add_bm(tube(Pcol[-1], 0.0036, seg=6), M_GOLD)
+
+    # Softly folded burgundy wool neck scarf cowl + natural cascading fabric tail (no stiff stripe wire)
+    cowl_pts, cowl_nrm = [], []
+    for i in range(21):
+        phi = lerp(math.radians(16), math.radians(344), i / 20)
+        rad_x, rad_y = 0.088, 0.082
+        z_c = 1.482 - 0.028 * max(0.0, -math.cos(phi))
+        cowl_pts.append(V((math.sin(phi) * rad_x, -math.cos(phi) * rad_y + 0.005, z_c)))
+        cowl_nrm.append(V((math.sin(phi), -math.cos(phi), 0.16)).normalized())
+    p.add_bm(sweep(cowl_pts, cowl_nrm, 0.052, 0.013, taper=lambda t: 0.76 + 0.24 * math.sin(math.pi * t)), M_SCARF)
+    drape_pts = [V((0.056, -0.078, 1.466)), V((0.074, -0.094, 1.432)), V((0.088, -0.103, 1.388))]
+    drape_nrm = [V((0.28, -0.94, 0.15)).normalized(), V((0.32, -0.94, 0.10)).normalized(), V((0.35, -0.93, 0.05)).normalized()]
+    for i in range(1, 8):
+        t = i / 7
+        x = lerp(0.088, 0.112, t) + 0.005 * math.sin(t * math.pi)
+        z = lerp(1.388, 1.288, t)
+        h = front_cast(torso_bvh, x, z, -1)
+        if h:
+            drape_pts.append(h[0] + h[1] * lerp(0.022, 0.019, t))
+            drape_nrm.append(h[1])
+    p.add_bm(sweep(drape_pts, drape_nrm, 0.056, 0.011, taper=lambda t: 0.88 - 0.20 * t + 0.06 * math.sin(t * math.pi * 2)), M_SCARF)
+
+    # Clean ivory inner V-shirt collar & gold/white wrist cuffs
+    p.add_bm(tube([NECK0 + V((0, 0.002, -0.014)), NECK0 + V((0, 0.004, 0.024))], 0.049, seg=20, taper=lambda t: 1 - 0.06 * t), M_WHITE)
     for s in (1, -1):
         f = (lambda q: V(q)) if s > 0 else mirror
-        a, b = f(ELB.lerp(WRI, 0.86)), f(WRI + HAND_DIR * 0.005)
-        p.add_bm(tube([a, b], 0.044, seg=16, taper=lambda t: 1 + 0.12 * t), M_WHITE)
-    return p
+        a, b = f(ELB.lerp(WRI, 0.87)), f(WRI + HAND_DIR * 0.004)
+        p.add_bm(tube([a, b], 0.039, seg=16, taper=lambda t: 1 + 0.10 * t), M_WHITE)
+        p.add_bm(tube([b - f(HAND_DIR) * 0.008, b], 0.042, seg=16), M_GOLD)
+    return p, torso_only
 
 
 def build_trousers():
     p = Part("Trousers", [M_BLACK])
-    nodes = [V((0, 0, 1.0)), V((0, 0, 0.95))]
-    radii = [(0.142, 0.108), (0.15, 0.115)]
+    nodes = [V((0, 0, 1.0)), V((0, 0, 0.94))]
+    radii = [(0.126, 0.095), (0.128, 0.098)]
     edges = [(0, 1)]
     for s in (1, -1):
         f = (lambda q: V(q)) if s > 0 else mirror
         b = len(nodes); nodes += [f(HIP), f(THIGH), f(KNEE), f(CALF), f(ANKLE + V((0, 0, 0.03)))]
-        radii += [0.097, 0.081, 0.06, 0.062, 0.045]
+        radii += [0.084, 0.075, 0.048, 0.047, 0.036]
         edges += [(1, b), (b, b + 1), (b + 1, b + 2), (b + 2, b + 3), (b + 3, b + 4)]
     p.add_mesh(skin(nodes, edges, radii, sub=2), M_BLACK)
     return p
 
 
 def build_boots():
-    p = Part("Boots", [M_BOOT, M_SILVER, M_LEATHER])
+    p = Part("Boots", [M_BOOT, M_SILVER, M_GOLD, M_BROWN, M_DARKMETAL])
     for s in (1, -1):
         f = (lambda q: V(q)) if s > 0 else mirror
-        top = KNEE + V((0, -0.006, -0.035))
-        nodes = [f(top), f(CALF), f(ANKLE + V((0, 0, 0.02))), f(V((ANKLE.x, 0.04, 0.035))), f(BALL + V((0, 0, 0.01))), f(TOE + V((0, -0.008, 0.012)))]
-        radii = [0.066, 0.064, 0.052, (0.04, 0.036), (0.045, 0.03), (0.034, 0.025)]
+        top = KNEE + V((0, -0.004, -0.035))
+        heel_pos = V((ANKLE.x + 0.001, 0.022, 0.015))
+        nodes = [f(top), f(CALF), f(ANKLE + V((0, 0, 0.016))), f(heel_pos), f(BALL), f(TOE)]
+        radii = [0.057, 0.055, 0.044, (0.036, 0.024), (0.040, 0.022), (0.030, 0.018)]
         edges = [(0, 1), (1, 2), (2, 3), (2, 4), (4, 5)]
         p.add_mesh(skin(nodes, edges, radii, sub=2), M_BOOT)
-        # sole
-        sole = box(f(V((ANKLE.x + 0.003, -0.045, 0.011))), (0.086, 0.228, 0.022), bevel=0.006)
-        p.add_bm(sole, M_LEATHER)
-        # folded cuff with silver rim
-        c0 = f(top + V((0, 0, -0.01)))
-        p.add_bm(tube([c0, c0 + V((0, 0, 0.045))], 0.071, seg=20, taper=lambda t: 1 + 0.12 * t), M_LEATHER)
-        p.add_bm(tube([c0 + V((0, 0, 0.048)), c0 + V((0, 0, 0.056))], 0.0805, seg=20), M_SILVER)
-        # two straps with buckles
-        for z, r in ((0.36, 0.066), (0.2, 0.06)):
-            c = f(V((lerp(KNEE.x, ANKLE.x, (0.51 - z) / 0.42), 0.005, z)))
-            p.add_bm(tube([c, c + V((0, 0, 0.016))], r, seg=20), M_LEATHER)
-            bk = box(c + V((s * r * 0.55, -r * 0.8, 0.008)), (0.022, 0.006, 0.022), bevel=0.002)
-            p.add_bm(bk, M_SILVER)
-        # toe cap plate
-        p.add_bm(ellipsoid(f(TOE + V((0, 0.02, 0.022))), (0.034, 0.045, 0.018), 12, 8), M_SILVER)
+        sole_pts = [
+            f(V((ANKLE.x + 0.001, 0.024, 0.000))),
+            f(V((ANKLE.x + 0.002, -0.022, 0.000))),
+            f(V((BALL.x, BALL.y + 0.006, 0.000))),
+            f(V((TOE.x, TOE.y + 0.022, 0.001))),
+        ]
+        sole_nrms = [V((0, 0, 1))] * len(sole_pts)
+        p.add_bm(sweep(sole_pts, sole_nrms, 0.068, 0.028, taper=lambda t: 0.72 + 0.28 * math.sin(math.pi * t) - 0.14 * t), M_BROWN)
+        p.add_bm(box(f(V((ANKLE.x + 0.001, 0.014, 0.017))), (0.056, 0.044, 0.034), bevel=0.005), M_BOOT)
+        # Warm chestnut leather cuff & gold trim ring fitted snugly around upper shin
+        c0 = f(top + V((0, 0, -0.012)))
+        p.add_bm(tube([c0, c0 + V((0, 0, 0.036))], 0.0565, seg=20, taper=lambda t: 1 + 0.05 * t), M_BROWN)
+        p.add_bm(tube([c0 + V((0, 0, 0.037)), c0 + V((0, 0, 0.042))], 0.060, seg=20), M_GOLD)
+        # Sculpted faceted front shin greave & knee shield framed in champagne gold
+        kp = f(KNEE + V((0, -0.050, -0.008)))
+        krot = Quaternion(V((1, 0, 0)), math.radians(10)) @ Quaternion(V((0, 0, 1)), -s * math.radians(12))
+        p.add_bm(box(kp, (0.062, 0.016, 0.068), rot=krot, bevel=0.006), M_GOLD)
+        p.add_bm(box(kp + V((0, -0.006, 0)), (0.042, 0.011, 0.048), rot=krot, bevel=0.004), M_DARKMETAL)
+        gp = f(V((lerp(KNEE.x, ANKLE.x, 0.48), -0.044, 0.30)))
+        grot = Quaternion(V((1, 0, 0)), math.radians(-3)) @ Quaternion(V((0, 0, 1)), -s * math.radians(8))
+        p.add_bm(box(gp, (0.046, 0.016, 0.24), rot=grot, bevel=0.005), M_DARKMETAL)
+        p.add_bm(box(gp + V((0, -0.006, 0)), (0.014, 0.008, 0.22), rot=grot, bevel=0.002), M_GOLD)
+        # Rich brown leather straps with gold buckles
+        for z, r in ((0.35, 0.057), (0.18, 0.049)):
+            c = f(V((lerp(KNEE.x, ANKLE.x, (0.51 - z) / 0.42), 0.004, z)))
+            p.add_bm(tube([c, c + V((0, 0, 0.016))], r, seg=20), M_BROWN)
+            bk = box(c + V((s * r * 0.55, -r * 0.84, 0.008)), (0.018, 0.005, 0.018), bevel=0.002)
+            p.add_bm(bk, M_GOLD)
+        # Flush steel & gold toe armor cap
+        p.add_bm(ellipsoid(f(TOE + V((0, 0.044, 0.008))), (0.025, 0.026, 0.012), 12, 8), M_SILVER)
     return p
 
 
@@ -681,47 +856,50 @@ def build_hands():
         f = (lambda q: V(q)) if s > 0 else mirror
         across = V((0, 1, 0))
         nodes = [WRI + HAND_DIR * -0.02, WRI + HAND_DIR * 0.03]
-        radii = [0.036, (0.03, 0.02)]
+        radii = [0.032, (0.027, 0.018)]
         edges = [(0, 1)]
-        for k, (off, ln) in enumerate(((-0.024, 0.078), (-0.008, 0.086), (0.008, 0.08), (0.023, 0.066))):
-            kn = WRI + HAND_DIR * 0.092 + across * off + PALM_IN * 0.002
-            b = len(nodes); nodes.append(kn); radii.append(0.0128); edges.append((1, b))
+        for k, (off, ln) in enumerate(((-0.022, 0.074), (-0.007, 0.082), (0.008, 0.076), (0.022, 0.062))):
+            kn = WRI + HAND_DIR * 0.088 + across * off + PALM_IN * 0.002
+            b = len(nodes); nodes.append(kn); radii.append(0.0115); edges.append((1, b))
             prev = b; d = HAND_DIR
             for j in range(3):
-                d = (d + PALM_IN * 0.18).normalized()      # relaxed curl
+                d = (d + PALM_IN * 0.22).normalized()      # natural relaxed curl
                 q = nodes[prev] + d * ln / 3
-                nodes.append(q); radii.append(0.0118 - j * 0.0012); edges.append((prev, len(nodes) - 1)); prev = len(nodes) - 1
-        tb = WRI + HAND_DIR * 0.03 + across * -0.024 + PALM_IN * 0.012
+                nodes.append(q); radii.append(0.0108 - j * 0.0011); edges.append((prev, len(nodes) - 1)); prev = len(nodes) - 1
+        tb = WRI + HAND_DIR * 0.03 + across * -0.022 + PALM_IN * 0.011
         tdir = (HAND_DIR * 0.55 + across * -0.6 + PALM_IN * 0.4).normalized()
-        b = len(nodes); nodes.append(tb); radii.append(0.014); edges.append((1, b))
-        nodes.append(tb + tdir * 0.03); radii.append(0.0115); edges.append((b, b + 1))
-        nodes.append(tb + tdir * 0.058); radii.append(0.0095); edges.append((b + 1, b + 2))
+        b = len(nodes); nodes.append(tb); radii.append(0.013); edges.append((1, b))
+        nodes.append(tb + tdir * 0.028); radii.append(0.0105); edges.append((b, b + 1))
+        nodes.append(tb + tdir * 0.054); radii.append(0.0088); edges.append((b + 1, b + 2))
         nodes = [f(q) for q in nodes]
         p.add_mesh(skin(nodes, edges, radii, sub=1), M_LEATHER)
-        # knuckle plate
-        kp = f(WRI + HAND_DIR * 0.07 - PALM_IN * 0.017)
-        p.add_bm(ellipsoid(kp, (0.026, 0.034, 0.008), 10, 6,
-                           rot=Quaternion(V((0, 1, 0)), -s * math.radians(46))), M_SILVER)
+        # Dorsal knuckle plate lying completely flush along the back of the hand (fixed orientation)
+        back_nrm = f(-PALM_IN).normalized()
+        d_fwd = f(HAND_DIR).normalized()
+        d_side = d_fwd.cross(back_nrm).normalized()
+        rot_mat = Matrix((d_side, d_fwd, back_nrm)).transposed().to_quaternion()
+        kp = f(WRI + HAND_DIR * 0.062 - PALM_IN * 0.017)
+        p.add_bm(box(kp, (0.052, 0.030, 0.008), rot=rot_mat, bevel=0.0025), M_SILVER)
     return p
 
 
 def build_bracers(surf):
-    p = Part("Bracers", [M_LEATHER, M_SILVER, M_GLOW])
+    p = Part("Bracers", [M_LEATHER, M_SILVER, M_CRYSTAL])
     for s in (1, -1):
         f = (lambda q: V(q)) if s > 0 else mirror
-        a, b = ELB.lerp(WRI, 0.3), ELB.lerp(WRI, 0.84)
-        p.add_bm(tube([f(a), f(a.lerp(b, 0.5)), f(b)], 0.052, seg=18, taper=lambda t: 1.0 - 0.14 * t), M_LEATHER)
+        a, b = ELB.lerp(WRI, 0.34), ELB.lerp(WRI, 0.85)
+        p.add_bm(tube([f(a), f(a.lerp(b, 0.5)), f(b)], 0.045, seg=18, taper=lambda t: 1.0 - 0.14 * t), M_LEATHER)
         for t in (0.0, 1.0):
             c = f(a.lerp(b, t))
-            p.add_bm(tube([c - f(HAND_DIR) * 0.004 * 0 + V((0, 0, 0)), c + (f(b) - f(a)).normalized() * 0.008], 0.0545 - 0.007 * t, seg=18), M_SILVER)
-        # silver plate on the outer forearm with a glowing inlay
-        out = V((0.72, 0, 0.69)).normalized()        # outer side of the left forearm (away from the body, up)
-        pts = [f(a.lerp(b, 0.08 + 0.84 * i / 8) + out * (0.049 - 0.006 * i / 8)) for i in range(9)]
+            p.add_bm(tube([c, c + (f(b) - f(a)).normalized() * 0.007], 0.047 - 0.006 * t, seg=18), M_SILVER)
+        # Sleek brushed steel forearm vambrace plate + flush inlaid crystal dot orthogonal to arm
+        arm_d = (b - a).normalized()
+        out = (V((0.83, -0.15, 0.54)) - arm_d * arm_d.dot(V((0.83, -0.15, 0.54)))).normalized()
+        pts = [f(a.lerp(b, 0.08 + 0.84 * i / 8) + out * (0.040 - 0.005 * i / 8)) for i in range(9)]
         nrm = [f(out) for _ in pts]
-        p.add_bm(sweep(pts, nrm, 0.034, 0.006, taper=lambda t: 0.75 + 0.25 * math.sin(math.pi * t)), M_SILVER)
-        p.add_bm(sweep(pts[1:-1], nrm[1:-1], 0.006, 0.0012, lift=0.0062), M_GLOW)
-        gem = f(a.lerp(b, 0.5) + out * 0.056)
-        p.add_bm(octa(gem, f(b - a), f(out), 0.022, 0.012, 0.009), M_GLOW)
+        p.add_bm(sweep(pts, nrm, 0.026, 0.0040, taper=lambda t: 0.72 + 0.28 * math.sin(math.pi * t)), M_SILVER)
+        gem = f(a.lerp(b, 0.5) + out * 0.0415)
+        p.add_bm(ellipsoid(gem, (0.007, 0.007, 0.0045), 8, 6), M_CRYSTAL)
     return p
 
 
@@ -753,226 +931,206 @@ def cap_shell(center, up, along, rx, ry, rz, lat1, thick, nlat=8, nlon=24):
 
 
 def build_pauldrons():
-    p = Part("Pauldrons", [M_SILVER, M_GLOW, M_NAVY])
-    for s in (1, -1):
-        f = (lambda q: V(q)) if s > 0 else mirror
-        arm = (ELB - SH).normalized()
-        up = V((0.55, 0, 0.84)).normalized()
-        layers = [(0.0, 0.095, 0.098, 0.07, 1.25), (0.045, 0.088, 0.09, 0.062, 1.08), (0.085, 0.078, 0.082, 0.056, 0.98)]
-        for k, (off, rx, ry, rz, lat) in enumerate(layers):
-            c = SH + arm * off + V((0, 0, -0.008 * k))
-            u = (up + arm * 0.35 * k).normalized()
-            bm, rim, rn = cap_shell(f(c), f(u), f(arm), rx, ry, rz, lat, 0.006)
-            p.add_bm(bm, M_SILVER)
-            p.add_bm(tube(rim, 0.0022, seg=5, closed=True), M_GLOW if k == 0 else M_SILVER)
-        # navy padding under the plates
-        p.add_bm(ellipsoid(f(SH + arm * 0.02 + V((0, 0, 0.005))), (0.082, 0.085, 0.06), 14, 8), M_NAVY)
-        # filigree crest on top plate
-        c = SH + up * 0.072
-        pts = [f(c + arm * (0.05 * math.cos(a)) + V((0, 0.05 * math.sin(a), 0))) for a in np.linspace(-1.2, 1.2, 10)]
-        nrm = [f(up) for _ in pts]
-        p.add_bm(sweep(pts, nrm, 0.006, 0.003), M_SILVER)
+    """Asymmetric heroic shoulder armor: 3-tier left knight-explorer pauldron with gold crest + sleek compact right sword-arm guard."""
+    p = Part("Pauldrons", [M_SILVER, M_GOLD, M_DARKMETAL, M_NAVY, M_BROWN])
+    arm = (ELB - SH).normalized()
+    up = V((0.55, 0, 0.84)).normalized()
+    # Left shoulder (+X): heroic 3-tier beveled darkmetal & gold-edged knight pauldron
+    layers_L = [(0.0, 0.092, 0.095, 0.060, 1.14), (0.042, 0.082, 0.086, 0.052, 0.98), (0.080, 0.070, 0.076, 0.045, 0.86)]
+    for k, (off, rx, ry, rz, lat) in enumerate(layers_L):
+        c = SH + arm * off + V((0, 0, -0.008 * k))
+        u = (up + arm * 0.35 * k).normalized()
+        bm, rim, _ = cap_shell(c, u, arm, rx, ry, rz, lat, 0.0055)
+        p.add_bm(bm, M_DARKMETAL if k < 2 else M_SILVER)
+        p.add_bm(tube(rim, 0.0026, seg=6, closed=True), M_GOLD)
+    p.add_bm(ellipsoid(SH + arm * 0.015 + V((0, 0, 0.003)), (0.076, 0.080, 0.054), 14, 8), M_NAVY)
+
+    # Right shoulder (-X, sword-drawing side): agile single slim steel & brown-leather shoulder guard
+    layers_R = [(0.0, 0.082, 0.086, 0.050, 0.98)]
+    for k, (off, rx, ry, rz, lat) in enumerate(layers_R):
+        c = mirror(SH + arm * off)
+        u = mirror((up + arm * 0.25).normalized())
+        bm, rim, _ = cap_shell(c, u, mirror(arm), rx, ry, rz, lat, 0.005)
+        p.add_bm(bm, M_BROWN)
+        p.add_bm(tube(rim, 0.0024, seg=6, closed=True), M_GOLD)
     return p
 
 
 def build_armor(bvh_under):
-    p = Part("ChestArmor", [M_LEATHER, M_SILVER, M_CRYSTAL, M_GLOW])
-    nodes = [V((0, 0, 1.01)), V((0, 0, 1.10)), V((0, 0, 1.24)), V((0, 0, 1.345))]
-    radii = [(0.162, 0.125), (0.142, 0.118), (0.162, 0.127), (0.172, 0.123)]
-    me = skin(nodes, [(0, 1), (1, 2), (2, 3)], radii, sub=2)
-    p.add_mesh(me, M_LEATHER)
+    """Sleek form-fitted dark steel chest cuirass with gold filigree framing & Aether sapphire crystal."""
+    p = Part("ChestArmor", [M_DARKMETAL, M_SILVER, M_GOLD, M_CRYSTAL, M_GLOW])
+    P = []; rows, cols = 10, 28
+    for r in range(rows + 1):
+        v = r / rows; row = []
+        for c in range(cols):
+            phi = 2 * math.pi * c / cols
+            z = lerp(1.425, 1.215, v) - 0.025 * v * max(0.0, math.cos(phi)) ** 1.5
+            h = ring_cast(bvh_under, phi, z)
+            q = (h[0] + h[1] * 0.011) if h else V((math.sin(phi) * 0.14, -math.cos(phi) * 0.10, z))
+            row.append(q)
+        row.append(row[0])
+        P.append(row)
+    bm = shell_grid(P, 0.007, lambda q: V((q.x, q.y, 0)))
+    me = bpy.data.meshes.new("tmp"); bm.to_mesh(me); bm.free()
+    n0 = len(p.bm.faces); p.bm.from_mesh(me); bpy.data.meshes.remove(me); p.bm.faces.ensure_lookup_table()
+    for fc in p.bm.faces[n0:]: fc.material_index = p.mi(M_DARKMETAL if fc.material_index != 2 else M_GOLD)
     armor_bvh = [p.bvh()]
-    # silver rims top/bottom, and three horizontal plate lines across the abdomen
-    for z, w in ((1.035, 0.012), (1.11, 0.006), (1.18, 0.006), (1.41, 0.01)):
-        pts, nrm = [], []
-        for i in range(48):
-            h = ring_cast(armor_bvh, 2 * math.pi * i / 48, z)
-            if h: pts.append(h[0]); nrm.append(h[1])
-        if len(pts) == 48: p.add_bm(sweep(pts, nrm, w, 0.004, closed=True), M_SILVER)
-    # chest crystal with setting
-    h = front_cast(armor_bvh, 0, 1.30)
+    # Champagne gold gorget & lower V-cuirass edge borders
+    for row_pts, w in ((P[0][:-1], 0.0085), (P[-1][:-1], 0.0105)):
+        nrm = [V((q.x, q.y, 0)).normalized() for q in row_pts]
+        p.add_bm(sweep(row_pts, nrm, w, 0.0042, closed=True, lift=0.0022), M_GOLD)
+    # Recessed Aether sapphire diamond chest core set in gold bevels + silver wing filigree
+    h = front_cast(armor_bvh, 0, 1.325)
     c, n = h[0], h[1]
-    p.add_bm(octa(c + n * 0.008, V((0, 0, 1)), V((1, 0, 0)), 0.058, 0.032, 0.022), M_CRYSTAL)
-    hexa = [c + n * 0.004 + V((math.cos(a) * 0.025, 0, math.sin(a) * 0.034)) for a in np.linspace(0, 2 * math.pi, 12, endpoint=False)]
-    p.add_bm(tube(hexa, 0.0045, seg=6, closed=True), M_SILVER)
-    # silver filigree wings + glowing rune lines spreading from the crystal
+    p.add_bm(octa(c + n * 0.006, V((0, 0, 1)), V((1, 0, 0)), 0.044, 0.025, 0.016), M_CRYSTAL)
+    hexa = [c + n * 0.004 + V((math.cos(a) * 0.021, 0, math.sin(a) * 0.030)) for a in np.linspace(0, 2 * math.pi, 12, endpoint=False)]
+    p.add_bm(tube(hexa, 0.0040, seg=6, closed=True), M_GOLD)
     for s in (1, -1):
-        for k, (dz, ln) in enumerate(((0.035, 0.12), (0.0, 0.14), (-0.03, 0.1))):
-            pts, nrm, glow = [], [], []
-            for i in range(12):
-                t = i / 11; x = s * (0.03 + t * ln); z = 1.30 + dz * (0.4 + t) + 0.02 * math.sin(t * math.pi) * (1 if k == 0 else -0.5)
-                hh = front_cast(armor_bvh, x, z)
-                if hh: pts.append(hh[0]); nrm.append(hh[1])
-            if len(pts) > 3:
-                if k == 1: p.add_bm(sweep(pts, nrm, 0.009, 0.003, taper=lambda t: 1 - 0.8 * t), M_SILVER)
-                else: p.add_bm(sweep(pts, nrm, 0.0035, 0.0012, taper=lambda t: 1 - 0.7 * t), M_GLOW)
-    pts, nrm = [], []
-    for i in range(14):
-        z = lerp(1.265, 1.04, i / 13); hh = front_cast(armor_bvh, 0, z)
-        pts.append(hh[0]); nrm.append(hh[1])
-    p.add_bm(sweep(pts, nrm, 0.004, 0.0012, taper=lambda t: 1 - 0.6 * t), M_GLOW)
+        pts, nrm = [], []
+        for i in range(10):
+            t = i / 9; x = s * (0.025 + t * 0.115); z = 1.325 + 0.024 * math.sin(t * math.pi)
+            hh = front_cast(armor_bvh, x, z)
+            if hh: pts.append(hh[0]); nrm.append(hh[1])
+        if len(pts) > 3: p.add_bm(sweep(pts, nrm, 0.0075, 0.0028, taper=lambda t: 1 - 0.72 * t), M_GOLD)
+    # Throat brooch crystal set in gold beneath open collar
+    hc = front_cast(bvh_under, 0, 1.438)
+    if hc:
+        p.add_bm(octa(hc[0] + hc[1] * 0.012, V((0, 0, 1)), V((1, 0, 0)), 0.022, 0.014, 0.010), M_CRYSTAL)
     return p
 
 
 def build_coat(bvh_hips):
-    p = Part("CoatTails", [M_NAVY, M_LINING, M_WHITE, M_GLOW])
+    """Heroic open-front tailored adventurer trench coat skirt trimmed in gold & anchored hip tassets."""
+    p = Part("CoatTails", [M_NAVY, M_LINING, M_GOLD, M_BROWN])
     outward = lambda q: V((q.x, q.y, 0))
     def ellip(phi, z, extra):
         h = ring_cast(bvh_hips, phi, 1.0)
-        return V((h[0].x, h[0].y, 0)).length + extra
-    for (a0, a1, cols) in ((math.radians(28), math.radians(84), 7), (math.radians(96), math.radians(264), 18), (math.radians(276), math.radians(332), 7)):
+        return (V((h[0].x, h[0].y, 0)).length if h else 0.13) + extra
+    for (a0, a1, cols) in ((math.radians(24), math.radians(174), 14), (math.radians(186), math.radians(336), 14)):
         P = []; rows = 12
         for r in range(rows + 1):
             v = r / rows; row = []
             for c in range(cols + 1):
                 phi = lerp(a0, a1, c / cols)
-                rad = ellip(phi, 1.0, 0.014) * (1 + 0.42 * v ** 1.25) + 0.012 * v * math.sin(c * 1.9)
-                z = lerp(1.005, 0.57, v) - 0.06 * v * smooth(0.5, 1.0, -math.cos(phi))
+                rad = ellip(phi, 1.0, 0.014) * (1 + 0.32 * v ** 1.15) + 0.007 * v * math.sin(c * 1.6)
+                z = lerp(1.01, 0.64, v) - 0.04 * v * smooth(0.4, 1.0, abs(math.sin(phi)))
                 row.append(V((math.sin(phi) * rad, -math.cos(phi) * rad, z)))
             P.append(row)
-        bm = shell_grid(P, 0.006, outward)
-        tmp_mi = {0: M_NAVY, 1: M_LINING, 2: M_WHITE}
+        bm = shell_grid(P, 0.0055, outward)
+        tmp_mi = {0: M_NAVY, 1: M_LINING, 2: M_GOLD}
         me = bpy.data.meshes.new("tmp"); bm.to_mesh(me); bm.free()
         n0 = len(p.bm.faces); p.bm.from_mesh(me); bpy.data.meshes.remove(me); p.bm.faces.ensure_lookup_table()
         for fc in p.bm.faces[n0:]: fc.material_index = p.mi(tmp_mi[fc.material_index])
-        # white hem trim
-        hem = P[-1]; nrm = [outward(q).normalized() for q in hem]
-        hem = [q + V((0, 0, 0.012)) for q in hem]
-        p.add_bm(sweep(hem, nrm, 0.022, 0.0035, lift=0.0005), M_WHITE)
-    # white front tabard, pointed, with a glowing rune line
-    P = []; rows, cols = 12, 8
-    for r in range(rows + 1):
-        v = r / rows; row = []
-        for c in range(cols + 1):
-            u = c / cols; phi = lerp(math.radians(-19), math.radians(19), u)
-            rad = ellip(phi, 1.0, 0.022) * (1 + 0.16 * v)
-            z = lerp(1.0, 0.64, v) - 0.06 * v * (1 - abs(u - 0.5) * 2)
-            row.append(V((math.sin(phi) * rad, -math.cos(phi) * rad, z)))
-        P.append(row)
-    bm = shell_grid(P, 0.005, outward)
-    me = bpy.data.meshes.new("tmp"); bm.to_mesh(me); bm.free()
-    n0 = len(p.bm.faces); p.bm.from_mesh(me); bpy.data.meshes.remove(me); p.bm.faces.ensure_lookup_table()
-    for fc in p.bm.faces[n0:]: fc.material_index = p.mi(M_WHITE if fc.material_index != 1 else M_LINING)
-    mid = [P[r][cols // 2] for r in range(1, rows)]
-    p.add_bm(sweep(mid, [outward(q).normalized() for q in mid], 0.006, 0.0012, lift=0.0004), M_GLOW)
-    for side_c in (0, cols):
-        edge = [P[r][side_c] for r in range(rows + 1)]
-        p.add_bm(sweep(edge, [outward(q).normalized() for q in edge], 0.008, 0.002, lift=0.0004), M_GLOW if False else M_WHITE)
+        hem = [q + V((0, 0, 0.007)) for q in P[-1]]
+        p.add_bm(sweep(hem, [outward(q).normalized() for q in hem], 0.014, 0.0030, lift=0.0005), M_GOLD)
+        for side_c in (0, cols):
+            edge = [P[r][side_c] for r in range(rows + 1)]
+            p.add_bm(sweep(edge, [outward(q).normalized() for q in edge], 0.009, 0.0024, lift=0.0005), M_GOLD)
+    coat_bvh = [p.bvh()]
+    for s in (1, -1):
+        phi = s * math.radians(82)
+        h = ring_cast(coat_bvh, phi, 0.89)
+        if h:
+            rot = Quaternion(V((0, 0, 1)), phi) @ Quaternion(V((1, 0, 0)), math.radians(8))
+            p.add_bm(box(h[0] + h[1] * 0.010, (0.105, 0.010, 0.165), rot=rot, bevel=0.004), M_BROWN)
     return p
 
 
 def build_belts(bvhs):
-    p = Part("Belts", [M_BROWN, M_SILVER, M_LEATHER])
-    # main belt and slanted hip belt
-    for zf, w, slant in ((lambda phi: 1.03, 0.042, 0), (lambda phi: 0.965 - 0.035 * math.sin(phi), 0.03, 1)):
+    p = Part("Belts", [M_BROWN, M_GOLD, M_LEATHER])
+    for zf, w, slant in ((lambda phi: 1.035, 0.038, 0), (lambda phi: 0.985 - 0.030 * math.sin(phi), 0.028, 1)):
         pts, nrm = [], []
         for i in range(56):
             phi = 2 * math.pi * i / 56; h = ring_cast(bvhs, phi, zf(phi))
-            pts.append(h[0]); nrm.append(h[1])
-        p.add_bm(sweep(pts, nrm, w, 0.006, closed=True, lift=0.002), M_BROWN)
-        # buckle
-        h = ring_cast(bvhs, 0.0 if not slant else math.radians(-20), zf(0.0 if not slant else math.radians(-20)))
+            if h: pts.append(h[0]); nrm.append(h[1])
+        if len(pts) >= 12:
+            p.add_bm(sweep(pts, nrm, w, 0.006, closed=True, lift=0.002), M_BROWN)
+        h = ring_cast(bvhs, 0.0 if not slant else math.radians(-18), zf(0.0 if not slant else math.radians(-18)))
+        if not h: continue
         c = h[0] + h[1] * 0.009
         rot = Quaternion(V((0, 0, 1)), math.atan2(h[1].x, -h[1].y))
-        for bx, bz, sx, sz in ((0, 0.019, 0.05, 0.008), (0, -0.019, 0.05, 0.008), (0.021, 0, 0.008, 0.046), (-0.021, 0, 0.008, 0.046)):
-            p.add_bm(box(c + rot @ V((bx, 0, bz)) * (w / 0.042), (sx * w / 0.042, 0.006, sz * w / 0.042), rot=rot, bevel=0.0015), M_SILVER)
-    # pouches on the hip belt
-    for phi, sz in ((math.radians(62), (0.05, 0.03, 0.06)), (math.radians(118), (0.042, 0.028, 0.05)), (math.radians(-70), (0.045, 0.03, 0.055))):
-        z = 0.965 - 0.035 * math.sin(phi) - 0.035
+        for bx, bz, sx, sz in ((0, 0.019, 0.048, 0.007), (0, -0.019, 0.048, 0.007), (0.020, 0, 0.007, 0.044), (-0.020, 0, 0.007, 0.044)):
+            p.add_bm(box(c + rot @ V((bx, 0, bz)) * (w / 0.040), (sx * w / 0.040, 0.006, sz * w / 0.040), rot=rot, bevel=0.0015), M_GOLD)
+    for phi, sz in ((math.radians(66), (0.046, 0.026, 0.056)), (math.radians(-74), (0.042, 0.026, 0.052))):
+        z = 0.985 - 0.030 * math.sin(phi) - 0.032
         h = ring_cast(bvhs, phi, z)
+        if not h: continue
         rot = Quaternion(V((0, 0, 1)), phi)
         c = h[0] + h[1] * (sz[1] * 0.5 + 0.004)
-        p.add_bm(box(c, sz, rot=rot, bevel=0.008), M_LEATHER)
-        p.add_bm(box(c + V((0, 0, sz[2] * 0.32)) + h[1] * 0.004, (sz[0] * 1.06, sz[1] * 1.1, sz[2] * 0.35), rot=rot, bevel=0.006), M_BROWN)
-        p.add_bm(box(c + V((0, 0, sz[2] * 0.12)) + h[1] * (sz[1] * 0.55 + 0.003), (0.01, 0.004, 0.012), rot=rot, bevel=0.001), M_SILVER)
-    # thigh strap on the right leg
+        p.add_bm(box(c, sz, rot=rot, bevel=0.007), M_LEATHER)
+        p.add_bm(box(c + V((0, 0, sz[2] * 0.30)) + h[1] * 0.003, (sz[0] * 1.05, sz[1] * 1.08, sz[2] * 0.34), rot=rot, bevel=0.005), M_BROWN)
+        p.add_bm(box(c + V((0, 0, sz[2] * 0.12)) + h[1] * (sz[1] * 0.54 + 0.003), (0.01, 0.004, 0.012), rot=rot, bevel=0.001), M_GOLD)
     c = mirror(THIGH) + V((0, 0, 0.06))
-    p.add_bm(tube([c, c + V((0, 0, 0.022))], 0.085, seg=20), M_BROWN)
+    p.add_bm(tube([c, c + V((0, 0, 0.020))], 0.072, seg=20), M_BROWN)
     return p
 
 
 def build_baldric(bvhs):
-    """Sword strap: left hip (front) -> right shoulder -> back -> left hip."""
-    p = Part("Baldric", [M_BROWN, M_SILVER])
+    """Fitted diagonal sword harness across chest with champagne gold clasps."""
+    p = Part("Baldric", [M_BROWN, M_GOLD])
     pts, nrm = [], []
     for i in range(16):
-        t = i / 15; x = lerp(0.15, -0.10, t); z = lerp(1.02, 1.43, t)
-        h = front_cast(bvhs, x, z, -1); pts.append(h[0]); nrm.append(h[1])
-    for i in range(1, 6):   # over the shoulder
-        t = i / 6; y = lerp(-0.06, 0.12, t)
-        h = cast(bvhs, (-0.115, y, 2.0), (0, 0, -1)); pts.append(h[0]); nrm.append(h[1])
+        t = i / 15; x = lerp(0.115, -0.095, t); z = lerp(1.03, 1.425, t)
+        h = front_cast(bvhs, x, z, -1)
+        if h: pts.append(h[0]); nrm.append(h[1])
+    for i in range(1, 6):
+        t = i / 6; y = lerp(-0.05, 0.09, t)
+        h = cast(bvhs, (-0.105, y, 2.0), (0, 0, -1))
+        if h: pts.append(h[0]); nrm.append(h[1])
     for i in range(16):
-        t = i / 15; x = lerp(-0.10, 0.17, t); z = lerp(1.43, 1.0, t)
-        h = front_cast(bvhs, x, z, 1); pts.append(h[0]); nrm.append(h[1])
-    # small moving average to avoid kinks where the cast direction changes
+        t = i / 15; x = lerp(-0.095, 0.125, t); z = lerp(1.425, 1.03, t)
+        h = front_cast(bvhs, x, z, 1)
+        if h: pts.append(h[0]); nrm.append(h[1])
     sm = [pts[0]] + [(pts[i - 1] + pts[i] * 2 + pts[i + 1]) / 4 for i in range(1, len(pts) - 1)] + [pts[-1]]
     smn = [nrm[0]] + [(nrm[i - 1] + nrm[i] * 2 + nrm[i + 1]).normalized() for i in range(1, len(nrm) - 1)] + [nrm[-1]]
-    p.add_bm(sweep(sm, smn, 0.036, 0.006, lift=0.003), M_BROWN)
+    p.add_bm(sweep(sm, smn, 0.030, 0.005, lift=0.003), M_BROWN)
     for i in (6, 26):
         q, n = sm[i], smn[i]
         rot = Quaternion(V((0, 0, 1)), math.atan2(n.x, -n.y))
-        p.add_bm(box(q + n * 0.01, (0.03, 0.006, 0.03), rot=rot, bevel=0.003), M_SILVER)
+        p.add_bm(box(q + n * 0.009, (0.026, 0.005, 0.026), rot=rot, bevel=0.0025), M_GOLD)
     return p
 
 
 def build_cloak():
-    p = Part("Cloak", [M_CLOAK, M_LINING, M_WHITE, M_SILVER, M_CRYSTAL])
+    """Heroic tapered swallowtail cape anchored by gold collar clasps."""
+    p = Part("Cloak", [M_CLOAK, M_LINING, M_WHITE, M_GOLD, M_CRYSTAL])
     def ring(phi, rx, ry, z): return V((math.sin(phi) * rx, -math.cos(phi) * ry, z))
-    def phimin(t): return lerp(math.radians(104), math.radians(128), smooth(0.6, 1.8, t))
-    def phimax(t): return lerp(math.radians(262), math.radians(236), smooth(0.6, 1.8, t))
+    def phimin(t): return lerp(math.radians(108), math.radians(136), smooth(0.5, 2.0, t))
+    def phimax(t): return lerp(math.radians(252), math.radians(224), smooth(0.5, 2.0, t))
     def zhem(u):
-        tooth = abs(((u * 7.0) % 1.0) - 0.5) * 2
-        return lerp(0.27, 0.64, u) - 0.045 * (1 - tooth)
+        center_v = 1.0 - abs(u - 0.5) * 2.0
+        return lerp(0.56, 0.42, center_v ** 1.3) + 0.02 * math.sin(u * math.pi * 4)
     ts = list(np.linspace(0, 1, 6)) + list(np.linspace(1, 2, 15))[1:] + list(np.linspace(2, 3, 19))[1:]
-    C = 56; P = []
+    C = 52; P = []
     for t in ts:
         row = []
         for c in range(C + 1):
             u = c / C; phi = lerp(phimin(t), phimax(t), u); side = abs(math.sin(phi))
-            ctrl = [ring(phi, 0.095, 0.09, 1.49),
-                    ring(phi, 0.25, 0.165, 1.43 - 0.02 * side),
-                    ring(phi, 0.33, 0.25, 1.02),
-                    ring(phi, 0.37, 0.36, zhem(u))]
+            ctrl = [ring(phi, 0.095, 0.088, 1.455),
+                    ring(phi, 0.215, 0.140, 1.40 - 0.02 * side),
+                    ring(phi, 0.280, 0.190, 1.02),
+                    ring(phi, 0.340, 0.255, zhem(u))]
             q = catmull(ctrl, t)
-            fold = smooth(1.0, 3.0, t) * (0.034 * math.sin(u * 2 * math.pi * 4.3 + 0.5) + 0.012 * math.sin(u * 2 * math.pi * 10.3))
+            fold = smooth(1.0, 3.0, t) * (0.028 * math.sin(u * 2 * math.pi * 3.5 + 0.4) + 0.010 * math.sin(u * 2 * math.pi * 7.5))
             rad = V((q.x, q.y, 0)).normalized()
             row.append(q + rad * fold)
         P.append(row)
-    R = len(P)
-    bm = shell_grid(P, 0.007, lambda q: V((q.x, q.y, 0.3)), uv=lambda r, c: (c / C, 1 - ts[r] / 3))
+    bm = shell_grid(P, 0.006, lambda q: V((q.x, q.y, 0.3)), uv=lambda r, c: (c / C, 1 - ts[r] / 3))
     me = bpy.data.meshes.new("tmp"); bm.to_mesh(me); bm.free()
     n0 = len(p.bm.faces); p.bm.from_mesh(me); bpy.data.meshes.remove(me); p.bm.faces.ensure_lookup_table()
-    for fc in p.bm.faces[n0:]: fc.material_index = p.mi({0: M_CLOAK, 1: M_LINING, 2: M_WHITE}[fc.material_index])
-    # high collar, open at the front
-    P2 = []
-    for r in range(5):
-        v = r / 4; row = []
-        for c in range(25):
-            phi = lerp(math.radians(38), math.radians(322), c / 24)
-            rad = lerp(0.076, 0.094, v) + 0.006 * (1 - abs(math.cos(phi)))
-            row.append(V((math.sin(phi) * rad, -math.cos(phi) * rad * 0.96 + 0.01, lerp(1.455, 1.565, v) - 0.02 * v * (1 - abs(math.cos(phi / 2))))))
-        P2.append(row)
-    bm = shell_grid(P2, 0.006, lambda q: V((q.x, q.y - 0.01, 0)), uv=lambda r, c: (c / 24, 0.995))
-    me = bpy.data.meshes.new("tmp"); bm.to_mesh(me); bm.free()
-    n0 = len(p.bm.faces); p.bm.from_mesh(me); bpy.data.meshes.remove(me); p.bm.faces.ensure_lookup_table()
-    for fc in p.bm.faces[n0:]: fc.material_index = p.mi({0: M_CLOAK, 1: M_LINING, 2: M_WHITE}[fc.material_index])
-    top = P2[-1]
-    p.add_bm(tube(top, 0.0035, seg=6), M_SILVER)
-    # brooch on the left collarbone holding the cloak
-    bc = ring(math.radians(62), 0.12, 0.13, 1.43)
-    nb = V((math.sin(math.radians(62)), -math.cos(math.radians(62)), 0.4)).normalized()
-    disc = [bc + (V((math.cos(a), 0, math.sin(a))) * 0.024) for a in np.linspace(0, 2 * math.pi, 14, endpoint=False)]
-    rot = Quaternion(V((0, 0, 1)), math.radians(62))
-    disc = [bc + rot @ (q - bc) for q in disc]
-    p.add_bm(tube(disc, 0.005, seg=6, closed=True), M_SILVER)
-    p.add_bm(octa(bc + nb * 0.004, V((0, 0, 1)), rot @ V((1, 0, 0)), 0.03, 0.02, 0.014), M_CRYSTAL)
+    for fc in p.bm.faces[n0:]: fc.material_index = p.mi({0: M_CLOAK, 1: M_LINING, 2: M_GOLD}[fc.material_index])
+    # Champagne gold & sapphire shoulder cape clasps seated right at collar-cape join
+    for s in (1, -1):
+        bc = V((s * 0.114, -0.068, 1.432))
+        p.add_bm(ellipsoid(bc, (0.017, 0.011, 0.017), 12, 8), M_GOLD)
+        p.add_bm(octa(bc + V((0, -0.007, 0)), V((0, 0, 1)), V((1, 0, 0)), 0.014, 0.009, 0.006), M_CRYSTAL)
     return p, P, ts
 
 
 def build_sword(bvh_back):
-    p = Part("Sword", [M_DARKMETAL, M_SILVER, M_LEATHER, M_GLOW, M_CRYSTAL])
-    L = 0.84
-    local = []  # (bmesh, mat) in sword space: blade along +Z from the guard, width X, thickness Y
+    p = Part("Sword", [M_DARKMETAL, M_SILVER, M_GOLD, M_LEATHER, M_GLOW, M_CRYSTAL])
+    L = 0.78
+    local = []
     bm = bmesh.new(); loops = []
     for i in range(22):
         t = i / 21; z = t * L
@@ -986,43 +1144,34 @@ def build_sword(bvh_back):
             if len(b) == 1: bm.faces.new((a[k], a[(k + 1) % 4], b[0]))
             else: bm.faces.new((a[k], a[(k + 1) % 4], b[(k + 1) % 4], b[k]))
     bm.faces.new(loops[0][::-1]); recalc(bm); local.append((bm, M_DARKMETAL))
-    # glowing energy lines along both faces
+    # Fitted leather scabbard + gold mouth/chape sheathing lower two-thirds cleanly
+    local.append((box((0, 0, L * 0.44), (0.044, 0.016, L * 0.76), bevel=0.004), M_LEATHER))
+    local.append((box((0, 0, L * 0.07), (0.050, 0.020, 0.032), bevel=0.003), M_GOLD))
+    local.append((box((0, 0, L * 0.81), (0.040, 0.018, 0.040), bevel=0.003), M_GOLD))
     for sy in (-1, 1):
-        for sx in (-1, 1):
-            pts, nrm = [], []
-            for i in range(14):
-                t = 0.05 + i / 13 * 0.74; z = t * L
-                w = 0.025 * (1 - 0.14 * t); th = 0.0058 * (1 - 0.3 * t); x = sx * w * 0.42
-                y = sy * th * (1 - abs(x) / w)
-                pts.append(V((x, y, z))); nrm.append(V((sx * th / w, sy, 0)).normalized())
-            local.append((sweep(pts, nrm, 0.0022, 0.0006, lift=0.0002, taper=lambda t: 0.4 + 0.6 * math.sin(math.pi * t) ** 0.4), M_GLOW))
-        pts = [V((0, sy * 0.0058 * (1 - 0.3 * t), t * L)) for t in np.linspace(0.04, 0.3, 6)]
-        local.append((sweep(pts, [V((0, sy, 0))] * 6, 0.003, 0.0006, lift=0.0002), M_GLOW))
-    # winged cross-guard
-    local.append((box((0, 0, -0.008), (0.056, 0.028, 0.03), bevel=0.004), M_SILVER))
+        pts = [V((0, sy * 0.009, t * L)) for t in np.linspace(0.08, 0.76, 8)]
+        local.append((sweep(pts, [V((0, sy, 0))] * 8, 0.0032, 0.0006, lift=0.0002), M_GLOW))
+    local.append((box((0, 0, -0.008), (0.056, 0.026, 0.028), bevel=0.004), M_GOLD))
     for sx in (-1, 1):
-        pts = [V((sx * (0.022 + 0.085 * t), 0, -0.005 + 0.04 * t ** 2)) for t in np.linspace(0, 1, 9)]
-        local.append((sweep(pts, [V((0, 0, 1))] * 9, 0.022, 0.016, taper=lambda t: 1 - 0.7 * t, lift=-0.008), M_SILVER))
-        local.append((ellipsoid(pts[-1] + V((0, 0, 0.004)), (0.007, 0.007, 0.007), 8, 6), M_CRYSTAL))
+        pts = [V((sx * (0.020 + 0.058 * t), 0, -0.004 + 0.028 * t ** 2)) for t in np.linspace(0, 1, 9)]
+        local.append((sweep(pts, [V((0, 0, 1))] * 9, 0.018, 0.013, taper=lambda t: 1 - 0.72 * t, lift=-0.006), M_SILVER))
     for sy in (-1, 1):
-        local.append((octa(V((0, sy * 0.015, -0.008)), V((0, 0, 1)), V((1, 0, 0)), 0.026, 0.016, 0.008), M_CRYSTAL))
-    # grip with silver wire wrap, pommel with crystal
-    local.append((tube([V((0, 0, -0.02)), V((0, 0, -0.12)), V((0, 0, -0.215))], 0.0135, seg=10, taper=lambda t: 1 + 0.08 * math.sin(math.pi * t)), M_LEATHER))
-    spiral = [V((math.cos(a) * 0.0142, math.sin(a) * 0.0142, -0.025 - a / (2 * math.pi) * 0.022)) for a in np.linspace(0, 2 * math.pi * 8.5, 120)]
-    local.append((tube(spiral, 0.0016, seg=4), M_SILVER))
-    local.append((ellipsoid((0, 0, -0.235), (0.021, 0.017, 0.024), 12, 8), M_SILVER))
-    local.append((octa(V((0, 0, -0.262)), V((0, 0, -1)), V((1, 0, 0)), 0.026, 0.014, 0.014), M_CRYSTAL))
-    # place across the back: hilt over the right shoulder, tip toward the left hip, outside the cloak
-    ang = math.radians(146)
+        local.append((octa(V((0, sy * 0.014, -0.008)), V((0, 0, 1)), V((1, 0, 0)), 0.024, 0.015, 0.008), M_CRYSTAL))
+    local.append((tube([V((0, 0, -0.02)), V((0, 0, -0.12)), V((0, 0, -0.215))], 0.013, seg=10, taper=lambda t: 1 + 0.08 * math.sin(math.pi * t)), M_LEATHER))
+    spiral = [V((math.cos(a) * 0.0138, math.sin(a) * 0.0138, -0.025 - a / (2 * math.pi) * 0.022)) for a in np.linspace(0, 2 * math.pi * 8.5, 120)]
+    local.append((tube(spiral, 0.0016, seg=4), M_GOLD))
+    local.append((ellipsoid((0, 0, -0.235), (0.020, 0.016, 0.023), 12, 8), M_GOLD))
+    local.append((octa(V((0, 0, -0.260)), V((0, 0, -1)), V((1, 0, 0)), 0.024, 0.013, 0.013), M_CRYSTAL))
+    ang = math.radians(144)
     rot = Quaternion(V((0, 1, 0)), ang)
-    guard = V((-0.135, 0, 1.53)); tip = guard + rot @ V((0, 0, L))
+    guard = V((-0.148, 0, 1.448)); tip = guard + rot @ V((0, 0, L))
     ys = []
-    for t in np.linspace(-0.25, 1.0, 16):
+    for t in np.linspace(-0.25, 1.0, 20):
         q = guard.lerp(tip, t) if t >= 0 else guard + (guard - tip).normalized() * (-t) * L
         h = front_cast(bvh_back, q.x, q.z, 1)
-        ys.append((t, (h[0].y if h else 0.15) + 0.03))
-    yg = max(y - 0 for t, y in ys if t <= 0.2); yt = max(y for t, y in ys if t > 0.8)
-    for t, y in ys:   # make sure the straight line clears every sample
+        ys.append((t, (h[0].y if h else 0.16) + 0.036))
+    yg = max(y for t, y in ys if t <= 0.25); yt = max(y for t, y in ys if t >= 0.65)
+    for t, y in ys:
         need = y - lerp(yg, yt, max(t, 0))
         if need > 0: yg += need; yt += need
     tip_y = yt; guard_y = yg
@@ -1031,7 +1180,6 @@ def build_sword(bvh_back):
     for bmx, m in local:
         bmesh.ops.transform(bmx, matrix=M, verts=bmx.verts)
         p.add_bm(bmx, m)
-    # two silver clasps on the baldric holding the blade
     return p
 
 
@@ -1039,13 +1187,14 @@ def build_sword(bvh_back):
 print("[bahrom] textures"); build_textures()
 print("[bahrom] body")
 body = build_body(); head = build_head(); face = build_face(head); hair = build_hair()
-jacket = build_jacket(); trousers = build_trousers(); boots = build_boots(); hands = build_hands()
-armor = build_armor([jacket.bvh()])
+jacket, torso_only = build_jacket(); trousers = build_trousers(); boots = build_boots(); hands = build_hands()
+armor = build_armor([torso_only.bvh()])
 bracers = build_bracers(None); pauldrons = build_pauldrons()
-coat = build_coat([trousers.bvh(), jacket.bvh(), armor.bvh()])
-belts = build_belts([armor.bvh(), trousers.bvh(), jacket.bvh(), coat.bvh()])
+coat = build_coat([trousers.bvh(), torso_only.bvh(), armor.bvh()])
+belts = build_belts([coat.bvh(), trousers.bvh(), torso_only.bvh(), armor.bvh()])
 cloak, cloak_grid, cloak_ts = build_cloak()
-baldric = build_baldric([armor.bvh(), jacket.bvh(), cloak.bvh(), pauldrons.bvh()])
+baldric = build_baldric([armor.bvh(), torso_only.bvh()])
+torso_only.bm.free()
 sword = build_sword([cloak.bvh(), baldric.bvh(), armor.bvh(), coat.bvh(), trousers.bvh()])
 parts = [body, head, face, hair, jacket, trousers, boots, hands, armor, bracers, pauldrons, coat, belts, baldric, cloak, sword]
 
@@ -1237,7 +1386,10 @@ print(f"[bahrom] total triangles: {tris}")
 # ---------------------------------------------------------------------------- preview renders
 def preview(outdir):
     os.makedirs(outdir, exist_ok=True)
-    scn.render.engine = "BLENDER_EEVEE_NEXT"
+    try:
+        scn.render.engine = "BLENDER_EEVEE_NEXT"
+    except Exception:
+        scn.render.engine = "BLENDER_EEVEE"
     scn.render.resolution_x, scn.render.resolution_y = 640, 960
     scn.view_settings.view_transform = "AgX"; scn.view_settings.look = "AgX - Medium High Contrast"
     world = bpy.data.worlds.new("W"); scn.world = world; world.use_nodes = True

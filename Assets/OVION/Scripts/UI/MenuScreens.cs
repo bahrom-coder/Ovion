@@ -111,11 +111,13 @@ namespace Ovion
             ((RectTransform)rnd.transform).Place(new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-150, 24), new Vector2(200, 62));
             _newGamePanel.SetActive(false);
 
-            var help = UIFactory.Label(transform, "Controls",
+            var helpBg = UIFactory.Pill(transform, "ControlsBg", new Color(0.02f, 0.035f, 0.09f, 0.78f));
+            helpBg.rectTransform.Place(new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 20), new Vector2(1540, 62));
+            var help = UIFactory.Label(helpBg.transform, "Controls",
                 "WASD move · Mouse look · Shift sprint · Space jump · Ctrl crouch · E interact · LMB attack/gather/place · RMB cast · Q next spell\n" +
-                "F use item · G drop · R rotate piece · X deconstruct · 1-8 hotbar · Tab inventory · C craft · K spells · F5 quicksave · F9 quickload · Esc pause",
-                18, TextAnchor.LowerCenter, UIFactory.TextDim);
-            help.rectTransform.Place(new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 24), new Vector2(1700, 60));
+                "F use item · G drop · R rotate piece · X deconstruct · 1-8 hotbar · Tab inventory · C craft · K spells · M map · F5 quicksave · F9 quickload · Esc pause",
+                17, TextAnchor.MiddleCenter, UIFactory.TextDim);
+            help.rectTransform.Stretch(18, 18, 4, 4);
             _version = UIFactory.Label(transform, "Version", "OVION v" + OvionVersion.Game, 16, TextAnchor.LowerRight, UIFactory.TextDim);
             _version.rectTransform.Place(new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-20, -16), new Vector2(400, 30));
         }
@@ -209,7 +211,8 @@ namespace Ovion
             _ui = ui;
             var body = WindowFrame.Create(this, "Paused", new Vector2(460, 560), ui, false);
             UIFactory.VerticalLayout(body.gameObject, 14, new RectOffset(30, 30, 16, 16));
-            Add(body, "Resume", () => _ui.ClosePause());
+            var resume = UIFactory.PrimaryButton(body, "Resume", "Resume", () => _ui.ClosePause(), 26);
+            UIFactory.Layout(resume, 62);
             Add(body, "Save Game", () => _ui.OpenSaveLoad(true, this));
             Add(body, "Load Game", () => _ui.OpenSaveLoad(false, this));
             Add(body, "Settings", () => _ui.OpenSettings(this));

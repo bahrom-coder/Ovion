@@ -2,20 +2,26 @@ using UnityEngine;
 
 namespace Ovion
 {
-    /// <summary>Creative rejim — uchish, cheksiz resurs, zararlanmaslik.</summary>
+    /// <summary>Creative mode: flight, starter resources, and high health/mana.</summary>
     public sealed class CreativeMode : MonoBehaviour
     {
         public static CreativeMode Instance { get; private set; }
         public static bool IsActive { get; private set; }
 
-        private PlayerController _ctrl;
+        private CharacterController _cc;
         private float _flySpeed = 12f;
         private bool _isFlying;
 
         private void Awake()
         {
             Instance = this;
-            _ctrl = GetComponent<PlayerController>();
+            _cc = GetComponent<CharacterController>();
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
+            IsActive = false;
         }
 
         private void Update()
@@ -29,22 +35,20 @@ namespace Ovion
             if (InputReader.Pressed(GameAction.Jump))
             {
                 _isFlying = !_isFlying;
-                var cc = GetComponent<CharacterController>();
-                if (cc != null) cc.enabled = !_isFlying;
-                var rb = GetComponent<Rigidbody>();
-                if (rb != null) rb.useGravity = !_isFlying;
+                if (_cc == null) _cc = GetComponent<CharacterController>();
+                if (_cc != null) _cc.enabled = !_isFlying;
             }
 
             if (!_isFlying) return;
 
-            float vert = InputReader.Held(GameAction.Jump)   ?  1f :
-                         InputReader.Held(GameAction.Crouch) ? -1f : 0f;
+            Vector2 move = InputReader.Move;
+            float vert = InputReader.Held(GameAction.Jump) ? 1f :
+                         (InputReader.Held(GameAction.Crouch) ? -1f : 0f);
 
-            Vector3 dir = Camera.main.transform.forward * Input.GetAxis("Vertical")
-                        + Camera.main.transform.right   * Input.GetAxis("Horizontal")
-                        + Vector3.up                    * vert;
-
-            transform.position += dir * _flySpeed * Time.deltaTime;
+            var cam = Camera.main;
+            Transform basis = cam != null ? cam.transform : transform;
+            Vector3 dir = basis.forward * move.y + basis.right * move.x + Vector3.up * vert;
+            transform.position += dir * (_flySpeed * Time.deltaTime);
         }
 
         public static void Toggle()
@@ -58,14 +62,15 @@ namespace Ovion
 
             if (IsActive)
             {
-                // Give all items (unlimited stack)
                 var inv = player.Inventory?.Inventory;
-                string[] essentials = { "iron_ore", "iron_ingot", "wood", "stone",
+                string[] essentials =
+                {
+                    "iron_ore", "iron_ingot", "wood", "stone",
                     "fiber", "gold_coin", "soul_gem", "legendary_gem",
-                    "raw_meat", "iron_sword", "iron_armor" };
+                    "raw_meat", "iron_sword", "iron_armor"
+                };
                 foreach (var id in essentials) inv?.Add(id, 999);
 
-                // God mode — avval Max ni oshir, keyin to'ldir
                 var vitals = player.Vitals;
                 if (vitals != null)
                 {
@@ -80,8 +85,6 @@ namespace Ovion
             else
             {
                 cm._isFlying = false;
-                var rb = player.GetComponent<Rigidbody>();
-                if (rb != null) rb.useGravity = true;
                 var cc = player.GetComponent<CharacterController>();
                 if (cc != null) cc.enabled = true;
                 GameEvents.Notify("Creative Mode OFF", GameEvents.InfoColor);

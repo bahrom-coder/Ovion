@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44c4284fa35fe6ad2be297f3cc5a7cc3, type: 3}
+  m_Name: Spell_meteor
+  m_EditorClassIdentifier: OVION.Runtime::Ovion.SpellDefinition
+  id: meteor
+  displayName: Meteor
+  description: Calls down a blazing meteor on the target area.
+  category: 0
+  iconGlyph: Mt
+  delivery: 3
+  manaCost: 40
+  cooldown: 8
+  baseDamage: 60
+  damageType: 1
+  range: 30
+  projectileSpeed: 25
+  projectileRadius: 0.35
+  areaRadius: 4.5
+  homing: 0
+  maxLevel: 10
+  playerSpell: 1
+  effects:
+  - type: 0
+    magnitude: 1
+    duration: 0
+  - type: 5
+    magnitude: 8
+    duration: 4
+  - type: 3
+    magnitude: 10
+    duration: 0
+  primaryColor: {r: 1, g: 0.4, b: 0.1, a: 1}
+  secondaryColor: {r: 1, g: 0.8, b: 0.3, a: 1}
+  castSound: cast
+  impactSound: explode

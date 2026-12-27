@@ -106,6 +106,7 @@ namespace Ovion
 
             // --- Yerda: Beam Pad ---
             var beamGo = new GameObject("TowerBeamPad");
+            beamGo.transform.SetParent(transform, false);
             beamGo.transform.position = groundPos;
 
             // Trigger sohasi (IInteractor uchun)
@@ -119,18 +120,16 @@ namespace Ovion
             base1.transform.SetParent(beamGo.transform, false);
             base1.transform.localPosition = Vector3.zero;
             base1.transform.localScale = new Vector3(2f, 0.3f, 2f);
-            base1.GetComponent<Renderer>().material.color = new Color(0.75f, 0.85f, 1f);
+            base1.GetComponent<Renderer>().sharedMaterial = MaterialLibrary.Toon(new Color(0.75f, 0.85f, 1f));
             Destroy(base1.GetComponent<Collider>());
 
-            // Nur ustuni (yuqoriga yo'nalgan uzun shar)
+            // Nur ustuni (yuqoriga yo'nalgan uzun nur)
             var beam = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
             beam.name = "LightBeam";
             beam.transform.SetParent(beamGo.transform, false);
             beam.transform.localPosition = new Vector3(0f, 80f, 0f);
             beam.transform.localScale = new Vector3(0.4f, 80f, 0.4f);
-            var beamMat = new Material(Shader.Find("Unlit/Color"));
-            beamMat.color = new Color(0.4f, 0.7f, 1f, 0.5f);
-            beam.GetComponent<Renderer>().material = beamMat;
+            beam.GetComponent<Renderer>().sharedMaterial = MaterialLibrary.Toon(new Color(0.4f, 0.7f, 1f), false, new Color(0.35f, 0.75f, 1.4f));
             Destroy(beam.GetComponent<Collider>());
 
             // Aylanuvchi kristal
@@ -139,7 +138,7 @@ namespace Ovion
             crystal.transform.SetParent(beamGo.transform, false);
             crystal.transform.localPosition = new Vector3(0f, 1.2f, 0f);
             crystal.transform.localScale = new Vector3(0.8f, 1.4f, 0.8f);
-            crystal.GetComponent<Renderer>().material.color = new Color(0.5f, 0.8f, 1f);
+            crystal.GetComponent<Renderer>().sharedMaterial = MaterialLibrary.Toon(new Color(0.5f, 0.8f, 1f), true, new Color(0.25f, 0.55f, 1f));
             Destroy(crystal.GetComponent<Collider>());
             beamGo.AddComponent<SpinEffect>().Speed = 60f;
 
@@ -151,6 +150,7 @@ namespace Ovion
             Vector3 islandSurface = top - Vector3.up * 170f;
 
             var platformGo = new GameObject("TowerLandingPlatform");
+            platformGo.transform.SetParent(transform, false);
             platformGo.transform.position = islandSurface;
 
             // Qattiq platforma (yerga tushganda to'xtash uchun)
@@ -159,7 +159,7 @@ namespace Ovion
             floor.transform.SetParent(platformGo.transform, false);
             floor.transform.localPosition = Vector3.zero;
             floor.transform.localScale = new Vector3(30f, 1f, 30f);
-            floor.GetComponent<Renderer>().material.color = new Color(0.78f, 0.8f, 0.9f);
+            floor.GetComponent<Renderer>().sharedMaterial = MaterialLibrary.Toon(new Color(0.78f, 0.8f, 0.9f));
             // Collider qoladi — yerga tushish uchun kerak
 
             // Markaziy kristal/portal (tushish uchun)
@@ -168,7 +168,7 @@ namespace Ovion
             returnCrystal.transform.SetParent(platformGo.transform, false);
             returnCrystal.transform.localPosition = new Vector3(0f, 1.5f, 0f);
             returnCrystal.transform.localScale = new Vector3(1.2f, 2f, 1.2f);
-            returnCrystal.GetComponent<Renderer>().material.color = new Color(1f, 0.6f, 0.3f);
+            returnCrystal.GetComponent<Renderer>().sharedMaterial = MaterialLibrary.Toon(new Color(1f, 0.6f, 0.3f), true, new Color(0.8f, 0.4f, 0.15f));
             Destroy(returnCrystal.GetComponent<Collider>());
 
             var returnPadSph = platformGo.AddComponent<SphereCollider>();

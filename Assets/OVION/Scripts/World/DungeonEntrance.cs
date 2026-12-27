@@ -43,6 +43,7 @@ namespace Ovion
             if (session == null) { _generating = false; return; }
 
             var genGo = new GameObject("DungeonInstance");
+            genGo.transform.SetParent(session.transform, false);
             var gen = genGo.AddComponent<DungeonGenerator>();
             gen.Generate(transform.position, session.World, ContentDatabase.Active);
 

@@ -64,35 +64,36 @@ namespace Ovion
     }
 
     /// <summary>
-    /// The real devices: keyboard + mouse, merged with the on-screen touch controls on phones and
-    /// tablets. While touch controls are active the mouse is ignored, because touchscreens also emit
+    /// The real devices: keyboard + mouse, gamepad/controller, and on-screen touch controls on phones
+    /// and tablets. While touch controls are active the mouse is ignored, because touchscreens also emit
     /// emulated mouse events that would otherwise double the look/attack input.
     /// </summary>
     public sealed class DeviceInputProvider : IInputProvider
     {
         private readonly KeyboardMouseInputProvider _km = new KeyboardMouseInputProvider();
+        private readonly GamepadInputProvider _gp = new GamepadInputProvider();
 
         public Vector2 Move
         {
             get
             {
-                Vector2 v = _km.Move;
+                Vector2 v = _km.Move + _gp.Move;
                 if (TouchInput.Active) v += TouchInput.Move;
                 return v.sqrMagnitude > 1f ? v.normalized : v;
             }
         }
 
-        public Vector2 Look => TouchInput.Active ? TouchInput.Look : _km.Look;
-        public float Zoom => TouchInput.Active ? 0f : _km.Zoom;
+        public Vector2 Look => TouchInput.Active ? TouchInput.Look : _km.Look + _gp.Look;
+        public float Zoom => TouchInput.Active ? 0f : Mathf.Clamp(_km.Zoom + _gp.Zoom, -1f, 1f);
 
         public bool Held(GameAction action)
         {
             if (TouchInput.Active)
             {
                 if (TouchInput.Held(action)) return true;
-                if (action == GameAction.Attack || action == GameAction.Cast) return false; // emulated mouse
+                if (action == GameAction.Attack || action == GameAction.Cast) return _gp.Held(action); // ignore emulated mouse
             }
-            return _km.Held(action);
+            return _km.Held(action) || _gp.Held(action);
         }
 
         public bool Pressed(GameAction action)
@@ -100,10 +101,126 @@ namespace Ovion
             if (TouchInput.Active)
             {
                 if (TouchInput.Pressed(action)) return true;
-                if (action == GameAction.Attack || action == GameAction.Cast) return false;
+                if (action == GameAction.Attack || action == GameAction.Cast) return _gp.Pressed(action);
             }
-            return _km.Pressed(action);
+            return _km.Pressed(action) || _gp.Pressed(action);
         }
+    }
+
+    /// <summary>
+    /// Standard gamepad / controller support using Unity Input System (left stick move, right stick look,
+    /// triggers attack/cast, face buttons jump/dodge/interact/use, shoulders parry/cycle spell).
+    /// </summary>
+    public sealed class GamepadInputProvider : IInputProvider
+    {
+        private const float Deadzone = 0.18f;
+        private const float TriggerThreshold = 0.5f;
+
+#if ENABLE_INPUT_SYSTEM
+        private int _triggerFrame = -1;
+        private bool _rtDown, _ltDown, _rtPrev, _ltPrev;
+
+        private void SampleTriggers(Gamepad gp)
+        {
+            int f = Time.frameCount;
+            if (_triggerFrame == f) return;
+            _triggerFrame = f;
+            _rtPrev = _rtDown;
+            _ltPrev = _ltDown;
+            _rtDown = gp != null && gp.rightTrigger.ReadValue() > TriggerThreshold;
+            _ltDown = gp != null && gp.leftTrigger.ReadValue() > TriggerThreshold;
+        }
+
+        private static Vector2 ApplyDeadzone(Vector2 v)
+        {
+            float m = v.magnitude;
+            if (m < Deadzone) return Vector2.zero;
+            float scaled = Mathf.Clamp01((m - Deadzone) / (1f - Deadzone));
+            return (v / m) * scaled;
+        }
+
+        private static float FrameDt()
+        {
+            float dt = Time.unscaledDeltaTime;
+            return dt > 0f ? Mathf.Min(dt, 0.05f) : 0.016f;
+        }
+
+        public Vector2 Move
+        {
+            get
+            {
+                var gp = Gamepad.current;
+                return gp == null ? Vector2.zero : ApplyDeadzone(gp.leftStick.ReadValue());
+            }
+        }
+
+        public Vector2 Look
+        {
+            get
+            {
+                var gp = Gamepad.current;
+                if (gp == null) return Vector2.zero;
+                return ApplyDeadzone(gp.rightStick.ReadValue()) * (FrameDt() * 950f);
+            }
+        }
+
+        public float Zoom
+        {
+            get
+            {
+                var gp = Gamepad.current;
+                if (gp == null) return 0f;
+                float dir = (gp.dpad.up.isPressed ? 1f : 0f) - (gp.dpad.down.isPressed ? 1f : 0f);
+                return dir * FrameDt() * 4f;
+            }
+        }
+
+        private static UnityEngine.InputSystem.Controls.ButtonControl ButtonFor(Gamepad gp, GameAction a)
+        {
+            switch (a)
+            {
+                case GameAction.Jump: return gp.buttonSouth;
+                case GameAction.Dodge: return gp.buttonEast;
+                case GameAction.Interact: return gp.buttonWest;
+                case GameAction.UseItem: return gp.buttonNorth;
+                case GameAction.Sprint: return gp.leftStickButton;
+                case GameAction.Crouch: return gp.rightStickButton;
+                case GameAction.Parry: return gp.rightShoulder;
+                case GameAction.CycleSpell: return gp.leftShoulder;
+                case GameAction.Pause: return gp.startButton;
+                case GameAction.Inventory: return gp.selectButton;
+                default: return null;
+            }
+        }
+
+        public bool Held(GameAction action)
+        {
+            var gp = Gamepad.current;
+            if (gp == null) return false;
+            SampleTriggers(gp);
+            if (action == GameAction.Attack) return _rtDown;
+            if (action == GameAction.Cast) return _ltDown;
+            var btn = ButtonFor(gp, action);
+            return btn != null && btn.isPressed;
+        }
+
+        public bool Pressed(GameAction action)
+        {
+            var gp = Gamepad.current;
+            if (gp == null) return false;
+            SampleTriggers(gp);
+            if (action == GameAction.Attack) return _rtDown && !_rtPrev;
+            if (action == GameAction.Cast) return _ltDown && !_ltPrev;
+            var btn = ButtonFor(gp, action);
+            return btn != null && btn.wasPressedThisFrame;
+        }
+#else
+        public Vector2 Move => Vector2.zero;
+        public Vector2 Look => Vector2.zero;
+        public float Zoom => 0f;
+        public bool Held(GameAction action) => false;
+        public bool Pressed(GameAction action) => false;
+#endif
     }
 
     /// <summary>
@@ -146,7 +263,7 @@ namespace Ovion
                 case GameAction.Mount: return Key.H;
                 case GameAction.Map: return Key.M;
                 case GameAction.Journal: return Key.J;
-                case GameAction.GemSocket: return Key.G;
+                case GameAction.GemSocket: return Key.T;
                 case GameAction.SkillTree:    return Key.P;
                 case GameAction.Multiplayer:  return Key.N;
                 case GameAction.WorldMap:     return Key.F1;
@@ -247,7 +364,7 @@ namespace Ovion
                 case GameAction.Mount: return KeyCode.H;
                 case GameAction.Map: return KeyCode.M;
                 case GameAction.Journal: return KeyCode.J;
-                case GameAction.GemSocket: return KeyCode.G;
+                case GameAction.GemSocket: return KeyCode.T;
                 case GameAction.SkillTree:    return KeyCode.P;
                 case GameAction.Multiplayer:  return KeyCode.N;
                 case GameAction.WorldMap:     return KeyCode.F1;

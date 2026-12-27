@@ -52,20 +52,26 @@ namespace Ovion
             _map.color = new Color(1, 1, 1, 0f);
             _mapRect = mapGo;
 
-            // Glowing rim and compass letters.
-            var ring = UIFactory.AddGlowFrame(back, 0.9f);
+            // Outer compass bezel & cardinal medallions (seated outside the terrain disk so N/E/S/W never overlap map pixels).
+            var bezel = UIFactory.Image(transform, "Bezel", new Color(0.03f, 0.048f, 0.105f, 0.92f), UIFactory.Circle);
+            bezel.rectTransform.Stretch(-12, -12, -12, -12);
+            bezel.transform.SetAsFirstSibling();
+            var ring = UIFactory.AddGlowFrame(bezel, 0.48f);
             ring.sprite = UIFactory.Circle;
             ring.type = Image.Type.Simple;
-            ring.rectTransform.Stretch(-3, -3, -3, -3);
-            ring.color = new Color(UIFactory.Glow.r, UIFactory.Glow.g, UIFactory.Glow.b, 0.55f);
+            ring.rectTransform.Stretch(-2, -2, -2, -2);
+            ring.color = new Color(UIFactory.Glow.r, UIFactory.Glow.g, UIFactory.Glow.b, 0.45f);
             ring.transform.SetAsFirstSibling();
             string[] letters = { "N", "E", "S", "W" };
             for (int i = 0; i < 4; i++)
             {
                 float a = i * Mathf.PI * 0.5f;
-                var l = UIFactory.Label(transform, letters[i], letters[i], 17, TextAnchor.MiddleCenter, i == 0 ? UIFactory.Gold : UIFactory.TextColor);
+                Vector2 pipPos = new Vector2(Mathf.Sin(a), Mathf.Cos(a)) * (_radius + 5f);
+                var pip = UIFactory.Image(transform, "Compass_" + letters[i], new Color(0.03f, 0.05f, 0.11f, 0.96f), UIFactory.Circle);
+                pip.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), pipPos, new Vector2(22, 22));
+                var l = UIFactory.Label(pip.transform, letters[i], letters[i], 14, TextAnchor.MiddleCenter, i == 0 ? UIFactory.Gold : UIFactory.TextColor);
                 l.fontStyle = FontStyle.Bold;
-                l.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(Mathf.Sin(a), Mathf.Cos(a)) * (_radius - 12f), new Vector2(24, 24));
+                l.rectTransform.Stretch();
             }
 
             var tower = UIFactory.Label(transform, "Tower", "◆", 20, TextAnchor.MiddleCenter, new Color(0.55f, 0.9f, 1f));
@@ -171,7 +177,7 @@ namespace Ovion
 
         public static QuestTracker Create(Transform parent)
         {
-            var panel = UIFactory.Panel(parent, "Quest", new Color(0.03f, 0.055f, 0.14f, 0.7f));
+            var panel = UIFactory.Panel(parent, "Quest", new Color(0.03f, 0.048f, 0.105f, 0.84f));
             var q = panel.gameObject.AddComponent<QuestTracker>();
             var head = UIFactory.Label(panel.transform, "Head", "◆  Main Quest", 19, TextAnchor.UpperLeft, UIFactory.Gold);
             head.rectTransform.Stretch(14, 10, 8, 0);

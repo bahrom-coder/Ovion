@@ -49,6 +49,7 @@ namespace Ovion.Editor
             ConfigurePlayer();
             AddAlwaysIncludedShaders();
             GenerateContentAssets(false);
+            SyncMissingContent();
             SyncContentBiomes();
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
@@ -279,7 +280,7 @@ namespace Ovion.Editor
             var so = new SerializedObject(gs[0]);
             var arr = so.FindProperty("m_AlwaysIncludedShaders");
             if (arr == null) return;
-            string[] names = { "Ovion/Toon", "Ovion/ToonOutline", "Ovion/Water", "Ovion/Particle", "Ovion/Ghost", "Ovion/Sky" };
+            string[] names = { "Ovion/Toon", "Ovion/ToonOutline", "Ovion/HeroToonOutline", "Ovion/Water", "Ovion/Particle", "Ovion/Ghost", "Ovion/Sky" };
             foreach (var n in names)
             {
                 var shader = Shader.Find(n);
@@ -313,10 +314,90 @@ namespace Ovion.Editor
             Save(src.animals, "Animals", db.animals);
             Save(src.buildingPieces, "BuildingPieces", db.buildingPieces);
             Save(src.resourceNodes, "ResourceNodes", db.resourceNodes);
+            Save(src.npcs, "NPCs", db.npcs);
+            Save(src.quests, "Quests", db.quests);
+            Save(src.mounts, "Mounts", db.mounts);
             if (existing != null) AssetDatabase.DeleteAsset(DatabasePath);
             AssetDatabase.CreateAsset(db, DatabasePath);
             AssetDatabase.SaveAssets();
             Debug.Log($"[OVION] Content assets generated: {db.items.Count} items, {db.recipes.Count} recipes, {db.spells.Count} spells.");
+        }
+
+        /// <summary>
+        /// Adds any items, recipes, spells, creatures, pieces, nodes, NPCs, quests or mounts present in
+        /// DefaultContent that are missing from ContentDatabase.asset without overwriting edited assets.
+        /// </summary>
+        [MenuItem("OVION/Content/Sync Missing Content Assets", priority = 21)]
+        public static int SyncMissingContent()
+        {
+            var db = AssetDatabase.LoadAssetAtPath<ContentDatabase>(DatabasePath);
+            if (db == null) return 0;
+            var src = DefaultContent.Build();
+            int added = 0;
+            try
+            {
+                added += MergeMissing(db.items, src.items, "Items", d => d.id);
+                added += MergeMissing(db.recipes, src.recipes, "Recipes", d => d.id);
+                added += MergeMissing(db.spells, src.spells, "Spells", d => d.id);
+                added += MergeMissing(db.enemies, src.enemies, "Enemies", d => d.id);
+                added += MergeMissing(db.animals, src.animals, "Animals", d => d.id);
+                added += MergeMissing(db.buildingPieces, src.buildingPieces, "BuildingPieces", d => d.id);
+                added += MergeMissing(db.resourceNodes, src.resourceNodes, "ResourceNodes", d => d.id);
+                added += MergeMissing(db.npcs, src.npcs, "NPCs", d => d.id);
+                added += MergeMissing(db.quests, src.quests, "Quests", d => d.id);
+                added += MergeMissing(db.mounts, src.mounts, "Mounts", d => d.id);
+            }
+            finally
+            {
+                Object.DestroyImmediate(src);
+            }
+            if (added > 0)
+            {
+                EditorUtility.SetDirty(db);
+                AssetDatabase.SaveAssets();
+                Debug.Log($"[OVION] Added {added} missing content assets to ContentDatabase.");
+            }
+            return added;
+        }
+
+        private static int MergeMissing<T>(System.Collections.Generic.List<T> target, System.Collections.Generic.List<T> source,
+            string folder, System.Func<T, string> getId) where T : ScriptableObject
+        {
+            var known = new System.Collections.Generic.HashSet<string>();
+            foreach (var t in target)
+            {
+                if (t == null) continue;
+                string id = getId(t);
+                if (!string.IsNullOrEmpty(id)) known.Add(id);
+            }
+            string dir = ContentDir + "/" + folder;
+            int added = 0;
+            foreach (var s in source)
+            {
+                if (s == null) continue;
+                string id = getId(s);
+                if (string.IsNullOrEmpty(id) || known.Contains(id))
+                {
+                    Object.DestroyImmediate(s);
+                    continue;
+                }
+                EnsureFolder(dir);
+                string path = $"{dir}/{s.name}.asset";
+                var existing = AssetDatabase.LoadAssetAtPath<T>(path);
+                if (existing != null)
+                {
+                    Object.DestroyImmediate(s);
+                    target.Add(existing);
+                }
+                else
+                {
+                    AssetDatabase.CreateAsset(s, path);
+                    target.Add(s);
+                }
+                known.Add(id);
+                added++;
+            }
+            return added;
         }
 
         /// <summary>
@@ -346,6 +427,9 @@ namespace Ovion.Editor
                 foreach (var o in src.recipes) Object.DestroyImmediate(o);
                 foreach (var o in src.spells) Object.DestroyImmediate(o);
                 foreach (var o in src.buildingPieces) Object.DestroyImmediate(o);
+                foreach (var o in src.npcs) Object.DestroyImmediate(o);
+                foreach (var o in src.quests) Object.DestroyImmediate(o);
+                foreach (var o in src.mounts) Object.DestroyImmediate(o);
                 Object.DestroyImmediate(src);
             }
             if (changed > 0)

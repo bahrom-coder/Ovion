@@ -91,11 +91,16 @@ namespace Ovion
                     }
                     else
                     {
-                        // Frame: two side panels and a lintel around a 1 m opening.
+                        // Frame: two framed side panels and a moulded lintel around a 1 m opening.
                         float side = (s.x - 1.1f) * 0.5f;
                         b.AddBox(new Vector3(-s.x * 0.5f + side * 0.5f, s.y * 0.5f, 0), new Vector3(side, s.y, s.z), a);
                         b.AddBox(new Vector3(s.x * 0.5f - side * 0.5f, s.y * 0.5f, 0), new Vector3(side, s.y, s.z), a);
-                        b.AddBox(new Vector3(0, s.y - 0.2f, 0), new Vector3(1.1f, 0.4f, s.z), c);
+                        b.AddBox(new Vector3(-0.56f, s.y * 0.46f, 0), new Vector3(0.08f, s.y * 0.92f, s.z + 0.05f), c);
+                        b.AddBox(new Vector3(0.56f, s.y * 0.46f, 0), new Vector3(0.08f, s.y * 0.92f, s.z + 0.05f), c);
+                        b.AddBox(new Vector3(0, s.y - 0.2f, 0), new Vector3(1.18f, 0.4f, s.z), a);
+                        b.AddBox(new Vector3(0, s.y - 0.06f, 0), new Vector3(s.x + 0.06f, 0.14f, s.z + 0.06f), c);
+                        b.AddBox(new Vector3(-s.x * 0.5f + 0.07f, s.y * 0.5f, 0), new Vector3(0.14f, s.y, s.z + 0.04f), c);
+                        b.AddBox(new Vector3(s.x * 0.5f - 0.07f, s.y * 0.5f, 0), new Vector3(0.14f, s.y, s.z + 0.04f), c);
                     }
                     break;
                 case BuildingShape.Campfire:
@@ -157,9 +162,31 @@ namespace Ovion
                             new Vector3(s.x, s.y / steps, s.z / steps), Color.Lerp(a, c, (float)i / steps));
                     break;
                 case BuildingShape.Roof:
-                    // A pitched roof panel
-                    b.AddBox(new Vector3(0, s.y * 0.5f, 0), new Vector3(s.x, s.y, s.z * 0.95f), a);
-                    b.AddBox(new Vector3(0, s.y * 0.5f, s.z * 0.5f - 0.04f), new Vector3(s.x, s.y * 0.5f, 0.08f), c);
+                    // Pitched shingle roof sloping from a high ridge at -Z down to overhanging eaves at +Z.
+                    Color roofDark = Color.Lerp(c, Color.black, 0.2f);
+                    Color shingleA = Color.Lerp(a, new Color(0.55f, 0.30f, 0.22f), 0.35f);
+                    Color shingleB = Color.Lerp(shingleA, c, 0.25f);
+                    float dz = s.z + 0.18f;
+                    float dy = s.y * 0.88f;
+                    float slopeLen = Mathf.Sqrt(dz * dz + dy * dy);
+                    float pitch = Mathf.Atan2(dy, dz) * Mathf.Rad2Deg;
+                    var roofRot = Quaternion.Euler(pitch, 0f, 0f);
+                    Vector3 mid = new Vector3(0f, 0.05f + dy * 0.5f, 0.09f);
+                    b.AddBox(mid, new Vector3(s.x + 0.06f, 0.14f, slopeLen), c, roofRot);
+                    // Layered overlapping shingle boards along the slope
+                    for (int row = 0; row < 3; row++)
+                    {
+                        float t = (row - 1f) / 3f;
+                        Vector3 p = mid + roofRot * new Vector3(0f, 0.08f, t * slopeLen * 0.94f);
+                        b.AddBox(p, new Vector3(s.x + 0.08f, 0.07f, slopeLen * 0.36f), row % 2 == 0 ? shingleA : shingleB, roofRot);
+                    }
+                    // Timber ridge cap & fascia trim
+                    b.AddBox(new Vector3(0f, 0.05f + dy, -s.z * 0.5f), new Vector3(s.x + 0.08f, 0.18f, 0.22f), roofDark);
+                    b.AddBox(new Vector3(0f, 0.06f, s.z * 0.5f + 0.16f), new Vector3(s.x + 0.08f, 0.11f, 0.10f), roofDark);
+                    // Rafter tie & end gable beams so eaves feel supported
+                    b.AddBox(new Vector3(0f, 0.08f, 0f), new Vector3(s.x - 0.06f, 0.14f, s.z), c);
+                    b.AddBox(new Vector3(-s.x * 0.45f, dy * 0.38f, -s.z * 0.15f), new Vector3(0.12f, dy * 0.72f, 0.12f), c);
+                    b.AddBox(new Vector3(s.x * 0.45f, dy * 0.38f, -s.z * 0.15f), new Vector3(0.12f, dy * 0.72f, 0.12f), c);
                     break;
             }
             m = b.ToMesh("Piece_" + key);
@@ -169,14 +196,18 @@ namespace Ovion
 
         private static void BuildPlanks(MeshBuilder b, Vector3 s, Color a, Color c, bool skipMiddle)
         {
-            int planks = 4;
+            int planks = 5;
             for (int i = 0; i < planks; i++)
             {
                 float x = -s.x * 0.5f + (i + 0.5f) * s.x / planks;
-                b.AddBox(new Vector3(x, s.y * 0.5f, 0), new Vector3(s.x / planks * 0.95f, s.y, s.z), i % 2 == 0 ? a : Color.Lerp(a, c, 0.35f));
+                b.AddBox(new Vector3(x, s.y * 0.5f, 0), new Vector3(s.x / planks * 0.94f, s.y, s.z), i % 2 == 0 ? a : Color.Lerp(a, c, 0.28f));
             }
-            b.AddBox(new Vector3(0, s.y * 0.8f, s.z * 0.5f), new Vector3(s.x, 0.15f, 0.05f), c);
-            b.AddBox(new Vector3(0, s.y * 0.2f, s.z * 0.5f), new Vector3(s.x, 0.15f, 0.05f), c);
+            // Corner posts + top header + bottom sill + cross braces on both faces
+            b.AddBox(new Vector3(-s.x * 0.5f + 0.07f, s.y * 0.5f, 0), new Vector3(0.14f, s.y, s.z + 0.04f), c);
+            b.AddBox(new Vector3(s.x * 0.5f - 0.07f, s.y * 0.5f, 0), new Vector3(0.14f, s.y, s.z + 0.04f), c);
+            b.AddBox(new Vector3(0, s.y - 0.07f, 0), new Vector3(s.x + 0.04f, 0.14f, s.z + 0.05f), c);
+            b.AddBox(new Vector3(0, 0.07f, 0), new Vector3(s.x + 0.04f, 0.14f, s.z + 0.05f), c);
+            b.AddBox(new Vector3(0, s.y * 0.52f, 0), new Vector3(s.x - 0.12f, 0.12f, s.z + 0.03f), c);
         }
 
         private void BuildVisual(bool preview)

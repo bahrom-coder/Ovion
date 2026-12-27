@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44c4284fa35fe6ad2be297f3cc5a7cc3, type: 3}
+  m_Name: Spell_arcane_vortex
+  m_EditorClassIdentifier: OVION.Runtime::Ovion.SpellDefinition
+  id: arcane_vortex
+  displayName: Arcane Vortex
+  description: Summons a swirling vortex that pulls and damages enemies.
+  category: 6
+  iconGlyph: Av
+  delivery: 3
+  manaCost: 35
+  cooldown: 7
+  baseDamage: 20
+  damageType: 7
+  range: 25
+  projectileSpeed: 25
+  projectileRadius: 0.35
+  areaRadius: 3.5
+  homing: 0
+  maxLevel: 10
+  playerSpell: 1
+  effects:
+  - type: 0
+    magnitude: 1
+    duration: 0
+  - type: 3
+    magnitude: -8
+    duration: 0
+  - type: 4
+    magnitude: 0.5
+    duration: 3
+  primaryColor: {r: 0.6, g: 0.5, b: 1, a: 1}
+  secondaryColor: {r: 0.9, g: 0.7, b: 1, a: 1}
+  castSound: cast
+  impactSound: explode

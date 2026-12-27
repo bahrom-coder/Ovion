@@ -21,22 +21,14 @@ namespace Ovion
             body.transform.localScale    = new Vector3(0.6f, 1.1f, 0.6f);
             Destroy(body.GetComponent<Collider>());
             var mr = body.GetComponent<MeshRenderer>();
-            if (mr != null)
-            {
-                mr.sharedMaterial = new Material(Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard"));
-                mr.sharedMaterial.color = new Color(0.4f, 0.2f, 0.6f);
-            }
+            if (mr != null) mr.sharedMaterial = MaterialLibrary.Toon(new Color(0.4f, 0.2f, 0.6f), true);
             var top = GameObject.CreatePrimitive(PrimitiveType.Sphere);
             top.transform.SetParent(transform, false);
             top.transform.localPosition = Vector3.up * 2.4f;
             top.transform.localScale    = Vector3.one * 0.5f;
             Destroy(top.GetComponent<Collider>());
             var tmr = top.GetComponent<MeshRenderer>();
-            if (tmr != null)
-            {
-                tmr.sharedMaterial = new Material(Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard"));
-                tmr.sharedMaterial.color = new Color(0.8f, 0.5f, 1f);
-            }
+            if (tmr != null) tmr.sharedMaterial = MaterialLibrary.Toon(new Color(0.8f, 0.5f, 1f), false, new Color(0.5f, 0.25f, 0.8f));
         }
 
         public string GetPrompt(IInteractor interactor)

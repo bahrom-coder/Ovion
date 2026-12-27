@@ -12,27 +12,27 @@ namespace Ovion
     /// </summary>
     public static class UIFactory
     {
-        // Palette (concept board): dark-navy translucent glass panels with glowing blue borders,
-        // bright-blue primary buttons, gold and sakura accents.
-        public static readonly Color PanelColor = new Color(0.03f, 0.055f, 0.14f, 0.84f);
-        public static readonly Color PanelLight = new Color(0.07f, 0.12f, 0.27f, 0.92f);
-        public static readonly Color SlotColor = new Color(0.05f, 0.09f, 0.2f, 0.92f);
-        public static readonly Color SlotSelected = new Color(0.1f, 0.24f, 0.52f, 0.96f);
-        public static readonly Color Primary = new Color(0.16f, 0.45f, 0.95f, 0.98f);
-        public static readonly Color Glow = new Color(0.35f, 0.62f, 1f);
-        public static readonly Color Accent = new Color(0.55f, 0.82f, 1f);
-        public static readonly Color Gold = new Color(1f, 0.84f, 0.45f);
+        // Palette (anime obsidian glass): deep slate-navy translucent glass panels with crisp silver-ice
+        // borders, vibrant blue primary CTAs, gold highlights and sakura accents.
+        public static readonly Color PanelColor = new Color(0.03f, 0.048f, 0.105f, 0.88f);
+        public static readonly Color PanelLight = new Color(0.075f, 0.115f, 0.225f, 0.94f);
+        public static readonly Color SlotColor = new Color(0.045f, 0.072f, 0.155f, 0.92f);
+        public static readonly Color SlotSelected = new Color(0.14f, 0.24f, 0.46f, 0.98f);
+        public static readonly Color Primary = new Color(0.18f, 0.47f, 0.95f, 0.98f);
+        public static readonly Color Glow = new Color(0.46f, 0.72f, 0.98f);
+        public static readonly Color Accent = new Color(0.56f, 0.84f, 1f);
+        public static readonly Color Gold = new Color(1f, 0.84f, 0.42f);
         public static readonly Color Sakura = new Color(1f, 0.6f, 0.78f);
-        public static readonly Color TextColor = new Color(0.97f, 0.96f, 1f);
-        public static readonly Color TextDim = new Color(0.72f, 0.74f, 0.88f);
-        public static readonly Color Good = new Color(0.55f, 1f, 0.65f);
-        public static readonly Color Bad = new Color(1f, 0.45f, 0.5f);
+        public static readonly Color TextColor = new Color(0.97f, 0.97f, 1f);
+        public static readonly Color TextDim = new Color(0.75f, 0.78f, 0.90f);
+        public static readonly Color Good = new Color(0.48f, 0.96f, 0.58f);
+        public static readonly Color Bad = new Color(1f, 0.42f, 0.48f);
 
         private static Font _font;
         private static Sprite _rounded, _roundedSmall, _circle, _gradient, _soft, _glowFrame, _hGradient;
 
         /// <summary>Pixels the glow frame reaches outside the element it decorates.</summary>
-        public const int GlowMargin = 14;
+        public const int GlowMargin = 10;
 
         public static Font Font
         {
@@ -71,12 +71,12 @@ namespace Ovion
                 float qx = Mathf.Abs(x + 0.5f - half) - (inner - r);
                 float qy = Mathf.Abs(y + 0.5f - half) - (inner - r);
                 float d = new Vector2(Mathf.Max(qx, 0f), Mathf.Max(qy, 0f)).magnitude + Mathf.Min(Mathf.Max(qx, qy), 0f) - r;
-                float line = Mathf.Clamp01(1.6f - Mathf.Abs(d + 0.6f));
-                float outer = d > 0f ? Mathf.Exp(-d / 4.5f) * 0.55f * Mathf.Clamp01((m - d) / 3f) : 0f;
-                float innerGlow = d < 0f ? Mathf.Exp(d / 5f) * 0.28f : 0f;
+                float line = Mathf.Clamp01(1.35f - Mathf.Abs(d + 0.4f));
+                float outer = d > 0f ? Mathf.Exp(-d / 3.2f) * 0.32f * Mathf.Clamp01((m - d) / 2.5f) : 0f;
+                float innerGlow = d < 0f ? Mathf.Exp(d / 4.2f) * 0.16f : 0f;
                 float a = Mathf.Max(line, Mathf.Max(outer, innerGlow));
-                // The line is whiter than the glow so the border reads as a bright edge.
-                float white = Mathf.Lerp(0.75f, 1f, line);
+                // Crisp light rim along the edge with subtle ambient falloff.
+                float white = Mathf.Lerp(0.82f, 1f, line);
                 px[y * size + x] = new Color(white, white, 1f, a);
             }
             tex.SetPixels32(px);
@@ -225,8 +225,31 @@ namespace Ovion
         public static Image Panel(Transform parent, string name, Color? color = null, bool border = true)
         {
             var img = Image(parent, name, color ?? PanelColor, Rounded, true);
-            if (border) AddGlowFrame(img, 0.75f);
+            if (border) AddGlowFrame(img, 0.52f);
             return img;
+        }
+
+        /// <summary>Compact dark pill backdrop for hints, badges, prompts and toast notifications.</summary>
+        public static Image Pill(Transform parent, string name, Color? color = null, bool border = true)
+        {
+            var img = Image(parent, name, color ?? new Color(0.025f, 0.04f, 0.095f, 0.78f), RoundedSmall, false);
+            if (border) AddGlowFrame(img, 0.30f, null, 0.6f);
+            return img;
+        }
+
+        /// <summary>Subtle rim highlight colour derived from an item's category and tier.</summary>
+        public static Color TierColor(ItemDefinition def)
+        {
+            if (def == null) return new Color(Glow.r, Glow.g, Glow.b, 0.22f);
+            if (def.category == ItemCategory.Magic || def.toolTier >= 3 || def.bonusMaxMana > 0f)
+                return new Color(0.78f, 0.56f, 1f, 0.78f);
+            if (def.toolTier == 2 || def.armor >= 10f)
+                return new Color(0.40f, 0.78f, 1f, 0.68f);
+            if (def.category == ItemCategory.Consumable)
+                return new Color(0.42f, 0.90f, 0.58f, 0.55f);
+            if (def.IsPlaceable)
+                return new Color(0.95f, 0.72f, 0.40f, 0.52f);
+            return new Color(Glow.r, Glow.g, Glow.b, 0.34f);
         }
 
         public static Text Label(Transform parent, string name, string text, int size, TextAnchor anchor = TextAnchor.MiddleLeft, Color? color = null, bool shadow = true)
@@ -290,7 +313,8 @@ namespace Ovion
         /// <summary>Horizontal bar with a gradient fill and centred label. Returns the fill image.</summary>
         public static Image Bar(Transform parent, string name, Color fillColor, out Text label, float height = 18f)
         {
-            var bg = Image(parent, name, new Color(0.03f, 0.03f, 0.1f, 0.85f), RoundedSmall);
+            var bg = Image(parent, name, new Color(0.02f, 0.03f, 0.085f, 0.90f), RoundedSmall);
+            AddGlowFrame(bg, 0.24f, null, 0.5f);
             var fill = Image(bg.transform, "Fill", fillColor, RoundedSmall);
             fill.rectTransform.Stretch(2, 2, 2, 2);
             fill.type = UnityEngine.UI.Image.Type.Filled;
@@ -299,6 +323,7 @@ namespace Ovion
             fill.sprite = Gradient;
             label = Label(bg.transform, "Label", "", Mathf.RoundToInt(height * 0.72f), TextAnchor.MiddleCenter);
             label.rectTransform.Stretch(4, 4, 0, 0);
+            label.fontStyle = FontStyle.Bold;
             return fill;
         }
 
@@ -432,6 +457,7 @@ namespace Ovion
         private int _shownCount = -1;
         private int _shownDurability = int.MinValue;
         private bool _highlight;
+        private Color _restingBorder = new Color(UIFactory.Glow.r, UIFactory.Glow.g, UIFactory.Glow.b, 0.24f);
 
         public static ItemSlotView Create(Transform parent, string name, float size, Action<ItemSlotView> onClick)
         {
@@ -439,15 +465,16 @@ namespace Ovion
             frame.rectTransform.sizeDelta = new Vector2(size, size);
             var v = frame.gameObject.AddComponent<ItemSlotView>();
             v.Frame = frame;
-            v.Border = UIFactory.AddGlowFrame(frame, 0.32f, null, Mathf.Clamp(size / 80f, 0.5f, 1f));
+            v.Border = UIFactory.AddGlowFrame(frame, 0.24f, null, Mathf.Clamp(size / 80f, 0.5f, 1f));
             v.Icon = UIFactory.Image(frame.transform, "Icon", Color.white, UIFactory.Rounded);
             v.Icon.rectTransform.Stretch(size * 0.1f, size * 0.1f, size * 0.1f, size * 0.1f);
             v.Glyph = UIFactory.Label(v.Icon.transform, "Glyph", "", Mathf.RoundToInt(size * 0.3f), TextAnchor.MiddleCenter);
             v.Glyph.rectTransform.Stretch();
             v.Glyph.fontStyle = FontStyle.Bold;
-            v.Count = UIFactory.Label(frame.transform, "Count", "", Mathf.RoundToInt(size * 0.26f), TextAnchor.LowerRight);
-            v.Count.rectTransform.Stretch(2, 5, 2, 2);
-            v.KeyHint = UIFactory.Label(frame.transform, "Key", "", Mathf.RoundToInt(size * 0.2f), TextAnchor.UpperLeft, UIFactory.TextDim);
+            v.Count = UIFactory.Label(frame.transform, "Count", "", Mathf.RoundToInt(size * 0.25f), TextAnchor.LowerRight);
+            v.Count.rectTransform.Stretch(2, 6, 2, 3);
+            v.Count.fontStyle = FontStyle.Bold;
+            v.KeyHint = UIFactory.Label(frame.transform, "Key", "", Mathf.RoundToInt(size * 0.2f), TextAnchor.UpperLeft, new Color(UIFactory.TextDim.r, UIFactory.TextDim.g, UIFactory.TextDim.b, 0.85f));
             v.KeyHint.rectTransform.Stretch(6, 2, 3, 2);
             var durBg = UIFactory.Image(frame.transform, "DurabilityBg", new Color(0, 0, 0, 0.6f));
             durBg.rectTransform.Place(new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 5), new Vector2(size * 0.7f, 4));
@@ -468,7 +495,7 @@ namespace Ovion
             if (_highlight == on && color == null) return;
             _highlight = on;
             Frame.color = on ? (color ?? UIFactory.SlotSelected) : UIFactory.SlotColor;
-            if (Border != null) Border.color = on ? new Color(0.65f, 0.88f, 1f, 1f) : new Color(UIFactory.Glow.r, UIFactory.Glow.g, UIFactory.Glow.b, 0.32f);
+            if (Border != null) Border.color = on ? new Color(UIFactory.Gold.r, UIFactory.Gold.g, UIFactory.Gold.b, 0.98f) : _restingBorder;
         }
 
         public void Set(ItemStack stack, ItemDefinition def)
@@ -478,6 +505,8 @@ namespace Ovion
             _shownCount = stack.count;
             _shownDurability = stack.durability;
             bool empty = stack.IsEmpty || def == null;
+            _restingBorder = empty ? new Color(UIFactory.Glow.r, UIFactory.Glow.g, UIFactory.Glow.b, 0.22f) : UIFactory.TierColor(def);
+            if (!_highlight && Border != null) Border.color = _restingBorder;
             Icon.enabled = !empty;
             Glyph.enabled = !empty;
             Count.enabled = !empty && stack.count > 1;

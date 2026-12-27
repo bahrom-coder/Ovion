@@ -13,9 +13,11 @@ namespace Ovion
         public string Prompt { get; private set; } = string.Empty;
         public string SecondaryPrompt { get; private set; } = string.Empty;
         public IDamageable TargetCreature { get; private set; }
+        public bool IsTargetingHittable => _hittable != null;
 
         private PlayerCharacter _player;
         private ThirdPersonCamera _cam;
+        private ComboAttack _combo;
         private IInteractable _interactable;
         private IHittable _hittable;
         private Vector3 _hitPoint;
@@ -48,7 +50,11 @@ namespace Ovion
             if (InputReader.Pressed(GameAction.Drop)) _player.Inventory.Drop(_player.Inventory.SelectedSlot, InputReader.Held(GameAction.Sprint));
 
             bool building = BuildingSystem.Instance != null && BuildingSystem.Instance.IsPlacing;
-            if (!building && InputReader.Held(GameAction.Attack) && _attackCooldown <= 0f) Swing();
+            if (_combo == null) _combo = GetComponent<ComboAttack>();
+            if (!building && InputReader.Held(GameAction.Attack) && _attackCooldown <= 0f)
+            {
+                if (_hittable != null || _combo == null) Swing();
+            }
         }
 
         private void HandleHotbarKeys()

@@ -22,11 +22,17 @@ namespace Ovion
         private float _respawnTimer;
         private bool  _dead;
         private Renderer _renderer;
+        private Animator _animator;
+        private static readonly int BossSpeedId = Animator.StringToHash("Speed");
+        private static readonly int BossDeadId = Animator.StringToHash("Dead");
+        private static readonly int BossAttackId = Animator.StringToHash("Attack");
+        private static readonly int BossHurtId = Animator.StringToHash("Hurt");
 
         private void Awake()
         {
             Health    = MaxHealth;
             _renderer = GetComponentInChildren<Renderer>();
+            _animator = GetComponentInChildren<Animator>();
         }
 
         private void Start()
@@ -48,6 +54,7 @@ namespace Ovion
 
             // Rotate toward nearest player
             var player = PlayerRegistry.GetNearestAlive(transform.position, 50f);
+            float moveSpeed = 0f;
             if (player != null)
             {
                 Vector3 dir = (player.transform.position - transform.position).normalized;
@@ -58,13 +65,20 @@ namespace Ovion
                 // Move toward player
                 float dist = Vector3.Distance(transform.position, player.transform.position);
                 if (dist > 4f)
-                    transform.position += dir * 3f * Time.deltaTime;
+                {
+                    moveSpeed = 3f;
+                    transform.position += dir * moveSpeed * Time.deltaTime;
+                }
             }
+            if (_animator != null && _animator.runtimeAnimatorController != null)
+                _animator.SetFloat(BossSpeedId, moveSpeed);
         }
 
         private void DoAttack()
         {
             _attackCd = AttackCooldown;
+            if (_animator != null && _animator.runtimeAnimatorController != null)
+                _animator.SetTrigger(BossAttackId);
             var cols = Physics.OverlapSphere(transform.position, AttackRadius);
             foreach (var c in cols)
             {
@@ -84,6 +98,8 @@ namespace Ovion
             if (_dead) return 0f;
             float dmg = info.amount;
             Health -= dmg;
+            if (_animator != null && _animator.runtimeAnimatorController != null && Health > 0f)
+                _animator.SetTrigger(BossHurtId);
             VfxSystem.Burst(info.point, new Color(1f, 0.4f, 0.1f), 8, 2f, 0.08f);
             if (Health <= 0f) Die();
             return dmg;
@@ -101,6 +117,8 @@ namespace Ovion
         {
             _dead = true;
             Health = 0f;
+            if (_animator != null && _animator.runtimeAnimatorController != null)
+                _animator.SetBool(BossDeadId, true);
             _respawnTimer = RespawnTime;
             gameObject.SetActive(false);
 
@@ -124,17 +142,51 @@ namespace Ovion
         {
             _dead   = false;
             Health  = MaxHealth;
+            if (_animator != null && _animator.runtimeAnimatorController != null)
+                _animator.SetBool(BossDeadId, false);
             gameObject.SetActive(true);
             GameEvents.Notify($"⚠ {BossName} has returned!", new Color(1f, 0.3f, 0.3f));
         }
 
         public static WorldBoss CreateAt(Vector3 pos, string name = "Ancient Dragon")
         {
-            var go = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            go.name = name;
-            go.transform.position   = pos;
-            go.transform.localScale = new Vector3(3f, 4f, 3f);
-            go.GetComponent<Renderer>().material.color = new Color(0.1f, 0.05f, 0.15f);
+            var go = new GameObject(name);
+            go.layer = Layers.Creature;
+            go.transform.position = pos;
+
+            var dragonPrefab = Resources.Load<GameObject>("OVION/Creatures/AncientDragon");
+            if (dragonPrefab != null)
+            {
+                var visual = Instantiate(dragonPrefab, go.transform, false);
+                visual.name = "DragonModel";
+                var mat = MaterialLibrary.ToonVertexOutline;
+                foreach (var r in visual.GetComponentsInChildren<Renderer>(true))
+                {
+                    r.sharedMaterial = mat;
+                    if (r is SkinnedMeshRenderer smr) smr.updateWhenOffscreen = false;
+                }
+                var anim = visual.GetComponent<Animator>();
+                var ctrl = Resources.Load<RuntimeAnimatorController>("OVION/Creatures/Controllers/AncientDragonController");
+                if (anim != null && ctrl != null)
+                {
+                    anim.runtimeAnimatorController = ctrl;
+                    anim.applyRootMotion = false;
+                    anim.enabled = true;
+                }
+                Layers.SetLayerRecursive(go, Layers.Creature);
+                var col = go.AddComponent<CapsuleCollider>();
+                col.height = 3.6f; col.radius = 1.6f; col.center = new Vector3(0f, 1.8f, 0f);
+            }
+            else
+            {
+                var prim = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+                prim.transform.SetParent(go.transform, false);
+                prim.transform.localPosition = new Vector3(0f, 2f, 0f);
+                prim.transform.localScale = new Vector3(3f, 2f, 3f);
+                var mr = prim.GetComponent<MeshRenderer>();
+                if (mr != null) mr.sharedMaterial = MaterialLibrary.Toon(new Color(0.18f, 0.14f, 0.24f), true);
+            }
+
             var boss = go.AddComponent<WorldBoss>();
             boss.BossName = name;
             return boss;

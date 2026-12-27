@@ -47,10 +47,12 @@ namespace Ovion
 
         public static BlacksmithNPC CreateAt(Vector3 pos)
         {
-            var go = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            go.name = "Blacksmith";
+            var go = new GameObject("Blacksmith");
+            go.layer = Layers.Creature;
             go.transform.position = pos;
-            go.GetComponent<Renderer>().material.color = new Color(0.3f, 0.2f, 0.1f);
+            NPC.BuildVillagerVisual(go.transform, new Color(0.36f, 0.24f, 0.16f), CharacterRig.Skin);
+            var col = go.AddComponent<CapsuleCollider>();
+            col.height = 1.8f; col.radius = 0.4f; col.center = new Vector3(0f, 0.9f, 0f);
             return go.AddComponent<BlacksmithNPC>();
         }
     }

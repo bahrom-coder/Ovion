@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44c4284fa35fe6ad2be297f3cc5a7cc3, type: 3}
+  m_Name: Spell_rejuvenation
+  m_EditorClassIdentifier: OVION.Runtime::Ovion.SpellDefinition
+  id: rejuvenation
+  displayName: Rejuvenation
+  description: Channels water magic to slowly regenerate health over time.
+  category: 8
+  iconGlyph: Rj
+  delivery: 2
+  manaCost: 20
+  cooldown: 15
+  baseDamage: 0
+  damageType: 8
+  range: 30
+  projectileSpeed: 25
+  projectileRadius: 0.35
+  areaRadius: 0
+  homing: 0
+  maxLevel: 10
+  playerSpell: 1
+  effects:
+  - type: 1
+    magnitude: 8
+    duration: 10
+  - type: 7
+    magnitude: 0
+    duration: 0
+  primaryColor: {r: 0.4, g: 0.9, b: 0.7, a: 1}
+  secondaryColor: {r: 0.7, g: 1, b: 0.9, a: 1}
+  castSound: cast
+  impactSound: explode

@@ -16,8 +16,9 @@ namespace Ovion
         private PlayerCharacter _player;
 
         private Image _hp, _st, _mp, _food, _water;
-        private Text _hpT, _stT, _mpT, _foodT, _waterT, _temp, _status;
+        private Text _hpT, _stT, _mpT, _foodT, _waterT, _temp, _status, _heroLv;
         private Text _clock, _biome, _prompt, _prompt2, _fps, _hint;
+        private GameObject _promptBg, _heldBg, _fpsBg;
         private readonly List<ItemSlotView> _hotbar = new List<ItemSlotView>();
         private Text _hotbarName;
         private Image _spellIcon, _spellCooldown, _spellArt, _spellRing;
@@ -26,7 +27,7 @@ namespace Ovion
         private GameObject _targetRoot;
         private Image _targetFill;
         private Text _targetName;
-        private Image _damageFlash, _crosshair;
+        private Image _damageFlash, _crosshair, _crosshairRing;
         private float _textTimer;
         private float _flash;
         private int _fpsFrames;
@@ -47,56 +48,72 @@ namespace Ovion
             _damageFlash.rectTransform.Stretch(-400, -400, -300, -300);
             _damageFlash.type = Image.Type.Simple;
 
-            // Vitals panel (top-left).
-            // Hero portrait (top-left), as on the concept HUD.
-            var portraitBack = UIFactory.Image(transform, "Portrait", new Color(0.03f, 0.06f, 0.16f, 0.95f), UIFactory.Circle);
-            portraitBack.rectTransform.Place(new Vector2(0, 1), new Vector2(0, 1), new Vector2(20, -24), new Vector2(112, 112));
+            // Hero portrait medallion (top-left) + magic/hero level badge.
+            var portraitBack = UIFactory.Image(transform, "Portrait", new Color(0.03f, 0.048f, 0.105f, 0.96f), UIFactory.Circle);
+            portraitBack.rectTransform.Place(new Vector2(0, 1), new Vector2(0, 1), new Vector2(20, -22), new Vector2(110, 110));
             var portraitMask = UIFactory.Image(portraitBack.transform, "Mask", Color.white, UIFactory.Circle);
             portraitMask.rectTransform.Stretch(4, 4, 4, 4);
             portraitMask.gameObject.AddComponent<Mask>().showMaskGraphic = false;
             var portrait = UIFactory.Image(portraitMask.transform, "Face", Color.white, ItemIcons.Portrait());
-            portrait.rectTransform.Stretch(-6, -6, -10, -2);
-            var portraitRing = UIFactory.Image(transform, "PortraitRing", new Color(UIFactory.Glow.r, UIFactory.Glow.g, UIFactory.Glow.b, 0.9f), UIFactory.Soft);
-            portraitRing.rectTransform.Place(new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(76, -80), new Vector2(150, 150));
+            portrait.rectTransform.Stretch(-5, -5, -8, -2);
+            var portraitRing = UIFactory.Image(transform, "PortraitRing", new Color(UIFactory.Glow.r, UIFactory.Glow.g, UIFactory.Glow.b, 0.65f), UIFactory.Soft);
+            portraitRing.rectTransform.Place(new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(75, -77), new Vector2(138, 138));
             portraitRing.transform.SetSiblingIndex(portraitBack.transform.GetSiblingIndex());
+            var lvBadge = UIFactory.Pill(transform, "HeroLevel", new Color(0.04f, 0.07f, 0.16f, 0.94f));
+            lvBadge.rectTransform.Place(new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(75, -132), new Vector2(74, 24));
+            _heroLv = UIFactory.Label(lvBadge.transform, "Text", "Hero", 13, TextAnchor.MiddleCenter, UIFactory.Gold);
+            _heroLv.rectTransform.Stretch();
+            _heroLv.fontStyle = FontStyle.Bold;
 
             var vit = UIFactory.Panel(transform, "Vitals");
-            vit.rectTransform.Place(new Vector2(0, 1), new Vector2(0, 1), new Vector2(144, -20), new Vector2(380, 222));
-            _hp = Row(vit.transform, 0, "HP", new Color(1f, 0.35f, 0.45f), out _hpT);
-            _st = Row(vit.transform, 1, "ST", new Color(0.6f, 0.95f, 0.45f), out _stT);
-            _mp = Row(vit.transform, 2, "MP", new Color(0.4f, 0.65f, 1f), out _mpT);
-            _food = Row(vit.transform, 3, "Food", new Color(1f, 0.7f, 0.35f), out _foodT);
-            _water = Row(vit.transform, 4, "Water", new Color(0.4f, 0.9f, 1f), out _waterT);
-            _temp = UIFactory.Label(vit.transform, "Temp", "", 18, TextAnchor.MiddleLeft, UIFactory.TextDim);
-            _temp.rectTransform.Place(new Vector2(0, 1), new Vector2(0, 1), new Vector2(16, -186), new Vector2(360, 26));
-            _status = UIFactory.Label(transform, "Status", "", 20, TextAnchor.UpperLeft, UIFactory.Gold);
-            _status.rectTransform.Place(new Vector2(0, 1), new Vector2(0, 1), new Vector2(148, -250), new Vector2(500, 60));
+            vit.rectTransform.Place(new Vector2(0, 1), new Vector2(0, 1), new Vector2(142, -20), new Vector2(380, 218));
+            _hp = Row(vit.transform, 0, "HP", new Color(0.96f, 0.30f, 0.42f), out _hpT);
+            _st = Row(vit.transform, 1, "ST", new Color(0.42f, 0.92f, 0.52f), out _stT);
+            _mp = Row(vit.transform, 2, "MP", new Color(0.34f, 0.68f, 1f), out _mpT);
+            _food = Row(vit.transform, 3, "Food", new Color(0.98f, 0.68f, 0.32f), out _foodT);
+            _water = Row(vit.transform, 4, "Water", new Color(0.36f, 0.88f, 1f), out _waterT);
+            _temp = UIFactory.Label(vit.transform, "Temp", "", 17, TextAnchor.MiddleLeft, UIFactory.TextDim);
+            _temp.rectTransform.Place(new Vector2(0, 1), new Vector2(0, 1), new Vector2(16, -184), new Vector2(356, 26));
+            _status = UIFactory.Label(transform, "Status", "", 19, TextAnchor.UpperLeft, UIFactory.Gold);
+            _status.rectTransform.Place(new Vector2(0, 1), new Vector2(0, 1), new Vector2(144, -244), new Vector2(500, 56));
 
             // Clock / biome (top-right).
             var info = UIFactory.Panel(transform, "Info");
             info.rectTransform.Place(new Vector2(1, 1), new Vector2(1, 1), new Vector2(-20, -20), new Vector2(330, 86));
             _clock = UIFactory.Label(info.transform, "Clock", "", 26, TextAnchor.MiddleRight, UIFactory.Gold);
             _clock.rectTransform.Place(new Vector2(1, 1), new Vector2(1, 1), new Vector2(-16, -8), new Vector2(300, 36));
-            _biome = UIFactory.Label(info.transform, "Biome", "", 19, TextAnchor.MiddleRight, UIFactory.TextDim);
+            _biome = UIFactory.Label(info.transform, "Biome", "", 18, TextAnchor.MiddleRight, UIFactory.TextDim);
             _biome.rectTransform.Place(new Vector2(1, 1), new Vector2(1, 1), new Vector2(-16, -46), new Vector2(300, 30));
-            _fps = UIFactory.Label(transform, "FPS", "", 18, TextAnchor.UpperRight, UIFactory.Good);
-            _fps.rectTransform.Place(new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -470), new Vector2(200, 30));
 
-            // Minimap with compass, and the main quest tracker under it.
-            var mm = MiniMap.Create(transform, 200f);
-            ((RectTransform)mm.transform).Place(new Vector2(1, 1), new Vector2(1, 1), new Vector2(-84, -118), new Vector2(200, 200));
+            // Minimap with compass bezel, main quest tracker and compact FPS badge below it.
+            var mm = MiniMap.Create(transform, 194f);
+            ((RectTransform)mm.transform).Place(new Vector2(1, 1), new Vector2(1, 1), new Vector2(-88, -124), new Vector2(194, 194));
             var quest = QuestTracker.Create(transform);
-            ((RectTransform)quest.transform).Place(new Vector2(1, 1), new Vector2(1, 1), new Vector2(-20, -334), new Vector2(330, 104));
+            ((RectTransform)quest.transform).Place(new Vector2(1, 1), new Vector2(1, 1), new Vector2(-20, -358), new Vector2(330, 102));
+            var fpsPill = UIFactory.Pill(transform, "FPSPill");
+            fpsPill.rectTransform.Place(new Vector2(1, 1), new Vector2(1, 1), new Vector2(-20, -470), new Vector2(106, 28));
+            _fpsBg = fpsPill.gameObject;
+            _fps = UIFactory.Label(fpsPill.transform, "FPS", "", 16, TextAnchor.MiddleCenter, UIFactory.Good);
+            _fps.rectTransform.Stretch();
+            _fps.fontStyle = FontStyle.Bold;
+            _fpsBg.SetActive(false);
 
-            // Crosshair and prompts.
-            _crosshair = UIFactory.Image(transform, "Crosshair", new Color(1f, 1f, 1f, 0.85f), UIFactory.Circle);
-            _crosshair.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(7, 7));
-            var ring = UIFactory.Image(_crosshair.transform, "Ring", new Color(1f, 1f, 1f, 0.25f), UIFactory.Soft);
-            ring.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(22, 22));
-            _prompt = UIFactory.Label(transform, "Prompt", "", 24, TextAnchor.MiddleCenter, Color.white);
-            _prompt.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 1f), new Vector2(0, -40), new Vector2(1000, 36));
-            _prompt2 = UIFactory.Label(transform, "Prompt2", "", 20, TextAnchor.MiddleCenter, UIFactory.TextDim);
-            _prompt2.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 1f), new Vector2(0, -76), new Vector2(1100, 30));
+            // Crisp dark-halo reticle crosshair + readable pill prompts.
+            var crossBg = UIFactory.Image(transform, "CrosshairHalo", new Color(0f, 0f, 0.04f, 0.65f), UIFactory.Circle);
+            crossBg.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(11, 11));
+            _crosshair = UIFactory.Image(transform, "Crosshair", new Color(1f, 1f, 1f, 0.92f), UIFactory.Circle);
+            _crosshair.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(6, 6));
+            _crosshairRing = UIFactory.Image(_crosshair.transform, "Ring", new Color(1f, 1f, 1f, 0.28f), UIFactory.Soft);
+            _crosshairRing.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(20, 20));
+            var pPill = UIFactory.Pill(transform, "PromptPill");
+            pPill.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 1f), new Vector2(0, -34), new Vector2(440, 38));
+            _promptBg = pPill.gameObject;
+            _prompt = UIFactory.Label(pPill.transform, "Prompt", "", 22, TextAnchor.MiddleCenter, Color.white);
+            _prompt.rectTransform.Stretch(16, 16, 2, 2);
+            _prompt.fontStyle = FontStyle.Bold;
+            _promptBg.SetActive(false);
+            _prompt2 = UIFactory.Label(transform, "Prompt2", "", 19, TextAnchor.MiddleCenter, UIFactory.TextDim);
+            _prompt2.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 1f), new Vector2(0, -78), new Vector2(960, 28));
 
             // Target health (top-centre).
             var target = UIFactory.Panel(transform, "Target");
@@ -121,8 +138,13 @@ namespace Ovion
                 v.Index = i;
                 _hotbar.Add(v);
             }
-            _hotbarName = UIFactory.Label(transform, "HeldName", "", 22, TextAnchor.MiddleCenter, UIFactory.Gold);
-            _hotbarName.rectTransform.Place(new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 126), new Vector2(700, 30));
+            var heldPill = UIFactory.Pill(transform, "HeldPill");
+            heldPill.rectTransform.Place(new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 124), new Vector2(320, 30));
+            _heldBg = heldPill.gameObject;
+            _hotbarName = UIFactory.Label(heldPill.transform, "HeldName", "", 19, TextAnchor.MiddleCenter, UIFactory.Gold);
+            _hotbarName.rectTransform.Stretch(12, 12, 2, 2);
+            _hotbarName.fontStyle = FontStyle.Bold;
+            _heldBg.SetActive(false);
 
             // Active spell (bottom-right).
             var sp = UIFactory.Panel(transform, "Spell");
@@ -149,9 +171,11 @@ namespace Ovion
             _spellInfo = UIFactory.Label(sp.transform, "Info", "", 16, TextAnchor.UpperLeft, UIFactory.TextDim);
             _spellInfo.rectTransform.Place(new Vector2(0, 1), new Vector2(0, 1), new Vector2(110, -40), new Vector2(225, 70));
 
-            _hint = UIFactory.Label(transform, "Hint", "Tab Inventory  •  C Craft  •  K Spells  •  F Use  •  Esc Menu", 17, TextAnchor.LowerLeft, new Color(1, 1, 1, 0.55f));
-            _hint.rectTransform.Place(new Vector2(0, 0), new Vector2(0, 0), new Vector2(22, 16), new Vector2(620, 30));
-            if (TouchInput.Enabled) _hint.gameObject.SetActive(false); // keyboard hints; the touch buttons are labelled
+            var hintPill = UIFactory.Pill(transform, "HintPill");
+            hintPill.rectTransform.Place(new Vector2(0, 0), new Vector2(0, 0), new Vector2(20, 18), new Vector2(560, 32));
+            _hint = UIFactory.Label(hintPill.transform, "Hint", "Tab Inv  •  C Craft  •  K Spells  •  M Map  •  F Use  •  Esc Menu", 15, TextAnchor.MiddleCenter, new Color(0.92f, 0.94f, 1f, 0.92f));
+            _hint.rectTransform.Stretch(12, 12, 2, 2);
+            if (TouchInput.Enabled) hintPill.gameObject.SetActive(false); // keyboard hints; the touch buttons are labelled
 
             GameEvents.PlayerDamaged += OnDamaged;
         }
@@ -227,7 +251,12 @@ namespace Ovion
             if (_targetRoot.activeSelf != showTarget) _targetRoot.SetActive(showTarget);
             if (showTarget) _targetFill.fillAmount = target.Health / target.MaxHealth;
 
-            _crosshair.color = BuildingSystem.Instance != null && BuildingSystem.Instance.IsPlacing ? UIFactory.Gold : new Color(1f, 1f, 1f, 0.85f);
+            bool activeReticle = (BuildingSystem.Instance != null && BuildingSystem.Instance.IsPlacing)
+                || _player.Interaction.TargetCreature != null
+                || !string.IsNullOrEmpty(_player.Interaction.Prompt);
+            var rc = activeReticle ? UIFactory.Gold : new Color(1f, 1f, 1f, 0.92f);
+            _crosshair.color = rc;
+            if (_crosshairRing != null) _crosshairRing.color = new Color(rc.r, rc.g, rc.b, activeReticle ? 0.55f : 0.25f);
 
             _fpsFrames++;
             _fpsTime += Time.unscaledDeltaTime;
@@ -266,11 +295,15 @@ namespace Ovion
             string weather = _session.Weather != null ? _session.Weather.Current.ToString() : "";
             _biome.text = $"{WorldGenerator.BiomeName(_session.CurrentBiome)}  •  {weather}";
 
-            _prompt.text = _player.Interaction.Prompt;
+            string pr = _player.Interaction.Prompt;
+            _prompt.text = pr;
+            if (_promptBg != null) _promptBg.SetActive(!string.IsNullOrEmpty(pr));
             _prompt2.text = _player.Interaction.SecondaryPrompt;
 
             var held = _player.Inventory.SelectedItem;
-            _hotbarName.text = held != null ? held.displayName + (held.IsConsumable ? "  [F] use" : (held.IsEquippable ? "  [F] equip" : "")) : "";
+            string heldTxt = held != null ? held.displayName + (held.IsConsumable ? "  [F] use" : (held.IsEquippable ? "  [F] equip" : "")) : "";
+            _hotbarName.text = heldTxt;
+            if (_heldBg != null) _heldBg.SetActive(!string.IsNullOrEmpty(heldTxt));
 
             if (spell != null)
             {
@@ -279,10 +312,12 @@ namespace Ovion
                 _spellName.text = $"{spell.displayName}  Lv {lvl}";
                 float cd = _player.Magic.Caster.CooldownRemaining(spell.id);
                 _spellInfo.text = $"{spell.GetManaCost(lvl):0} MP" + (cd > 0f ? $"  •  {cd:0.0}s" : "  •  ready") + "\n[RMB] cast   [Q] next spell";
+                if (_heroLv != null) _heroLv.text = $"Lv {Mathf.Max(1, lvl)}";
             }
             if (target != null) _targetName.text = $"{target.Definition.displayName}  {Mathf.CeilToInt(target.Health)}/{Mathf.CeilToInt(target.MaxHealth)}";
 
             bool showFps = GameBootstrap.Instance != null && GameBootstrap.Instance.Settings.showFps;
+            if (_fpsBg != null && _fpsBg.activeSelf != showFps) _fpsBg.SetActive(showFps);
             if (showFps && _fpsTime > 0.5f)
             {
                 _fps.text = $"{_fpsFrames / _fpsTime:0} FPS";
@@ -293,23 +328,26 @@ namespace Ovion
         }
     }
 
-    /// <summary>Stacked, fading notification messages (left side of the screen).</summary>
+    /// <summary>Stacked, fading toast pills (left side of the screen) with a crisp accent stripe.</summary>
     public sealed class NotificationFeed : MonoBehaviour
     {
         private struct Entry
         {
+            public RectTransform root;
+            public CanvasGroup group;
+            public Image accent;
             public Text text;
             public float age;
         }
 
         private readonly List<Entry> _entries = new List<Entry>();
-        private readonly Queue<Text> _pool = new Queue<Text>();
+        private readonly Queue<Entry> _pool = new Queue<Entry>();
         private const int Max = 6;
         private const float Lifetime = 4.5f;
 
         public static NotificationFeed Create(RectTransform root)
         {
-            var rt = UIFactory.Rect("Notifications", root).Place(new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(24, 40), new Vector2(620, 260));
+            var rt = UIFactory.Rect("Notifications", root).Place(new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(20, 40), new Vector2(540, 280));
             var f = rt.gameObject.AddComponent<NotificationFeed>();
             GameEvents.Notification += f.Push;
             return f;
@@ -319,31 +357,41 @@ namespace Ovion
 
         private void Push(string message, Color color)
         {
-            Text t;
+            Entry e;
             if (_entries.Count >= Max)
             {
-                t = _entries[0].text;
+                e = _entries[0];
                 _entries.RemoveAt(0);
             }
-            else if (_pool.Count > 0) t = _pool.Dequeue();
+            else if (_pool.Count > 0) e = _pool.Dequeue();
             else
             {
-                t = UIFactory.Label(transform, "Note", "", 22, TextAnchor.MiddleLeft);
-                t.rectTransform.anchorMin = t.rectTransform.anchorMax = new Vector2(0, 0);
-                t.rectTransform.pivot = new Vector2(0, 0);
-                t.rectTransform.sizeDelta = new Vector2(620, 32);
+                var bg = UIFactory.Pill(transform, "Note", new Color(0.025f, 0.045f, 0.105f, 0.86f));
+                bg.rectTransform.anchorMin = bg.rectTransform.anchorMax = new Vector2(0, 0);
+                bg.rectTransform.pivot = new Vector2(0, 0);
+                bg.rectTransform.sizeDelta = new Vector2(380, 36);
+                var cg = bg.gameObject.AddComponent<CanvasGroup>();
+                var bar = UIFactory.Image(bg.transform, "Accent", UIFactory.Gold, UIFactory.RoundedSmall);
+                bar.rectTransform.Place(new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(6, 0), new Vector2(5, 22));
+                var t = UIFactory.Label(bg.transform, "Text", "", 19, TextAnchor.MiddleLeft, Color.white);
+                t.rectTransform.Stretch(18, 12, 2, 2);
+                t.fontStyle = FontStyle.Bold;
+                e = new Entry { root = bg.rectTransform, group = cg, accent = bar, text = t };
             }
-            t.gameObject.SetActive(true);
-            t.text = message;
-            t.color = color;
-            _entries.Add(new Entry { text = t, age = 0f });
+            e.root.gameObject.SetActive(true);
+            e.text.text = message;
+            e.text.color = Color.Lerp(Color.white, color, 0.35f);
+            e.accent.color = color;
+            e.group.alpha = 1f;
+            e.age = 0f;
+            _entries.Add(e);
             Layout();
         }
 
         private void Layout()
         {
             for (int i = 0; i < _entries.Count; i++)
-                _entries[i].text.rectTransform.anchoredPosition = new Vector2(0, (_entries.Count - 1 - i) * 36);
+                _entries[i].root.anchoredPosition = new Vector2(0, (_entries.Count - 1 - i) * 42);
         }
 
         private void Update()
@@ -353,14 +401,12 @@ namespace Ovion
             {
                 var e = _entries[i];
                 e.age += Time.unscaledDeltaTime;
-                var c = e.text.color;
-                c.a = Mathf.Clamp01((Lifetime - e.age) / 0.8f);
-                e.text.color = c;
+                e.group.alpha = Mathf.Clamp01((Lifetime - e.age) / 0.8f);
                 _entries[i] = e;
                 if (e.age > Lifetime)
                 {
-                    e.text.gameObject.SetActive(false);
-                    _pool.Enqueue(e.text);
+                    e.root.gameObject.SetActive(false);
+                    _pool.Enqueue(e);
                     _entries.RemoveAt(i);
                     changed = true;
                 }

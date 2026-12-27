@@ -135,17 +135,30 @@ namespace Ovion
         {
             var look = DesignAssets.World;
             Color bark = look.oakBark;
-            float h = 2.6f + R(seed, 0) * 0.8f;
-            Builder.AddCylinder(Vector3.zero, h, 0.36f, 0.2f, 8, bark, false);
-            // Branches reaching into the crown.
-            for (int i = 0; i < 3; i++)
+            Color barkDark = Color.Lerp(bark, Color.black, 0.24f);
+            float h = 2.7f + R(seed, 0) * 0.85f;
+            float leanX = (R(seed, 200) - 0.5f) * 0.28f;
+            float leanZ = (R(seed, 201) - 0.5f) * 0.28f;
+            // Flared root buttresses gripping the earth
+            for (int r = 0; r < 4; r++)
             {
-                float a = i * 120f + R(seed, 3 + i) * 40f;
-                Builder.AddCylinder(new Vector3(0, h * (0.6f + i * 0.1f), 0), 1.3f, 0.13f, 0.05f, 5, bark, false, Quaternion.Euler(0, a, -48f));
+                float ra = r * 90f + R(seed, 210 + r) * 35f;
+                Vector3 rp = new Vector3(Mathf.Cos(ra * Mathf.Deg2Rad) * 0.18f, 0f, Mathf.Sin(ra * Mathf.Deg2Rad) * 0.18f);
+                Builder.AddCylinder(rp, 0.65f, 0.20f, 0.06f, 5, barkDark, false, Quaternion.Euler(0, -ra, -52f));
+            }
+            // Gently curving two-segment trunk
+            Builder.AddCylinder(Vector3.zero, h * 0.56f, 0.42f, 0.28f, 8, bark, false, Quaternion.Euler(leanZ * 14f, 0, -leanX * 14f));
+            Vector3 mid = new Vector3(leanX * 0.26f, h * 0.52f, leanZ * 0.26f);
+            Builder.AddCylinder(mid, h * 0.50f, 0.28f, 0.17f, 7, bark, false, Quaternion.Euler(-leanZ * 8f, 0, leanX * 8f));
+            // 4 spreading limbs into the foliage cloud
+            for (int i = 0; i < 4; i++)
+            {
+                float a = i * 90f + R(seed, 3 + i) * 36f;
+                Builder.AddCylinder(new Vector3(mid.x * 0.8f, h * (0.62f + (i % 2) * 0.12f), mid.z * 0.8f), 1.45f, 0.14f, 0.045f, 5, bark, false, Quaternion.Euler(0, a, -44f));
             }
             Color leafTop = Color.Lerp(look.oakLeavesA, look.oakLeavesB, R(seed, 1));
-            Color leafBottom = look.oakLeavesShadow;
-            Crown(seed, new Vector3(0, h + 1.1f, 0), 2.0f, leafTop, leafBottom, 1f);
+            Color leafBottom = Color.Lerp(look.oakLeavesShadow, look.oakLeavesShadow * 0.82f, 0.45f);
+            Crown(seed, new Vector3(leanX * 0.18f, h + 1.08f, leanZ * 0.18f), 2.08f, leafTop, leafBottom, 1f);
         }
 
         /// <summary>
@@ -210,17 +223,25 @@ namespace Ovion
         {
             var look = DesignAssets.World;
             Color bark = look.pineBark;
-            float h = 4.5f + R(seed, 0) * 1.5f;
-            Builder.AddCylinder(Vector3.zero, h * 0.4f, 0.3f, 0.2f, 6, bark, false);
+            Color barkDark = Color.Lerp(bark, Color.black, 0.2f);
+            float h = 4.6f + R(seed, 0) * 1.6f;
+            for (int r = 0; r < 3; r++)
+            {
+                float ra = r * 120f + R(seed, 30 + r) * 30f;
+                Builder.AddCylinder(new Vector3(Mathf.Cos(ra * Mathf.Deg2Rad) * 0.14f, 0f, Mathf.Sin(ra * Mathf.Deg2Rad) * 0.14f),
+                    0.5f, 0.16f, 0.05f, 4, barkDark, false, Quaternion.Euler(0, -ra, -48f));
+            }
+            Builder.AddCylinder(Vector3.zero, h * 0.84f, 0.33f, 0.10f, 6, bark, false);
             Color top = Color.Lerp(look.pineNeedlesA, look.pineNeedlesB, R(seed, 1));
-            Color dark = look.pineNeedlesShadow;
-            int tiers = 6;
+            Color dark = Color.Lerp(look.pineNeedlesShadow, Color.black, 0.12f);
+            int tiers = 7;
             for (int i = 0; i < tiers; i++)
             {
-                float t = i / (float)tiers;
-                float y = h * 0.2f + t * h * 0.68f;
-                float rad = Mathf.Lerp(2.0f, 0.55f, t) * (0.9f + R(seed, 5 + i) * 0.2f);
-                Builder.AddCylinder(new Vector3(0, y, 0), h * 0.26f, rad, 0f, 11, Color.Lerp(dark, top, 0.35f + t * 0.65f), true, Quaternion.Euler(0, i * 17f, 0));
+                float t = i / (float)(tiers - 1);
+                float y = h * 0.19f + t * h * 0.67f;
+                float rad = Mathf.Lerp(2.1f, 0.48f, Mathf.Pow(t, 0.92f)) * (0.92f + R(seed, 5 + i) * 0.16f);
+                Color tierCol = Color.Lerp(dark, top, 0.28f + t * 0.72f);
+                Builder.AddCylinder(new Vector3(0, y, 0), h * 0.25f, rad, 0.02f, 10, tierCol, true, Quaternion.Euler(0, i * 21f, 0));
             }
         }
 
@@ -256,19 +277,35 @@ namespace Ovion
 
         private static void BuildBush(int seed)
         {
-            Color leaf = new Color(0.3f, 0.62f, 0.3f), dark = new Color(0.15f, 0.38f, 0.2f);
-            for (int i = 0; i < 4; i++)
+            Color leaf = new Color(0.28f, 0.64f, 0.31f), highlight = new Color(0.45f, 0.78f, 0.36f), dark = new Color(0.14f, 0.36f, 0.19f);
+            Color twig = new Color(0.32f, 0.21f, 0.13f);
+            for (int i = 0; i < 3; i++)
             {
-                float a = i / 4f * Mathf.PI * 2f + R(seed, i);
-                Vector3 c = new Vector3(Mathf.Cos(a) * 0.45f, 0.45f + R(seed, 10 + i) * 0.2f, Mathf.Sin(a) * 0.45f);
-                Builder.AddSphere(c, new Vector3(0.65f, 0.55f, 0.65f), leaf, 1, 0.2f, seed + i, dark);
+                float a = i * 120f + R(seed, 50 + i) * 35f;
+                Builder.AddCylinder(Vector3.zero, 0.48f, 0.045f, 0.02f, 4, twig, false, Quaternion.Euler(0, a, -24f));
             }
-            for (int i = 0; i < 9; i++)
+            Builder.AddSphere(new Vector3(0f, 0.52f, 0f), new Vector3(0.58f, 0.52f, 0.58f), Color.Lerp(leaf, highlight, 0.35f), 1, 0.16f, seed + 99, dark);
+            for (int i = 0; i < 5; i++)
             {
-                float a = R(seed, 20 + i) * Mathf.PI * 2f;
-                float y = 0.35f + R(seed, 30 + i) * 0.6f;
-                Vector3 c = new Vector3(Mathf.Cos(a) * 0.85f, y, Mathf.Sin(a) * 0.85f);
-                Builder.AddSphere(c, Vector3.one * 0.11f, new Color(0.95f, 0.25f, 0.4f), 0);
+                float a = i / 5f * Mathf.PI * 2f + R(seed, i);
+                Vector3 c = new Vector3(Mathf.Cos(a) * 0.42f, 0.36f + R(seed, 10 + i) * 0.18f, Mathf.Sin(a) * 0.42f);
+                float sz = 0.50f + R(seed, 40 + i) * 0.10f;
+                Builder.AddSphere(c, new Vector3(sz, sz * 0.84f, sz), Color.Lerp(leaf, highlight, R(seed, 60 + i) * 0.45f), 1, 0.18f, seed + i, dark);
+            }
+            // Clustered small plump berries nestled cleanly into leaf tufts (smooth sub=1, small 0.05m radius)
+            Color berryDark = new Color(0.82f, 0.16f, 0.24f);
+            Color berryBright = new Color(0.98f, 0.34f, 0.40f);
+            for (int g = 0; g < 5; g++)
+            {
+                float a = g / 5f * Mathf.PI * 2f + R(seed, 20 + g) * 0.7f;
+                float y = 0.40f + R(seed, 30 + g) * 0.38f;
+                Vector3 baseP = new Vector3(Mathf.Cos(a) * 0.64f, y, Mathf.Sin(a) * 0.64f);
+                for (int b = 0; b < 3; b++)
+                {
+                    float oa = a + b * 2.1f;
+                    Vector3 bp = baseP + new Vector3(Mathf.Cos(oa) * 0.055f, (b - 1) * 0.045f, Mathf.Sin(oa) * 0.055f);
+                    Builder.AddSphere(bp, Vector3.one * (0.046f + b * 0.005f), b == 0 ? berryBright : berryDark, 1);
+                }
             }
         }
 
@@ -287,33 +324,38 @@ namespace Ovion
 
         private static void BuildRock(int seed, Color color, Color? oreColor)
         {
-            Color dark = color * 0.7f;
+            Color dark = color * 0.62f;
+            Color light = Color.Lerp(color, Color.white, 0.16f);
             dark.a = 1f;
-            Builder.AddSphere(new Vector3(0, 0.45f, 0), new Vector3(1.25f, 0.95f, 1.1f), color, 1, 0.22f, seed, dark);
-            Builder.AddSphere(new Vector3(0.7f, 0.25f, 0.4f), new Vector3(0.6f, 0.5f, 0.55f), color, 1, 0.25f, seed + 1, dark);
+            Builder.AddSphere(new Vector3(0, 0.42f, 0), new Vector3(1.22f, 0.92f, 1.08f), light, 1, 0.25f, seed, dark);
+            Builder.AddSphere(new Vector3(0.68f, 0.28f, 0.38f), new Vector3(0.62f, 0.54f, 0.56f), color, 1, 0.28f, seed + 1, dark);
+            Builder.AddSphere(new Vector3(-0.55f, 0.22f, -0.35f), new Vector3(0.55f, 0.42f, 0.52f), color, 1, 0.24f, seed + 2, dark);
             if (oreColor.HasValue)
             {
-                for (int i = 0; i < 7; i++)
+                for (int i = 0; i < 6; i++)
                 {
-                    float a = R(seed, i) * Mathf.PI * 2f;
-                    Vector3 c = new Vector3(Mathf.Cos(a) * 0.95f, 0.4f + R(seed, 10 + i) * 0.6f, Mathf.Sin(a) * 0.85f);
-                    Builder.AddSphere(c, Vector3.one * (0.16f + R(seed, 20 + i) * 0.1f), oreColor.Value, 0, 0.3f, seed + i);
+                    float a = i / 6f * Mathf.PI * 2f + R(seed, i);
+                    Vector3 c = new Vector3(Mathf.Cos(a) * 0.82f, 0.35f + R(seed, 10 + i) * 0.48f, Mathf.Sin(a) * 0.74f);
+                    var rot = Quaternion.Euler(25f + R(seed, 30 + i) * 35f, -a * Mathf.Rad2Deg, 15f);
+                    Builder.AddCrystal(c, 0.28f + R(seed, 20 + i) * 0.18f, 0.10f + R(seed, 40 + i) * 0.04f, oreColor.Value, rot);
                 }
             }
         }
 
         private static void BuildCrystal(int seed)
         {
-            Builder.AddSphere(new Vector3(0, 0.15f, 0), new Vector3(0.9f, 0.4f, 0.9f), new Color(0.45f, 0.45f, 0.55f), 1, 0.25f, seed);
-            Color a = new Color(0.45f, 0.85f, 1f), b = new Color(0.8f, 0.55f, 1f);
-            for (int i = 0; i < 6; i++)
+            Color rockA = new Color(0.36f, 0.38f, 0.48f), rockDark = new Color(0.20f, 0.22f, 0.30f);
+            Builder.AddSphere(new Vector3(0, 0.14f, 0), new Vector3(0.92f, 0.38f, 0.88f), rockA, 1, 0.26f, seed, rockDark);
+            Builder.AddSphere(new Vector3(0.45f, 0.10f, -0.32f), new Vector3(0.45f, 0.28f, 0.42f), rockA, 1, 0.25f, seed + 3, rockDark);
+            Color a = new Color(0.38f, 0.86f, 1f), b = new Color(0.74f, 0.52f, 1f);
+            for (int i = 0; i < 7; i++)
             {
-                float ang = i / 6f * Mathf.PI * 2f + R(seed, i);
-                float tilt = i == 0 ? 0f : 18f + R(seed, 10 + i) * 18f;
+                float ang = i / 6f * Mathf.PI * 2f + R(seed, i) * 0.5f;
+                float tilt = i == 0 ? 4f : 18f + R(seed, 10 + i) * 20f;
                 var rot = Quaternion.Euler(Mathf.Sin(ang) * tilt, R(seed, 30 + i) * 60f, -Mathf.Cos(ang) * tilt);
-                Vector3 basePos = i == 0 ? Vector3.zero : new Vector3(Mathf.Cos(ang) * 0.35f, 0.05f, Mathf.Sin(ang) * 0.35f);
-                float h = i == 0 ? 2.2f : 0.9f + R(seed, 20 + i) * 0.8f;
-                Builder.AddCrystal(basePos, h, i == 0 ? 0.32f : 0.18f, Color.Lerp(a, b, R(seed, 40 + i)), rot);
+                Vector3 basePos = i == 0 ? Vector3.zero : new Vector3(Mathf.Cos(ang) * 0.36f, 0.05f, Mathf.Sin(ang) * 0.36f);
+                float h = i == 0 ? 2.35f : 0.78f + R(seed, 20 + i) * 0.85f;
+                Builder.AddCrystal(basePos, h, i == 0 ? 0.30f : 0.16f, Color.Lerp(a, b, R(seed, 40 + i)), rot);
             }
         }
 
@@ -343,27 +385,52 @@ namespace Ovion
 
         // ------------------------------------------------------------------ Decorations
 
-        /// <summary>A broken colonnade with a ring of pillars – ancient ruins.</summary>
+        /// <summary>A broken colonnade with arched stone lintels, plinth steps and glowing obelisk – ancient ruins.</summary>
         public static Mesh Ruins(int variant)
         {
             int key = 1000 + Mathf.Abs(variant) % 3;
             if (Cache.TryGetValue(key, out var m) && m != null) return m;
             Builder.Clear();
             int seed = key * 31;
-            Color stone = new Color(0.78f, 0.76f, 0.7f), moss = new Color(0.45f, 0.62f, 0.4f);
-            Builder.AddCylinder(new Vector3(0, -0.5f, 0), 0.75f, 5.2f, 5f, 16, Color.Lerp(stone, moss, 0.2f), true);
+            Color stone = new Color(0.76f, 0.74f, 0.68f), stoneDark = new Color(0.54f, 0.53f, 0.49f), moss = new Color(0.38f, 0.58f, 0.36f);
+            // Stepped circular terrace plinth
+            Builder.AddCylinder(new Vector3(0, -0.55f, 0), 0.60f, 5.6f, 5.45f, 16, Color.Lerp(stoneDark, moss, 0.25f), true);
+            Builder.AddCylinder(new Vector3(0, 0.02f, 0), 0.30f, 4.95f, 4.85f, 16, Color.Lerp(stone, moss, 0.16f), true);
             int pillars = 8;
+            float[] heights = new float[pillars];
+            Vector3[] tops = new Vector3[pillars];
             for (int i = 0; i < pillars; i++)
             {
                 float a = i / (float)pillars * Mathf.PI * 2f;
-                Vector3 p = new Vector3(Mathf.Cos(a) * 4.2f, 0.2f, Mathf.Sin(a) * 4.2f);
-                float h = R(seed, i) < 0.35f ? 0.8f + R(seed, 10 + i) : 3.5f + R(seed, 20 + i) * 1.5f;
-                Builder.AddCylinder(p, h, 0.42f, 0.38f, 8, Color.Lerp(stone, moss, R(seed, 30 + i) * 0.4f), true);
-                if (h > 3f) Builder.AddBox(p + new Vector3(0, h + 0.15f, 0), new Vector3(1f, 0.3f, 1f), stone);
+                Vector3 p = new Vector3(Mathf.Cos(a) * 4.15f, 0.30f, Mathf.Sin(a) * 4.15f);
+                bool intact = (i % 3 != 2) || R(seed, i) > 0.45f;
+                float h = intact ? 3.85f + R(seed, 20 + i) * 0.45f : 0.9f + R(seed, 10 + i) * 0.9f;
+                heights[i] = h;
+                tops[i] = p + new Vector3(0, h, 0);
+                // Column plinth base + tapered column shaft + carved capital
+                Builder.AddBox(p + new Vector3(0, 0.15f, 0), new Vector3(1.02f, 0.30f, 1.02f), stoneDark);
+                Builder.AddCylinder(p, h, 0.42f, 0.36f, 8, Color.Lerp(stone, moss, R(seed, 30 + i) * 0.38f), true);
+                if (intact) Builder.AddBox(p + new Vector3(0, h + 0.15f, 0), new Vector3(1.08f, 0.30f, 1.08f), stone);
             }
-            // A glowing rune stone in the centre.
-            Builder.AddBox(new Vector3(0, 0.9f, 0), new Vector3(0.9f, 1.4f, 0.9f), new Color(0.55f, 0.55f, 0.65f), Quaternion.Euler(0, 45, 0));
-            Builder.AddCrystal(new Vector3(0, 1.6f, 0), 1.2f, 0.25f, new Color(0.6f, 0.85f, 1f), Quaternion.identity);
+            // Bridge adjacent tall columns with carved stone lintel architraves
+            for (int i = 0; i < pillars; i++)
+            {
+                int next = (i + 1) % pillars;
+                if (heights[i] > 3.2f && heights[next] > 3.2f && (i + variant) % 2 == 0)
+                {
+                    Vector3 mid = (tops[i] + tops[next]) * 0.5f + new Vector3(0, 0.44f, 0);
+                    Vector3 span = tops[next] - tops[i];
+                    float len = new Vector2(span.x, span.z).magnitude + 0.9f;
+                    var lintelRot = Quaternion.LookRotation(new Vector3(span.x, 0, span.z));
+                    Builder.AddBox(mid, new Vector3(0.86f, 0.42f, len), Color.Lerp(stone, moss, 0.18f), lintelRot);
+                }
+            }
+            // Fallen weathered drum near terrace rim
+            Builder.AddCylinder(new Vector3(1.8f, 0.48f, -1.6f), 1.4f, 0.34f, 0.32f, 8, Color.Lerp(stoneDark, moss, 0.35f), true, Quaternion.Euler(78f, 35f, 12f));
+            // Stepped altar & glowing rune crystal obelisk at center
+            Builder.AddBox(new Vector3(0, 0.45f, 0), new Vector3(1.5f, 0.34f, 1.5f), stoneDark, Quaternion.Euler(0, 45, 0));
+            Builder.AddBox(new Vector3(0, 1.02f, 0), new Vector3(0.95f, 0.9f, 0.95f), new Color(0.52f, 0.53f, 0.62f), Quaternion.Euler(0, 45, 0));
+            Builder.AddCrystal(new Vector3(0, 1.46f, 0), 1.55f, 0.28f, new Color(0.55f, 0.88f, 1f), Quaternion.identity);
             m = Builder.ToMesh("Ruins_" + variant);
             Cache[key] = m;
             return m;

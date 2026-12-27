@@ -102,9 +102,7 @@ namespace Ovion
                 w.gameObject.SetActive(false);
             _hud.gameObject.SetActive(false);
 
-            // Always-visible HUD overlays
-            var minimapHud = gameObject.AddComponent<MinimapHUD>();
-            minimapHud.Build(this);
+            // Always-visible HUD overlays (MiniMap is already embedded in HUD; avoid spawning a second render-texture camera).
             var statusHud = gameObject.AddComponent<StatusEffectsHUD>();
             statusHud.Build(this);
         }
@@ -319,7 +317,7 @@ namespace Ovion
             else if (InputReader.UIPressed(GameAction.GemSocket))  Toggle(_gemSocket);
             else if (InputReader.UIPressed(GameAction.SkillTree))    Toggle(_skillTree);
             else if (InputReader.UIPressed(GameAction.Multiplayer))  Toggle(_multiplayer);
-            else if (InputReader.UIPressed(GameAction.WorldMap))     Toggle(_worldMap);
+            else if (InputReader.UIPressed(GameAction.WorldMap) || InputReader.UIPressed(GameAction.Map)) Toggle(_worldMap);
             else if (InputReader.UIPressed(GameAction.Stats))        Toggle(_stats);
             else if (InputReader.UIPressed(GameAction.Achievements)) Toggle(_achievements);
             else if (InputReader.UIPressed(GameAction.Bestiary))     Toggle(_bestiary);
@@ -341,23 +339,22 @@ namespace Ovion
         {
             if (dim)
             {
-                var back = UIFactory.Image(w.transform, "Backdrop", new Color(0.02f, 0.02f, 0.08f, 0.55f), null, true);
+                var back = UIFactory.Image(w.transform, "Backdrop", new Color(0.015f, 0.025f, 0.065f, 0.66f), null, true);
                 back.rectTransform.Stretch();
             }
             var panel = UIFactory.Panel(w.transform, "Panel");
             panel.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, size);
-            // Header as on the concept board: glowing emblem + left-aligned white title, a fading
-            // blue rule underneath, and a plain close cross.
+            // Header: glowing gold diamond emblem, crisp title, tapering rule and subtle close button.
             var header = UIFactory.Rect("Header", panel.transform);
             header.Place(new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -8), new Vector2(size.x - 16, 54));
-            var emblemGlow = UIFactory.Image(header, "EmblemGlow", new Color(UIFactory.Glow.r, UIFactory.Glow.g, UIFactory.Glow.b, 0.55f), UIFactory.Soft);
-            emblemGlow.rectTransform.Place(new Vector2(0f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(34, 0), new Vector2(64, 64));
-            var emblem = UIFactory.Label(header, "Emblem", "◆", 26, TextAnchor.MiddleCenter, new Color(0.75f, 0.9f, 1f));
-            emblem.rectTransform.Place(new Vector2(0f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(34, 0), new Vector2(40, 40));
-            var t = UIFactory.Label(header, "Title", title, 30, TextAnchor.MiddleLeft, UIFactory.TextColor);
+            var emblemGlow = UIFactory.Image(header, "EmblemGlow", new Color(UIFactory.Glow.r, UIFactory.Glow.g, UIFactory.Glow.b, 0.45f), UIFactory.Soft);
+            emblemGlow.rectTransform.Place(new Vector2(0f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(34, 0), new Vector2(56, 56));
+            var emblem = UIFactory.Label(header, "Emblem", "◆", 24, TextAnchor.MiddleCenter, UIFactory.Gold);
+            emblem.rectTransform.Place(new Vector2(0f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(34, 0), new Vector2(38, 38));
+            var t = UIFactory.Label(header, "Title", title, 28, TextAnchor.MiddleLeft, UIFactory.TextColor);
             t.rectTransform.Stretch(62, 60, 0, 0);
             t.fontStyle = FontStyle.Bold;
-            var rule = UIFactory.Image(header, "Rule", new Color(UIFactory.Glow.r, UIFactory.Glow.g, UIFactory.Glow.b, 0.7f), UIFactory.HGradient);
+            var rule = UIFactory.Image(header, "Rule", new Color(UIFactory.Glow.r, UIFactory.Glow.g, UIFactory.Glow.b, 0.58f), UIFactory.HGradient);
             rule.rectTransform.Place(new Vector2(0f, 0f), new Vector2(0f, 0.5f), new Vector2(12, -4), new Vector2(size.x - 40, 2));
             if (closeButton)
             {

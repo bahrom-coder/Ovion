@@ -20,12 +20,18 @@ namespace Ovion
         private CharacterController _cc;
         private Vector3 _velocity;
         private float _vertY;
+        private Animator _mountAnimator;
+        private bool _mountHasGrounded;
+        private bool _mountHasJump;
         // Available (tamed) mounts
         private readonly List<MountDefinition> _tamedMounts = new List<MountDefinition>();
         private int _selectedMount;
 
         private const float MountRadius = 5f;
         private const float Gravity = -22f;
+        private static readonly int MountSpeedId = Animator.StringToHash("Speed");
+        private static readonly int MountGroundedId = Animator.StringToHash("Grounded");
+        private static readonly int MountJumpId = Animator.StringToHash("Jump");
 
         private void Awake() { Instance = this; }
         private void OnDestroy() { if (Instance == this) Instance = null; }
@@ -78,8 +84,13 @@ namespace Ovion
 
             MountObject = BuildMountVisual(def);
             MountObject.transform.position = _player.transform.position;
+            _mountAnimator = MountObject.GetComponentInChildren<Animator>();
+            _mountHasGrounded = HasMountParam(_mountAnimator, MountGroundedId);
+            _mountHasJump = HasMountParam(_mountAnimator, MountJumpId);
+
+            float seatY = def.body == MountBody.Horse ? 1.32f : def.body == MountBody.Wolf ? 0.90f : 1.1f;
             _player.transform.SetParent(MountObject.transform, true);
-            _player.transform.localPosition = new Vector3(0f, 1.1f * def.scale, 0f);
+            _player.transform.localPosition = new Vector3(0f, seatY * def.scale, 0f);
 
             _velocity = Vector3.zero;
             _vertY = 0f;
@@ -98,6 +109,9 @@ namespace Ovion
 
             if (MountObject != null) Destroy(MountObject);
             MountObject = null;
+            _mountAnimator = null;
+            _mountHasGrounded = false;
+            _mountHasJump = false;
             IsMounted = false;
             ActiveMount = null;
 
@@ -136,9 +150,16 @@ namespace Ovion
                 bool grounded = IsGrounded();
                 if (grounded && _velocity.y < 0) _velocity.y = -2f;
                 if (grounded && InputReader.Pressed(GameAction.Jump))
+                {
                     _velocity.y = Mathf.Sqrt(def.jumpHeight * -2f * Gravity);
+                    if (_mountAnimator != null && _mountHasJump) _mountAnimator.SetTrigger(MountJumpId);
+                }
+                if (_mountAnimator != null && _mountHasGrounded) _mountAnimator.SetBool(MountGroundedId, grounded);
                 _velocity.y += Gravity * dt;
             }
+
+            if (_mountAnimator != null)
+                _mountAnimator.SetFloat(MountSpeedId, horiz.magnitude);
 
             if (!MathUtil.IsFinite(_velocity)) _velocity = Vector3.zero;
             MountObject.transform.position += _velocity * dt;
@@ -170,25 +191,70 @@ namespace Ovion
             }
         }
 
+        private static bool HasMountParam(Animator anim, int hash)
+        {
+            if (anim == null || anim.runtimeAnimatorController == null) return false;
+            foreach (var p in anim.parameters)
+                if (p.nameHash == hash) return true;
+            return false;
+        }
+
         private static GameObject BuildMountVisual(MountDefinition def)
         {
             var go = new GameObject("Mount_" + def.id);
-            var body = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            body.name = "Body";
-            body.transform.SetParent(go.transform, false);
-            body.transform.localPosition = new Vector3(0, 0.6f * def.scale, 0);
-            body.transform.localScale = new Vector3(0.65f * def.scale, 0.5f * def.scale, 1.1f * def.scale);
-            body.transform.localEulerAngles = new Vector3(90, 0, 0);
-            Destroy(body.GetComponent<CapsuleCollider>());
-            var mr = body.GetComponent<MeshRenderer>();
-            if (mr != null)
+            string prefabPath = null;
+            string ctrlPath = null;
+            float modelScale = def.scale;
+
+            if (def.body == MountBody.Horse)
             {
-                mr.sharedMaterial = new Material(Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard"));
-                mr.sharedMaterial.color = def.primaryColor;
+                prefabPath = "OVION/Mounts/Mount_Horse";
+                ctrlPath = "OVION/Mounts/Controllers/Mount_HorseController";
             }
+            else if (def.body == MountBody.Wolf)
+            {
+                prefabPath = "OVION/Creatures/Wolf";
+                ctrlPath = "OVION/Creatures/Controllers/WolfController";
+                modelScale = def.scale * 1.35f;
+            }
+
+            var prefab = prefabPath != null ? Resources.Load<GameObject>(prefabPath) : null;
+            if (prefab != null)
+            {
+                var inst = Instantiate(prefab, go.transform, false);
+                inst.name = def.body + "_Model";
+                inst.transform.localScale = Vector3.one * modelScale;
+                var mat = MaterialLibrary.ToonVertexOutline;
+                foreach (var r in inst.GetComponentsInChildren<Renderer>(true))
+                {
+                    r.sharedMaterial = mat;
+                    if (r is SkinnedMeshRenderer smr) smr.updateWhenOffscreen = false;
+                }
+                var anim = inst.GetComponent<Animator>();
+                var ctrl = ctrlPath != null ? Resources.Load<RuntimeAnimatorController>(ctrlPath) : null;
+                if (anim != null && ctrl != null)
+                {
+                    anim.runtimeAnimatorController = ctrl;
+                    anim.applyRootMotion = false;
+                    anim.enabled = true;
+                }
+            }
+            else
+            {
+                var body = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+                body.name = "Body";
+                body.transform.SetParent(go.transform, false);
+                body.transform.localPosition = new Vector3(0, 0.6f * def.scale, 0);
+                body.transform.localScale = new Vector3(0.65f * def.scale, 0.5f * def.scale, 1.1f * def.scale);
+                body.transform.localEulerAngles = new Vector3(90, 0, 0);
+                Destroy(body.GetComponent<CapsuleCollider>());
+                var mr = body.GetComponent<MeshRenderer>();
+                if (mr != null) mr.sharedMaterial = MaterialLibrary.Toon(def.primaryColor, true);
+            }
+
             var col = go.AddComponent<CapsuleCollider>();
-            col.height = 1.4f * def.scale; col.radius = 0.5f * def.scale;
-            col.center = new Vector3(0, 0.7f * def.scale, 0); col.direction = 2;
+            col.height = 1.6f * def.scale; col.radius = 0.5f * def.scale;
+            col.center = new Vector3(0, 0.85f * def.scale, 0); col.direction = 2;
             return go;
         }
     }

@@ -20,6 +20,13 @@ namespace Ovion
         private bool _dead;
         private float _scale = 1f;
 
+        private Animator _animator;
+        private bool _hasRigModel;
+        private static readonly int AnimSpeedId = Animator.StringToHash("Speed");
+        private static readonly int AnimDeadId = Animator.StringToHash("Dead");
+        private static readonly int AnimAttackId = Animator.StringToHash("Attack");
+        private static readonly int AnimHurtId = Animator.StringToHash("Hurt");
+
         private static readonly Dictionary<string, Mesh> Cache = new Dictionary<string, Mesh>();
 
         public static CreatureModel Build(Transform parent, CreatureDefinition def)
@@ -30,8 +37,53 @@ namespace Ovion
             m._type = def.body;
             m._scale = def.scale;
             go.transform.localScale = Vector3.one * def.scale;
-            m.Construct(def);
+            if (!m.TryBuildFromFbx(def))
+                m.Construct(def);
             return m;
+        }
+
+        private bool TryBuildFromFbx(CreatureDefinition def)
+        {
+            string modelName = def.body.ToString();
+            var prefab = Resources.Load<GameObject>("OVION/Creatures/" + modelName);
+            if (prefab == null) return false;
+
+            var inst = Instantiate(prefab, transform, false);
+            inst.name = modelName + "_Model";
+            inst.transform.localPosition = Vector3.zero;
+            inst.transform.localRotation = Quaternion.identity;
+
+            var mat = MaterialLibrary.ToonVertexOutline;
+            foreach (var r in inst.GetComponentsInChildren<Renderer>(true))
+            {
+                r.sharedMaterial = mat;
+                if (r is SkinnedMeshRenderer smr) smr.updateWhenOffscreen = false;
+            }
+
+            _animator = inst.GetComponent<Animator>();
+            var ctrl = Resources.Load<RuntimeAnimatorController>("OVION/Creatures/Controllers/" + modelName + "Controller");
+            if (_animator != null && ctrl != null)
+            {
+                _animator.runtimeAnimatorController = ctrl;
+                _animator.applyRootMotion = false;
+                _animator.enabled = true;
+            }
+
+            Body = inst.transform;
+            Head = FindChildRecursive(inst.transform, "Head") ?? Body;
+            _hasRigModel = true;
+            return true;
+        }
+
+        private static Transform FindChildRecursive(Transform root, string targetName)
+        {
+            if (root.name == targetName) return root;
+            for (int i = 0; i < root.childCount; i++)
+            {
+                var found = FindChildRecursive(root.GetChild(i), targetName);
+                if (found != null) return found;
+            }
+            return null;
         }
 
         private Transform Part(string name, Transform parent, Vector3 pos, string meshKey, System.Action<MeshBuilder> build, Material mat)
@@ -202,13 +254,26 @@ namespace Ovion
             }
         }
 
-        public void TriggerAttack() => _attack = 1f;
-        public void TriggerHurt() => _hurt = 1f;
+        public void TriggerAttack()
+        {
+            _attack = 1f;
+            if (_hasRigModel && _animator != null && _animator.runtimeAnimatorController != null)
+                _animator.SetTrigger(AnimAttackId);
+        }
+
+        public void TriggerHurt()
+        {
+            _hurt = 1f;
+            if (_hasRigModel && _animator != null && _animator.runtimeAnimatorController != null)
+                _animator.SetTrigger(AnimHurtId);
+        }
 
         public void SetDead(bool dead)
         {
             _dead = dead;
             _deathT = 0f;
+            if (_hasRigModel && _animator != null && _animator.runtimeAnimatorController != null)
+                _animator.SetBool(AnimDeadId, dead);
             if (!dead)
             {
                 transform.localRotation = Quaternion.identity;
@@ -220,6 +285,15 @@ namespace Ovion
         /// <summary>Called by CreatureManager each frame (no per-creature Update).</summary>
         public void Animate(float speed, float dt)
         {
+            if (_hasRigModel)
+            {
+                if (_animator != null && _animator.runtimeAnimatorController != null)
+                {
+                    _animator.SetFloat(AnimSpeedId, _dead ? 0f : speed);
+                    _animator.SetBool(AnimDeadId, _dead);
+                }
+                return;
+            }
             if (_dead)
             {
                 _deathT += dt;

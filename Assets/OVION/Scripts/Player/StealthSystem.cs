@@ -2,68 +2,56 @@ using UnityEngine;
 
 namespace Ovion
 {
-    /// <summary>Yashirin harakatlanish va orqadan hujum tizimi.</summary>
+    /// <summary>
+    /// Stealth detection scaling and backstab multiplier while crouching.
+    /// Avoids per-frame material instancing to keep Intel Iris Xe frame times clean.
+    /// </summary>
+    [DisallowMultipleComponent]
     public sealed class StealthSystem : MonoBehaviour
     {
-        public bool  IsSneaking   { get; private set; }
+        public bool IsSneaking { get; private set; }
         public float DetectRadius { get; private set; } = 10f;
 
         public float BackstabMultiplier = 3.0f;
-        public float SneakSpeedMult     = 0.55f;
+        public float SneakSpeedMult = 0.55f;
 
-        private PlayerCharacter _player;
-        private Renderer[]      _renderers;
-        private float           _stealthLevel; // 0=visible 1=invisible
+        private PlayerController _controller;
+        private float _stealthLevel;
 
         private void Awake()
         {
-            _player    = GetComponent<PlayerCharacter>();
-            _renderers = GetComponentsInChildren<Renderer>();
+            _controller = GetComponent<PlayerController>();
         }
 
         private void Update()
         {
-            bool wantSneak = InputReader.Held(GameAction.Crouch);
-            IsSneaking = wantSneak;
+            IsSneaking = _controller != null
+                ? _controller.IsCrouching
+                : InputReader.Held(GameAction.Crouch);
 
             float targetStealth = IsSneaking ? 1f : 0f;
             _stealthLevel = Mathf.MoveTowards(_stealthLevel, targetStealth, Time.deltaTime * 2f);
-
-            // Reduce detection radius when sneaking
             DetectRadius = Mathf.Lerp(10f, 3f, _stealthLevel);
-
-            // Slight transparency effect
-            foreach (var r in _renderers)
-                if (r != null)
-                    SetAlpha(r, Mathf.Lerp(1f, 0.4f, _stealthLevel * 0.6f));
-
-            if (IsSneaking && Time.frameCount % 60 == 0)
-                GameEvents.Notify("Sneaking...", new Color(0.5f, 0.8f, 0.5f));
         }
 
-        /// <summary>Call from melee attack code. Returns backstab damage if applicable.</summary>
+        /// <summary>Returns backstab damage multiplier when striking an enemy from behind while sneaking.</summary>
         public float GetMeleeDamageBonus(Transform target)
         {
-            if (!IsSneaking) return 1f;
-            float angle = Vector3.Angle(target.forward, transform.position - target.position);
-            bool behind = angle < 60f;
-            if (behind)
+            if (!IsSneaking || target == null) return 1f;
+            Vector3 toAttacker = transform.position - target.position;
+            toAttacker.y = 0f;
+            Vector3 targetFwd = target.forward;
+            targetFwd.y = 0f;
+            if (toAttacker.sqrMagnitude < 0.001f || targetFwd.sqrMagnitude < 0.001f) return 1f;
+
+            float angle = Vector3.Angle(-targetFwd, toAttacker);
+            if (angle < 60f)
             {
                 GameEvents.Notify("Backstab!", new Color(1f, 0.3f, 0.9f));
                 VfxSystem.Burst(target.position + Vector3.up, new Color(1f, 0.1f, 0.8f), 15, 2f, 0.1f);
-                IsSneaking = false;
                 return BackstabMultiplier;
             }
             return 1f;
-        }
-
-        private void SetAlpha(Renderer r, float a)
-        {
-            foreach (var m in r.materials)
-            {
-                var c = m.color; c.a = a; m.color = c;
-                m.SetFloat("_Surface", a < 1f ? 1f : 0f);
-            }
         }
     }
 }

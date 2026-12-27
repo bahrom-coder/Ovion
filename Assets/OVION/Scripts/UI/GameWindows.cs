@@ -136,9 +136,11 @@ namespace Ovion
         {
             if (_player == null) return;
             var pi = _player.Inventory;
+            int filledSlots = 0;
             for (int i = 0; i < _slots.Count; i++)
             {
                 var stack = pi.Inventory[i];
+                if (!stack.IsEmpty) filledSlots++;
                 _slots[i].Set(stack, pi.Resolve(stack.itemId));
                 _slots[i].SetHighlight(i == _selected);
             }
@@ -148,11 +150,12 @@ namespace Ovion
                 kv.Value.Set(stack, pi.Resolve(stack.itemId));
             }
             var st = _player.Vitals.Stats;
-            _stats.text = $"<color=#ffd773>Armor</color>  {pi.Equipment.TotalArmor:0}\n" +
-                          $"<color=#ffd773>Damage taken</color>  {DamageMath.Mitigate(100f, DamageType.Physical, pi.Equipment.TotalArmor):0}%\n" +
+            _stats.text = $"<color=#ffd773>Bag Space</color>  {filledSlots} / {_slots.Count}\n" +
+                          $"<color=#ffd773>Armor</color>  {pi.Equipment.TotalArmor:0}\n" +
+                          $"<color=#ffd773>Mitigation</color>  {100f - DamageMath.Mitigate(100f, DamageType.Physical, pi.Equipment.TotalArmor):0}%\n" +
                           $"<color=#ffd773>Max Mana</color>  {st.Mana.Max:0}\n" +
                           $"<color=#ffd773>Warmth</color>  +{_player.Vitals.Warmth:0}°C\n\n" +
-                          $"<color=#c8cce8>Click a slot to unequip.\nSelect armour, then click\nits slot (or Equip).</color>";
+                          $"<color=#b8c2e0>Click a slot to select.\nClick another to swap/stack.</color>";
 
             ItemDefinition def = null;
             ItemStack sel = ItemStack.Empty;
@@ -306,6 +309,14 @@ namespace Ovion
             {
                 bool active = (i == 0 && _category == null) || (i > 0 && _category.HasValue && (int)_category.Value == i - 1);
                 _tabs[i].GetComponent<Image>().color = active ? UIFactory.Primary : UIFactory.PanelLight;
+                var gf = _tabs[i].transform.Find("GlowFrame");
+                if (gf != null) gf.GetComponent<Image>().color = active ? new Color(UIFactory.Gold.r, UIFactory.Gold.g, UIFactory.Gold.b, 0.9f) : new Color(UIFactory.Glow.r, UIFactory.Glow.g, UIFactory.Glow.b, 0.3f);
+                var tabTxt = UIFactory.ButtonText(_tabs[i]);
+                if (tabTxt != null)
+                {
+                    tabTxt.color = active ? Color.white : UIFactory.TextDim;
+                    tabTxt.fontStyle = active ? FontStyle.Bold : FontStyle.Normal;
+                }
             }
             UIFactory.Clear(_list);
             RecipeDefinition first = null;
@@ -320,12 +331,15 @@ namespace Ovion
                 if (r == _selected) selectedVisible = true;
                 var recipe = r;
                 bool can = CraftingSystem.HasIngredients(_player.Inventory.Inventory, r) && StationOk(r);
+                bool sel = r == _selected;
                 var row = UIFactory.Button(_list, r.id, "", () =>
                 {
                     _selected = recipe;
                     Refresh();
-                }, 20, r == _selected ? new Color(0.16f, 0.38f, 0.8f, 0.97f) : UIFactory.PanelLight);
-                UIFactory.Layout(row, 66);
+                }, 20, sel ? UIFactory.SlotSelected : UIFactory.PanelLight);
+                var rgf = row.transform.Find("GlowFrame");
+                if (rgf != null) rgf.GetComponent<Image>().color = sel ? new Color(UIFactory.Gold.r, UIFactory.Gold.g, UIFactory.Gold.b, 0.85f) : new Color(UIFactory.Glow.r, UIFactory.Glow.g, UIFactory.Glow.b, 0.25f);
+                UIFactory.Layout(row, 68);
                 var t = UIFactory.ButtonText(row);
                 t.alignment = TextAnchor.MiddleLeft;
                 t.rectTransform.Stretch(84, 10, 2, 2);
@@ -418,9 +432,14 @@ namespace Ovion
                 var s = db.GetSpell(id);
                 if (s == null) continue;
                 bool active = magic.ActiveSpellId == id;
-                var card = UIFactory.Panel(_grid, id, active ? UIFactory.SlotSelected : UIFactory.PanelLight, active);
-                var icon = UIFactory.Image(card.transform, "Icon", new Color(0.04f, 0.07f, 0.18f, 1f), UIFactory.Circle);
+                var card = UIFactory.Panel(_grid, id, active ? UIFactory.SlotSelected : UIFactory.PanelLight, true);
+                var cgf = card.transform.Find("GlowFrame");
+                if (cgf != null) cgf.GetComponent<Image>().color = active ? new Color(UIFactory.Gold.r, UIFactory.Gold.g, UIFactory.Gold.b, 0.88f) : new Color(UIFactory.Glow.r, UIFactory.Glow.g, UIFactory.Glow.b, 0.26f);
+                var icon = UIFactory.Image(card.transform, "Icon", new Color(0.03f, 0.055f, 0.14f, 1f), UIFactory.Circle);
                 icon.rectTransform.Place(new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, 0), new Vector2(92, 92));
+                var ringGlow = UIFactory.Image(icon.transform, "Glow", new Color(s.primaryColor.r, s.primaryColor.g, s.primaryColor.b, active ? 0.55f : 0.28f), UIFactory.Soft);
+                ringGlow.rectTransform.Stretch(-10, -10, -10, -10);
+                ringGlow.transform.SetAsFirstSibling();
                 var art = UIFactory.Image(icon.transform, "Art", Color.white, ItemIcons.GetSpell(s));
                 art.rectTransform.Stretch(6, 6, 6, 6);
                 art.preserveAspect = true;

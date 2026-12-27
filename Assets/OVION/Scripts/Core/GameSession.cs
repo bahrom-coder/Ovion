@@ -141,8 +141,7 @@ namespace Ovion
             creaturesGo.transform.SetParent(root.transform, false);
             s.Creatures = creaturesGo.AddComponent<CreatureManager>();
             s.Creatures.Initialize(s.World, db, s.Streamer);
-            // Creatures only exist in dungeons — disable open-world spawning
-            s.Creatures.SpawningEnabled = false;
+            s.Creatures.SpawningEnabled = true;
 
             var buildGo = new GameObject("BuildingSystem");
             buildGo.transform.SetParent(root.transform, false);
@@ -198,6 +197,7 @@ namespace Ovion
 
             // World systems
             var worldSys = new GameObject("WorldSystems");
+            worldSys.transform.SetParent(root.transform, false);
             worldSys.AddComponent<RealTimeClock>();
             worldSys.AddComponent<RandomEventSystem>();
             worldSys.AddComponent<CraftingQueue>();

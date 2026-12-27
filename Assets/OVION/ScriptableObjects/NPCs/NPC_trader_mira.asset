@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44ba494c10a81941fa4a1dd0ea748e0a, type: 3}
+  m_Name: NPC_trader_mira
+  m_EditorClassIdentifier: OVION.Runtime::Ovion.NPCDefinition
+  id: trader_mira
+  displayName: Trader Mira
+  role: 1
+  factionId: villagers
+  skinColor: {r: 0.85, g: 0.7, b: 0.55, a: 1}
+  clothColor: {r: 0.6, g: 0.35, b: 0.2, a: 1}
+  defaultLines:
+  - text: I have fine goods for sale. What do you need?
+    questToStart: 
+  questLines: []
+  wares:
+  - itemId: health_potion
+    price: 30
+    sellPrice: 10
+    stock: -1
+  - itemId: mana_potion
+    price: 35
+    sellPrice: 12
+    stock: -1
+  - itemId: iron_ingot
+    price: 20
+    sellPrice: 8
+    stock: 10
+  - itemId: crystal
+    price: 45
+    sellPrice: 15
+    stock: 5
+  - itemId: ruby
+    price: 120
+    sellPrice: 60
+    stock: 3
+  - itemId: sapphire
+    price: 120
+    sellPrice: 60
+    stock: 3
+  - itemId: emerald
+    price: 150
+    sellPrice: 75
+    stock: 2
+  - itemId: topaz
+    price: 90
+    sellPrice: 45
+    stock: 3
+  - itemId: amethyst
+    price: 180
+    sellPrice: 90
+    stock: 2
+  - itemId: black_opal
+    price: 350
+    sellPrice: 175
+    stock: 1
+  - itemId: soul_gem
+    price: 500
+    sellPrice: 250
+    stock: 1
+  - itemId: void_shard
+    price: 999
+    sellPrice: 500
+    stock: 1
+  offeredQuestId: 
+  preferredBiome: 2
+  wanderRadius: 8

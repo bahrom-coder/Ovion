@@ -10,23 +10,46 @@ namespace Ovion
         private float   _lifeTimer = 6f;
         private Rigidbody _rb;
 
-        public static ArrowProjectile Shoot(Vector3 origin, Vector3 direction, float damage, float speed = 30f)
+        private static Mesh _arrowMesh;
+
+        internal static GameObject CreateArrowObject(string name, Vector3 origin, Vector3 direction, Material overrideMat = null)
         {
-            var go = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            go.name = "Arrow";
+            if (_arrowMesh == null)
+            {
+                var prefab = Resources.Load<GameObject>("OVION/Weapons/Weapon_Arrow");
+                var mf = prefab != null ? prefab.GetComponentInChildren<MeshFilter>() : null;
+                if (mf != null) _arrowMesh = mf.sharedMesh;
+            }
+
+            GameObject go;
+            if (_arrowMesh != null)
+            {
+                go = new GameObject(name);
+                go.AddComponent<MeshFilter>().sharedMesh = _arrowMesh;
+                go.AddComponent<MeshRenderer>().sharedMaterial = overrideMat != null ? overrideMat : MaterialLibrary.PropsStatic;
+            }
+            else
+            {
+                go = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                go.name = name;
+                go.transform.localScale = new Vector3(0.04f, 0.4f, 0.04f);
+                Destroy(go.GetComponent<CapsuleCollider>());
+                var mr = go.GetComponent<MeshRenderer>();
+                if (mr != null) mr.sharedMaterial = overrideMat != null ? overrideMat : MaterialLibrary.Toon(new Color(0.6f, 0.4f, 0.1f));
+            }
+
             go.transform.position = origin;
-            go.transform.rotation = Quaternion.LookRotation(direction);
-            go.transform.localScale = new Vector3(0.04f, 0.4f, 0.04f);
-            Destroy(go.GetComponent<CapsuleCollider>());
+            go.transform.rotation = direction.sqrMagnitude > 1e-4f ? Quaternion.LookRotation(direction) : Quaternion.identity;
             var col = go.AddComponent<CapsuleCollider>();
             col.radius = 0.05f;
             col.height = 0.8f;
-            var mr = go.GetComponent<MeshRenderer>();
-            if (mr != null)
-            {
-                mr.sharedMaterial = new Material(Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard"));
-                mr.sharedMaterial.color = new Color(0.6f, 0.4f, 0.1f);
-            }
+            col.direction = 2;
+            return go;
+        }
+
+        public static ArrowProjectile Shoot(Vector3 origin, Vector3 direction, float damage, float speed = 30f)
+        {
+            var go = CreateArrowObject("Arrow", origin, direction);
             var rb = go.AddComponent<Rigidbody>();
             rb.useGravity = true;
             rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;

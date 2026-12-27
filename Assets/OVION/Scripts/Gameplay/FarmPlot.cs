@@ -104,9 +104,7 @@ namespace Ovion
         private void SetColor(Color c)
         {
             if (_mr == null) return;
-            if (_mr.sharedMaterial == null || _mr.sharedMaterial.name == "Default-Material")
-                _mr.material = new Material(Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard"));
-            _mr.material.color = c;
+            _mr.sharedMaterial = MaterialLibrary.Toon(c);
         }
 
         public static FarmPlot CreateAt(Vector3 pos)

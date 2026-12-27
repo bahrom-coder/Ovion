@@ -16,15 +16,8 @@ namespace Ovion
         public static SpecialArrow Shoot(Vector3 origin, Vector3 dir, float damage,
                                          ArrowType type = ArrowType.Normal, float speed = 30f)
         {
-            var go  = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            go.name = $"Arrow_{type}";
-            go.transform.position    = origin;
-            go.transform.localScale  = new Vector3(0.06f, 0.4f, 0.06f);
-            go.transform.forward     = dir;
-
-            var r = go.GetComponent<Renderer>();
-            r.material = new Material(Shader.Find("Universal Render Pipeline/Lit"));
-            r.material.color = ArrowColor(type);
+            var mat = type == ArrowType.Normal ? MaterialLibrary.PropsStatic : MaterialLibrary.Toon(ArrowColor(type));
+            var go = ArrowProjectile.CreateArrowObject($"Arrow_{type}", origin, dir, mat);
 
             var rb = go.AddComponent<Rigidbody>();
             rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;

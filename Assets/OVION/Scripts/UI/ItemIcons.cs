@@ -38,37 +38,71 @@ namespace Ovion
             return s;
         }
 
-        /// <summary>HUD portrait of the hero: black spiky hair, blue eyes, navy collar, on a blue glow.</summary>
+        /// <summary>HUD portrait of the hero Bahrom: natural indigo-charcoal hair, denim-sapphire eyes, warm blush &amp; lived-in burgundy scarf.</summary>
         public static Sprite Portrait()
         {
-            const string key = "portrait";
+            const string key = "portrait_v5";
             if (Cache.TryGetValue(key, out var s) && s != null) return s;
             var c = new IconCanvas();
-            var hair = new Color(0.13f, 0.14f, 0.24f);
-            var skin = new Color(1f, 0.87f, 0.79f);
-            c.Glow(new Vector2(0, 0.05f), 1.1f, new Color(0.3f, 0.55f, 1f), 0.7f);
-            // Collar and coat.
-            c.Poly(new Color(0.1f, 0.12f, 0.25f), new Vector2(-0.85f, -1f), new Vector2(-0.6f, -0.55f), new Vector2(0, -0.42f), new Vector2(0.6f, -0.55f), new Vector2(0.85f, -1f));
-            c.Poly(new Color(0.82f, 0.86f, 0.95f), new Vector2(-0.28f, -0.5f), new Vector2(0, -0.42f), new Vector2(0.28f, -0.5f), new Vector2(0, -0.75f));
-            c.Circle(new Color(0.5f, 0.85f, 1f), new Vector2(0, -0.78f), 0.07f, false);
-            // Back hair, face, front spikes.
-            c.Shape(hair, p => Mathf.Min(IconCanvas.SdCircle(p, new Vector2(0, 0.12f), 0.52f), IconCanvas.SdBox(p, new Vector2(0, -0.12f), new Vector2(0.5f, 0.3f), 0, 0.1f)));
-            c.Shape(skin, p => IconCanvas.SdEllipse(p - new Vector2(0, -0.05f), new Vector2(0.34f, 0.42f)));
+            var hair = new Color(0.09f, 0.095f, 0.13f);
+            var hairShade = new Color(0.05f, 0.055f, 0.08f);
+            var hairAccent = new Color(0.16f, 0.27f, 0.50f);
+            var skin = new Color(0.98f, 0.87f, 0.80f);
+            var skinShade = new Color(0.89f, 0.74f, 0.70f);
+            var gold = new Color(0.84f, 0.69f, 0.38f);
+            var scarf = new Color(0.52f, 0.18f, 0.21f);
+            c.Glow(new Vector2(0, 0.08f), 1.15f, new Color(0.24f, 0.48f, 0.82f), 0.56f);
+            // Indigo-slate cloak collar, soft burgundy scarf cowl & warm cream waistcoat placket.
+            c.Poly(new Color(0.13f, 0.20f, 0.36f), new Vector2(-0.92f, -1f), new Vector2(-0.62f, -0.46f), new Vector2(-0.22f, -0.44f), new Vector2(0, -0.58f), new Vector2(0.22f, -0.44f), new Vector2(0.62f, -0.46f), new Vector2(0.92f, -1f));
+            c.Poly(new Color(0.17f, 0.26f, 0.46f), new Vector2(-0.56f, -0.48f), new Vector2(-0.26f, -0.52f), new Vector2(0, -0.82f), new Vector2(0.26f, -0.52f), new Vector2(0.56f, -0.48f), new Vector2(0.32f, -1f), new Vector2(-0.32f, -1f));
+            c.Poly(new Color(0.90f, 0.87f, 0.81f), new Vector2(-0.22f, -0.54f), new Vector2(0, -0.46f), new Vector2(0.22f, -0.54f), new Vector2(0, -0.82f));
+            // Muted burgundy neck scarf cowl + cascading soft drape with subtle antique brass collar edge
+            c.Poly(scarf, new Vector2(-0.54f, -0.46f), new Vector2(0.54f, -0.46f), new Vector2(0.46f, -0.60f), new Vector2(-0.46f, -0.60f));
+            c.Poly(scarf, new Vector2(0.22f, -0.52f), new Vector2(0.46f, -0.54f), new Vector2(0.54f, -0.98f), new Vector2(0.28f, -0.98f));
+            c.Seg(gold, new Vector2(-0.60f, -0.46f), new Vector2(-0.22f, -0.44f), 0.017f, false);
+            c.Seg(gold, new Vector2(0.22f, -0.44f), new Vector2(0.60f, -0.46f), 0.017f, false);
+            c.Seg(gold, new Vector2(-0.44f, -0.59f), new Vector2(0.44f, -0.59f), 0.013f, false);
+            // Neck & soft rose chin shadow
+            c.Poly(skinShade, new Vector2(-0.13f, -0.34f), new Vector2(0.13f, -0.34f), new Vector2(0.14f, -0.54f), new Vector2(-0.14f, -0.54f));
+            // Gold armor bezel + glowing sapphire chest crystal
+            c.Poly(gold, new Vector2(-0.115f, -0.76f), new Vector2(0, -0.66f), new Vector2(0.115f, -0.76f), new Vector2(0, -0.88f));
+            c.Circle(new Color(0.35f, 0.85f, 1f), new Vector2(0, -0.76f), 0.056f, false);
+            c.Circle(Color.white, new Vector2(-0.015f, -0.745f), 0.019f, false);
+            // Back spiky hair silhouette
+            c.Shape(hairShade, p => Mathf.Min(IconCanvas.SdCircle(p, new Vector2(0, 0.14f), 0.54f), IconCanvas.SdBox(p, new Vector2(0, -0.10f), new Vector2(0.52f, 0.30f), 0, 0.1f)));
+            foreach (var spike in new[] { new Vector2(-0.62f, 0.55f), new Vector2(-0.14f, 0.82f), new Vector2(0.36f, 0.76f), new Vector2(0.64f, 0.42f), new Vector2(-0.68f, 0.18f), new Vector2(0.66f, 0.12f) })
+                c.Poly(hair, new Vector2(spike.x * 0.42f - 0.15f, 0.34f), spike, new Vector2(spike.x * 0.42f + 0.15f, 0.34f));
+            // Anime jawline face shape + soft anime coral blush + hair shadow gradient
+            c.Shape(skin, p =>
+            {
+                Vector2 q = new Vector2(Mathf.Abs(p.x), p.y + 0.04f);
+                return Mathf.Max(IconCanvas.SdEllipse(p - new Vector2(0, -0.02f), new Vector2(0.34f, 0.38f)), q.x * 0.52f - q.y - 0.34f);
+            });
+            c.Glow(new Vector2(-0.17f, -0.135f), 0.13f, new Color(0.98f, 0.56f, 0.52f), 0.32f);
+            c.Glow(new Vector2(0.17f, -0.135f), 0.13f, new Color(0.98f, 0.56f, 0.52f), 0.32f);
+            // Parted spiky front bangs with sapphire blue highlight + indigo gloss arc
             for (int i = -3; i <= 3; i++)
             {
-                var tip = new Vector2(i * 0.12f + 0.03f * i, 0.05f - Mathf.Abs(i) * 0.02f);
-                c.Poly(i % 2 == 0 ? hair : new Color(0.07f, 0.08f, 0.15f), new Vector2(i * 0.12f - 0.13f, 0.42f), new Vector2(i * 0.12f + 0.13f, 0.42f), tip);
+                var tip = new Vector2(i * 0.115f + (i < 0 ? -0.03f : 0.04f), 0.02f - Mathf.Abs(i) * 0.025f);
+                Color col = (i == 2) ? hairAccent : (i % 2 == 0 ? hair : hairShade);
+                c.Poly(col, new Vector2(i * 0.11f - 0.12f, 0.44f), new Vector2(i * 0.11f + 0.12f, 0.44f), tip);
             }
-            foreach (var spike in new[] { new Vector2(-0.55f, 0.6f), new Vector2(-0.1f, 0.78f), new Vector2(0.35f, 0.72f), new Vector2(0.62f, 0.4f), new Vector2(-0.62f, 0.25f) })
-                c.Poly(hair, new Vector2(spike.x * 0.45f - 0.14f, 0.35f), spike, new Vector2(spike.x * 0.45f + 0.14f, 0.35f));
+            c.Seg(new Color(0.32f, 0.48f, 0.85f, 0.55f), new Vector2(-0.24f, 0.38f), new Vector2(0.24f, 0.40f), 0.014f, false);
+            // Expressive sapphire anime eyes with double-eyelid fold, brows & subtle mouth
             for (int k = -1; k <= 1; k += 2)
             {
-                c.Shape(new Color(0.3f, 0.42f, 0.98f), p => IconCanvas.SdEllipse(p - new Vector2(0.14f * k, -0.04f), new Vector2(0.065f, 0.085f)), false);
-                c.Circle(new Color(0.06f, 0.07f, 0.2f), new Vector2(0.14f * k, -0.05f), 0.04f, false);
-                c.Circle(Color.white, new Vector2(0.14f * k + 0.025f, -0.01f), 0.018f, false);
-                c.Seg(new Color(0.05f, 0.05f, 0.1f), new Vector2(0.14f * k - 0.08f, 0.05f), new Vector2(0.14f * k + 0.08f, 0.04f), 0.015f, false);
+                float ex = 0.138f * k;
+                c.Shape(Color.white, p => IconCanvas.SdEllipse(p - new Vector2(ex, -0.06f), new Vector2(0.080f, 0.072f)), false);
+                c.Shape(new Color(0.16f, 0.40f, 0.96f), p => IconCanvas.SdEllipse(p - new Vector2(ex, -0.062f), new Vector2(0.056f, 0.068f)), false);
+                c.Circle(new Color(0.04f, 0.07f, 0.22f), new Vector2(ex, -0.062f), 0.032f, false);
+                c.Circle(new Color(0.42f, 0.86f, 1f), new Vector2(ex, -0.095f), 0.024f, false);
+                c.Circle(Color.white, new Vector2(ex + 0.026f, -0.032f), 0.019f, false);
+                c.Circle(Color.white, new Vector2(ex - 0.020f, -0.078f), 0.009f, false);
+                c.Seg(new Color(0.04f, 0.05f, 0.10f), new Vector2(ex - 0.082f, -0.01f), new Vector2(ex + 0.082f, -0.015f), 0.018f, false);
+                c.Seg(new Color(0.55f, 0.36f, 0.38f), new Vector2(ex - 0.058f, 0.025f), new Vector2(ex + 0.058f, 0.022f), 0.007f, false);
+                c.Seg(new Color(0.08f, 0.10f, 0.18f), new Vector2(ex - 0.08f, 0.068f), new Vector2(ex + 0.08f, 0.052f), 0.016f, false);
             }
-            c.Seg(new Color(0.75f, 0.42f, 0.45f), new Vector2(-0.04f, -0.27f), new Vector2(0.04f, -0.27f), 0.012f, false);
+            c.Seg(new Color(0.68f, 0.36f, 0.40f), new Vector2(-0.045f, -0.265f), new Vector2(0.055f, -0.255f), 0.012f, false);
             s = c.ToSprite("HeroPortrait");
             Cache[key] = s;
             return s;

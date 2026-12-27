@@ -276,9 +276,14 @@ namespace Ovion
 
         private static void Recipe(List<RecipeDefinition> l, string output, int count, RecipeCategory cat, CraftingStation station, params object[] ingredients)
         {
+            RecipeWithId(l, output, output, count, cat, station, ingredients);
+        }
+
+        private static void RecipeWithId(List<RecipeDefinition> l, string id, string output, int count, RecipeCategory cat, CraftingStation station, params object[] ingredients)
+        {
             var r = ScriptableObject.CreateInstance<RecipeDefinition>();
-            r.name = "Recipe_" + output;
-            r.id = output;
+            r.name = "Recipe_" + id;
+            r.id = id;
             r.outputItemId = output;
             r.outputCount = count;
             r.category = cat;
@@ -346,16 +351,16 @@ namespace Ovion
 
             // ---- Gem-based recipes (AlchemyTable / Forge) --------------------
             // Ruby → fire infusion
-            Recipe(l, "magic_sword", 1, RecipeCategory.Combat, CraftingStation.Forge,
+            RecipeWithId(l, "magic_sword_ruby", "magic_sword", 1, RecipeCategory.Combat, CraftingStation.Forge,
                 "iron_ingot", 5, "ruby", 2, "mana_essence", 1);
             // Sapphire → enhanced mana potion
-            Recipe(l, "greater_mana_potion", 1, RecipeCategory.Consumables, CraftingStation.AlchemyTable,
+            RecipeWithId(l, "greater_mana_potion_sapphire", "greater_mana_potion", 1, RecipeCategory.Consumables, CraftingStation.AlchemyTable,
                 "sapphire", 1, "mana_essence", 2, "slime_gel", 1);
             // Emerald → life elixir (health + hunger)
-            Recipe(l, "health_potion", 2, RecipeCategory.Consumables, CraftingStation.AlchemyTable,
+            RecipeWithId(l, "health_potion_emerald", "health_potion", 2, RecipeCategory.Consumables, CraftingStation.AlchemyTable,
                 "emerald", 1, "slime_gel", 2);
             // Amethyst → crystal amulet (better version)
-            Recipe(l, "crystal_amulet", 1, RecipeCategory.Magic, CraftingStation.AlchemyTable,
+            RecipeWithId(l, "crystal_amulet_amethyst", "crystal_amulet", 1, RecipeCategory.Magic, CraftingStation.AlchemyTable,
                 "amethyst", 1, "mana_essence", 3, "iron_ingot", 1);
         }
 

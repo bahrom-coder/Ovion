@@ -45,7 +45,7 @@ namespace Ovion
         public float firstPersonMinPitch = -85f;
         public float firstPersonMaxPitch = 85f;
 
-        private bool _firstPerson = true;
+        private bool _firstPerson = false;
         private int _thirdPersonCullingMask = ~0;
         private CharacterController _targetCC;
         private WorldGenerator _cachedGen;
@@ -222,5 +222,14 @@ namespace Ovion
         }
 
         public float CurrentDistance => _currentDistance;
+
+        /// <summary>Sets orbit distance directly (e.g. close-up framing checks) outside first-person lock.</summary>
+        public void SetDistance(float dist)
+        {
+            if (float.IsNaN(dist) || float.IsInfinity(dist)) return;
+            Distance = Mathf.Clamp(dist, 0.9f, maxDistance);
+            _currentDistance = Distance;
+            if (Target != null && !_firstPerson) LateUpdate();
+        }
     }
 }

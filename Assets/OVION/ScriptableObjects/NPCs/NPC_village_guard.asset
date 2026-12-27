@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44ba494c10a81941fa4a1dd0ea748e0a, type: 3}
+  m_Name: NPC_village_guard
+  m_EditorClassIdentifier: OVION.Runtime::Ovion.NPCDefinition
+  id: village_guard
+  displayName: Guard Arvil
+  role: 3
+  factionId: villagers
+  skinColor: {r: 0.65, g: 0.55, b: 0.45, a: 1}
+  clothColor: {r: 0.45, g: 0.5, b: 0.55, a: 1}
+  defaultLines:
+  - text: Move along, traveller. Keep the peace.
+    questToStart: 
+  - text: Watch out for wolves near the forest at night.
+    questToStart: 
+  questLines: []
+  wares: []
+  offeredQuestId: 
+  preferredBiome: 2
+  wanderRadius: 8

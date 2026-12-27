@@ -399,10 +399,11 @@ namespace Ovion
             }
             // -ovion-pitch / -ovion-yaw aim the camera (e.g. a low pitch to show the horizon).
             var rig = GameSession.Instance != null ? GameSession.Instance.CameraRig : null;
-            string pitch = Arg("-ovion-pitch"), yaw = Arg("-ovion-yaw");
+            string pitch = Arg("-ovion-pitch"), yaw = Arg("-ovion-yaw"), dist = Arg("-ovion-dist");
             var inv = System.Globalization.CultureInfo.InvariantCulture;
             if (rig != null && !string.IsNullOrEmpty(pitch) && float.TryParse(pitch, System.Globalization.NumberStyles.Float, inv, out float pv)) rig.Pitch = pv;
             if (rig != null && !string.IsNullOrEmpty(yaw) && float.TryParse(yaw, System.Globalization.NumberStyles.Float, inv, out float yv)) rig.Yaw = yv;
+            if (rig != null && !string.IsNullOrEmpty(dist) && float.TryParse(dist, System.Globalization.NumberStyles.Float, inv, out float dv)) rig.SetDistance(dv);
             // -ovion-open inventory|crafting|spells|settings opens a window for the shot.
             string open = Arg("-ovion-open");
             if (!string.IsNullOrEmpty(open)) UIManager.Instance?.OpenByName(open);

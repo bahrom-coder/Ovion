@@ -283,11 +283,7 @@ namespace Ovion
             go.transform.localRotation = isWall ? rot : Quaternion.Euler(-90, 0, 0);
             go.transform.localScale    = isWall ? new Vector3(2f, 2.5f, 0.3f) : Vector3.one * 2f;
             var mr = go.GetComponent<MeshRenderer>();
-            if (mr != null)
-            {
-                mr.sharedMaterial = new Material(Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard"));
-                mr.sharedMaterial.color = col;
-            }
+            if (mr != null) mr.sharedMaterial = MaterialLibrary.Toon(col);
         }
 
         // =====================================================================  Stairs
@@ -317,11 +313,7 @@ namespace Ovion
             go.transform.localPosition = localPos + Vector3.up * 0.5f;
             go.transform.localScale    = new Vector3(1.2f, 0.5f, 1.2f);
             var mr = go.GetComponent<MeshRenderer>();
-            if (mr != null)
-            {
-                mr.sharedMaterial = new Material(Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard"));
-                mr.sharedMaterial.color = goDown ? new Color(0.9f, 0.5f, 0.1f) : new Color(0.4f, 0.8f, 1f);
-            }
+            if (mr != null) mr.sharedMaterial = MaterialLibrary.Toon(goDown ? new Color(0.9f, 0.5f, 0.1f) : new Color(0.4f, 0.8f, 1f));
             var col = go.GetComponent<Collider>();
             if (col != null) { Object.Destroy(col); }
             var trigger = go.AddComponent<SphereCollider>();

@@ -4,12 +4,12 @@
    "name": "M_Skin",
    "baseColor": [
     0.98,
-    0.84,
-    0.76
+    0.86,
+    0.79
    ],
    "metallic": 0.0,
-   "smoothness": 0.42,
-   "baseMap": "",
+   "smoothness": 0.26,
+   "baseMap": "Face_Base",
    "normalMap": "",
    "normalScale": 1.0,
    "metallicMap": "",
@@ -30,29 +30,29 @@
     1
    ],
    "metallic": 0.0,
-   "smoothness": 0.85,
+   "smoothness": 0.88,
    "baseMap": "Eye_Base",
    "normalMap": "",
    "normalScale": 1.0,
    "metallicMap": "",
    "emissionMap": "Eye_Emission",
    "emissionColor": [
-    1,
-    1,
-    1
+    0.4,
+    0.72,
+    0.96
    ],
-   "emissionIntensity": 1.2,
+   "emissionIntensity": 0.34,
    "tile": 0.0
   },
   {
    "name": "M_FaceLine",
    "baseColor": [
-    0.05,
-    0.045,
-    0.07
+    0.11,
+    0.08,
+    0.1
    ],
    "metallic": 0.0,
-   "smoothness": 0.2,
+   "smoothness": 0.22,
    "baseMap": "",
    "normalMap": "",
    "normalScale": 1.0,
@@ -69,12 +69,12 @@
   {
    "name": "M_Lips",
    "baseColor": [
-    0.62,
-    0.36,
-    0.38
+    0.72,
+    0.43,
+    0.42
    ],
    "metallic": 0.0,
-   "smoothness": 0.35,
+   "smoothness": 0.32,
    "baseMap": "",
    "normalMap": "",
    "normalScale": 1.0,
@@ -91,12 +91,12 @@
   {
    "name": "M_Hair",
    "baseColor": [
-    0.04,
-    0.042,
-    0.06
+    0.09,
+    0.095,
+    0.13
    ],
    "metallic": 0.0,
-   "smoothness": 0.45,
+   "smoothness": 0.52,
    "baseMap": "",
    "normalMap": "",
    "normalScale": 1.0,
@@ -113,12 +113,12 @@
   {
    "name": "M_HairHighlight",
    "baseColor": [
-    0.06,
-    0.1,
-    0.24
+    0.14,
+    0.23,
+    0.42
    ],
    "metallic": 0.0,
-   "smoothness": 0.5,
+   "smoothness": 0.58,
    "baseMap": "",
    "normalMap": "",
    "normalScale": 1.0,
@@ -135,9 +135,9 @@
   {
    "name": "M_JacketNavy",
    "baseColor": [
-    0.1,
-    0.13,
-    0.27
+    0.17,
+    0.26,
+    0.46
    ],
    "metallic": 0.0,
    "smoothness": 0.3,
@@ -152,14 +152,14 @@
     0
    ],
    "emissionIntensity": 0.0,
-   "tile": 0.16
+   "tile": 0.15
   },
   {
-   "name": "M_TrousersBlack",
+   "name": "M_Scarf",
    "baseColor": [
-    0.07,
-    0.07,
-    0.085
+    0.52,
+    0.18,
+    0.21
    ],
    "metallic": 0.0,
    "smoothness": 0.28,
@@ -174,17 +174,17 @@
     0
    ],
    "emissionIntensity": 0.0,
-   "tile": 0.16
+   "tile": 0.13
   },
   {
-   "name": "M_WhiteCloth",
+   "name": "M_TrousersBlack",
    "baseColor": [
-    0.9,
-    0.92,
-    0.96
+    0.14,
+    0.15,
+    0.19
    ],
    "metallic": 0.0,
-   "smoothness": 0.25,
+   "smoothness": 0.28,
    "baseMap": "Weave_Base",
    "normalMap": "Weave_Normal",
    "normalScale": 1.0,
@@ -196,20 +196,42 @@
     0
    ],
    "emissionIntensity": 0.0,
-   "tile": 0.16
+   "tile": 0.15
+  },
+  {
+   "name": "M_WhiteCloth",
+   "baseColor": [
+    0.9,
+    0.87,
+    0.81
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.26,
+   "baseMap": "Weave_Base",
+   "normalMap": "Weave_Normal",
+   "normalScale": 1.0,
+   "metallicMap": "Weave_MS",
+   "emissionMap": "",
+   "emissionColor": [
+    0,
+    0,
+    0
+   ],
+   "emissionIntensity": 0.0,
+   "tile": 0.15
   },
   {
    "name": "M_Leather",
    "baseColor": [
-    0.09,
-    0.085,
-    0.1
+    0.24,
+    0.17,
+    0.13
    ],
    "metallic": 0.0,
-   "smoothness": 0.55,
+   "smoothness": 0.48,
    "baseMap": "Leather_Base",
    "normalMap": "Leather_Normal",
-   "normalScale": 0.6,
+   "normalScale": 0.55,
    "metallicMap": "Leather_MS",
    "emissionMap": "",
    "emissionColor": [
@@ -223,15 +245,15 @@
   {
    "name": "M_LeatherBrown",
    "baseColor": [
+    0.4,
     0.24,
-    0.15,
-    0.1
+    0.15
    ],
    "metallic": 0.0,
-   "smoothness": 0.5,
+   "smoothness": 0.48,
    "baseMap": "Leather_Base",
    "normalMap": "Leather_Normal",
-   "normalScale": 0.6,
+   "normalScale": 0.55,
    "metallicMap": "Leather_MS",
    "emissionMap": "",
    "emissionColor": [
@@ -245,15 +267,37 @@
   {
    "name": "M_Silver",
    "baseColor": [
-    0.86,
-    0.88,
-    0.93
+    0.84,
+    0.87,
+    0.92
    ],
-   "metallic": 1.0,
+   "metallic": 0.96,
    "smoothness": 0.82,
    "baseMap": "Metal_Base",
    "normalMap": "Metal_Normal",
-   "normalScale": 0.5,
+   "normalScale": 0.45,
+   "metallicMap": "Metal_MS",
+   "emissionMap": "",
+   "emissionColor": [
+    0,
+    0,
+    0
+   ],
+   "emissionIntensity": 0.0,
+   "tile": 0.18
+  },
+  {
+   "name": "M_Gold",
+   "baseColor": [
+    0.84,
+    0.68,
+    0.38
+   ],
+   "metallic": 0.92,
+   "smoothness": 0.8,
+   "baseMap": "Metal_Base",
+   "normalMap": "Metal_Normal",
+   "normalScale": 0.4,
    "metallicMap": "Metal_MS",
    "emissionMap": "",
    "emissionColor": [
@@ -267,12 +311,12 @@
   {
    "name": "M_DarkMetal",
    "baseColor": [
-    0.16,
-    0.17,
-    0.22
+    0.31,
+    0.35,
+    0.43
    ],
-   "metallic": 1.0,
-   "smoothness": 0.86,
+   "metallic": 0.88,
+   "smoothness": 0.78,
    "baseMap": "Metal_Base",
    "normalMap": "Metal_Normal",
    "normalScale": 0.4,
@@ -289,30 +333,30 @@
   {
    "name": "M_Glow",
    "baseColor": [
-    0.35,
-    0.68,
+    0.34,
+    0.78,
     1.0
    ],
    "metallic": 0.0,
-   "smoothness": 0.6,
+   "smoothness": 0.65,
    "baseMap": "",
    "normalMap": "",
    "normalScale": 1.0,
    "metallicMap": "",
    "emissionMap": "",
    "emissionColor": [
-    0.32,
-    0.68,
-    1.0
+    0.3,
+    0.72,
+    0.96
    ],
-   "emissionIntensity": 6.0,
+   "emissionIntensity": 3.0,
    "tile": 0.0
   },
   {
    "name": "M_Crystal",
    "baseColor": [
-    0.25,
-    0.55,
+    0.28,
+    0.68,
     1.0
    ],
    "metallic": 0.0,
@@ -324,10 +368,10 @@
    "emissionMap": "",
    "emissionColor": [
     0.35,
-    0.72,
+    0.78,
     1.0
    ],
-   "emissionIntensity": 3.5,
+   "emissionIntensity": 2.1,
    "tile": 0.0
   },
   {
@@ -338,29 +382,29 @@
     1
    ],
    "metallic": 0.0,
-   "smoothness": 0.25,
+   "smoothness": 0.26,
    "baseMap": "Cloak_Base",
    "normalMap": "Weave_Normal",
-   "normalScale": 0.6,
+   "normalScale": 0.55,
    "metallicMap": "",
    "emissionMap": "Cloak_Emission",
    "emissionColor": [
-    1,
-    1,
-    1
+    0.42,
+    0.74,
+    0.96
    ],
-   "emissionIntensity": 4.0,
+   "emissionIntensity": 1.05,
    "tile": 0.0
   },
   {
    "name": "M_CloakLining",
    "baseColor": [
-    0.06,
-    0.08,
-    0.2
+    0.38,
+    0.13,
+    0.17
    ],
    "metallic": 0.0,
-   "smoothness": 0.3,
+   "smoothness": 0.28,
    "baseMap": "Weave_Base",
    "normalMap": "Weave_Normal",
    "normalScale": 1.0,
@@ -372,20 +416,20 @@
     0
    ],
    "emissionIntensity": 0.0,
-   "tile": 0.16
+   "tile": 0.15
   },
   {
    "name": "M_Boots",
    "baseColor": [
-    0.075,
-    0.07,
-    0.08
+    0.32,
+    0.19,
+    0.12
    ],
    "metallic": 0.0,
-   "smoothness": 0.6,
+   "smoothness": 0.5,
    "baseMap": "Leather_Base",
    "normalMap": "Leather_Normal",
-   "normalScale": 0.6,
+   "normalScale": 0.55,
    "metallicMap": "Leather_MS",
    "emissionMap": "",
    "emissionColor": [

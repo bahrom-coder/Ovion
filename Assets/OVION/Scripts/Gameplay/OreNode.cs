@@ -83,10 +83,9 @@ namespace Ovion
             var mr = go.GetComponent<MeshRenderer>();
             if (mr != null)
             {
-                mr.sharedMaterial = new Material(Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard"));
-                mr.sharedMaterial.color = oreId == "gold_ore" ? new Color(1f, 0.8f, 0.1f)
+                mr.sharedMaterial = MaterialLibrary.Toon(oreId == "gold_ore" ? new Color(1f, 0.8f, 0.1f)
                                         : oreId == "gem_ore"  ? new Color(0.4f, 0.1f, 0.8f)
-                                        : new Color(0.4f, 0.4f, 0.45f);
+                                        : new Color(0.4f, 0.4f, 0.45f), true);
             }
             var node = go.AddComponent<OreNode>();
             node.oreItemId = oreId;

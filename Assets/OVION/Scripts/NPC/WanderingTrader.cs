@@ -92,17 +92,19 @@ namespace Ovion
 
         public static WanderingTrader CreateAt(Vector3 pos)
         {
-            var go = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            go.name = "WanderingTrader";
+            var go = new GameObject("WanderingTrader");
+            go.layer = Layers.Creature;
             go.transform.position = pos;
-            go.GetComponent<Renderer>().material.color = new Color(0.6f, 0.5f, 0.2f);
+            NPC.BuildVillagerVisual(go.transform, new Color(0.65f, 0.52f, 0.22f), CharacterRig.Skin);
+            var col = go.AddComponent<CapsuleCollider>();
+            col.height = 1.8f; col.radius = 0.4f; col.center = new Vector3(0f, 0.9f, 0f);
 
-            // Llama-like companion
             var pack = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            pack.transform.SetParent(go.transform);
-            pack.transform.localPosition = new Vector3(0, 0.5f, 0);
-            pack.transform.localScale    = new Vector3(0.6f, 0.5f, 0.4f);
-            pack.GetComponent<Renderer>().material.color = new Color(0.4f, 0.35f, 0.2f);
+            pack.transform.SetParent(go.transform, false);
+            pack.transform.localPosition = new Vector3(0f, 1.15f, -0.28f);
+            pack.transform.localScale    = new Vector3(0.45f, 0.48f, 0.26f);
+            var pmr = pack.GetComponent<MeshRenderer>();
+            if (pmr != null) pmr.sharedMaterial = MaterialLibrary.Toon(new Color(0.42f, 0.32f, 0.18f), true);
             Destroy(pack.GetComponent<Collider>());
 
             return go.AddComponent<WanderingTrader>();

@@ -61,17 +61,19 @@ namespace Ovion
 
         public static LibrarianNPC CreateAt(Vector3 pos)
         {
-            var go = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            go.name = "Librarian";
+            var go = new GameObject("Librarian");
+            go.layer = Layers.Creature;
             go.transform.position = pos;
-            go.GetComponent<Renderer>().material.color = new Color(0.3f, 0.3f, 0.6f);
+            NPC.BuildVillagerVisual(go.transform, new Color(0.28f, 0.30f, 0.65f), CharacterRig.Skin);
+            var col = go.AddComponent<CapsuleCollider>();
+            col.height = 1.8f; col.radius = 0.4f; col.center = new Vector3(0f, 0.9f, 0f);
 
-            // Book prop
             var book = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            book.transform.SetParent(go.transform);
-            book.transform.localPosition = new Vector3(0.3f, 0.5f, 0.3f);
+            book.transform.SetParent(go.transform, false);
+            book.transform.localPosition = new Vector3(0.32f, 1.05f, 0.28f);
             book.transform.localScale    = new Vector3(0.2f, 0.25f, 0.05f);
-            book.GetComponent<Renderer>().material.color = new Color(0.2f, 0.1f, 0.5f);
+            var bmr = book.GetComponent<MeshRenderer>();
+            if (bmr != null) bmr.sharedMaterial = MaterialLibrary.Toon(new Color(0.25f, 0.14f, 0.55f), true);
             Destroy(book.GetComponent<Collider>());
 
             return go.AddComponent<LibrarianNPC>();
